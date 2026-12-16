@@ -20,7 +20,7 @@
   - Mannich 반응, 환원, O-아릴화 등 여러 변환을 포함하는 문헌 합성 경로가 있어 경로·조건·수율 모델 결과를 비교하기 적절합니다.
   - 라세미체를 대상으로 하여 비대칭 촉매나 입체선택성 최적화에 범위를 넓히지 않고 경로 예측 자체에 집중할 수 있습니다.
   - 문헌에 보고된 경로가 있어 AI 예측과 비교하고 실패·불일치를 분석할 기준을 마련할 수 있습니다.
-- **입력 구조 (SMILES)**: `CNCC(COc1ccc(cc1)C(F)(F)F)c1ccccc1`
+- **입력 구조 (SMILES)**: `CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F`
 - **보고 범위**: 라세미체 플루옥세틴을 목표로 합니다. 특정 거울상 이성질체 합성은 범위에서 제외합니다.
 - **문헌 근거**: [Classics in Chemical Neuroscience: Fluoxetine](https://pmc.ncbi.nlm.nih.gov/articles/PMC3894728/)
 
