@@ -1,0 +1,18 @@
+﻿# Model repositories and large/generated assets
+/aizynthfinder/
+/synthex/
+/context_recommender/
+/Parrot/
+/drfp/
+/rxn_yields/
+/rxn_yields_checkout/
+/rxn_yields_pkg/
+/rxn_yields_src/
+/model_assets/
+/cache_dir/
+/wandb/
+*.zip
+*.mop
+*.arc
+*.mgf
+*.out
