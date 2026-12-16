@@ -3,7 +3,20 @@
 ## 목표
 모델의 숫자를 실제 의미가 있는 수율(%)로 해석할 수 있는지 검증하고, 보고서에서 AI 예측·문헌 수율·실험값을 분리한다. 수율 숫자를 단순히 채우기 위해 서로 다른 값의 단위를 혼합하면 모델 비교가 왜곡되므로 보정 단계가 필요하다.
 
-## 훈련 파일 확보 방법
+## 선택한 대체 환산 방법: 전체 milligram 통계 사용
+
+공식 Box 링크의 다운로드가 시작되지 않아, 공개된 RXN Yields 데이터 탐색 페이지의 전체 milligram 데이터 기술통계로 근사 환산한다. 해당 페이지는 전체 milligram 자료의 평균 56.841559%, 표준편차 26.642160%를 보고한다. 이는 체크포인트 훈련 분할의 통계가 아니므로 정밀 보정값이 아니라 근사 참고치다.
+
+`yield_percent ≈ standardized_score × 26.642160 + 56.841559`
+
+| 반응 단계 | 표준화 출력 | 근사 수율 | 해석 |
+|---|---:|---:|---|
+| 아미노 케톤 → 아미노 알코올 | 0.4875 | 69.83% | 전체 milligram 통계로 환산한 근사치 |
+| 아미노 알코올 → 플루옥세틴 | -0.7264 | 37.49% | 전체 milligram 통계로 환산한 근사치 |
+
+음수 표준화 점수는 훈련 평균보다 낮은 예측을 뜻한다. 위 역변환 추정치는 0–100% 범위 안에 있지만, 범위 안에 있다는 사실은 정확성을 보증하지 않는다. 보고서와 표에는 **근사 AI 예측**으로 표기하고, 문헌 수율이나 실험 수율과 구별한다.
+
+## 정확한 보정 방법 (현재 미사용)
 
 1. [공식 Box 공유 폴더](https://ibm.ent.box.com/v/uspto-yields-data)를 브라우저에서 엽니다.
 2. 루트의 `milligram_train_random_split.tsv` (42,758,932 bytes)를 내려받습니다. 이 파일은 RXN Yields의 milligram 규모 무작위 훈련 분할입니다.
@@ -27,15 +40,17 @@ conda run -n yields_py38 python src/predict_yield.py `
   --output data/results/rxn_yields/fluoxetine_yields_percent.json `
   --scaler-json data/results/rxn_yields/scaler.json
 ```
-## RXN Yields 보정 절차
+## 선택 근거와 한계
 
-1. 체크포인트가 학습한 데이터 분할 `milligram_train_random_split.tsv`를 확보한다. milligram 분할은 반응 규모에 따른 수율 분포 차이를 고려해 선택한다. 해당 데이터셋은 USPTO 반응 수율을 특허에서 추출한 자료다. [데이터 분할 설명](https://rxn4chemistry.github.io/rxn_yields/uspto_data_exploration/)
-2. 파일의 `scaled_yield` 라벨(0–1 fraction)에서 훈련 분할의 평균 `mean`과 표준편차 `std`를 계산한다. 전체 milligram 데이터 통계는 훈련 분할 통계와 다를 수 있으므로 대체하지 않는다.
-3. 모델이 출력하는 표준화 점수 `z`를 `yield_fraction = z × std + mean`, `yield_percent = 100 × yield_fraction`으로 역변환한다.
-4. `mean`, `std`, 훈련 분할 파일명·SHA-256, 체크포인트를 함께 기록하고 `src/predict_yield.py`에 `--yield-mean`, `--yield-std`로 전달한다.
-5. 결과가 0–100% 범위를 벗어나면 값을 자르지 않고 외삽으로 표시한다. 표준화 출력만 있을 때는 백분율을 보고하지 않는다.
+전체 통계를 사용한 이유는 다운로드 실패로 수율 결과가 점수 척도에만 남는 상황을 피하고, 모델 출력을 단위가 있는 참고값으로 해석하기 위해서다. 단, 전체 자료와 훈련 분할은 분포가 다를 수 있고 학습시 표준편차 계산 방식도 데이터 전처리에 의존한다. 그러므로 69.83%와 37.49%는 재현 가능한 정확한 훈련 분할 환산값이 아니며, 최종 실험 수율로 해석하지 않는다. 정확한 훈련 분할 파일을 확보하면 근사값을 대체한다.
 
-**현재 상태:** 공식 Box 폴더에서 `milligram_train_random_split.tsv` (42,758,932 bytes)를 확인했지만, 파일 다운로드가 Box CDN 연결 재설정으로 실패했다. 공개 데이터 탐색 페이지에는 전체 milligram 자료의 기술통계가 있으나 체크포인트 학습 분할의 정확한 통계로 간주할 수 없어 환산에 사용하지 않았다. 따라서 현재 점수 0.4875, -0.7264는 백분율로 보고하지 않는다.
+정확한 scaler를 추출하는 명령과 공식 다운로드 안내는 아래에 남긴다.
+
+```powershell
+conda run -n yields_py38 python src/extract_yield_scaler.py `
+  --input rxn_yields_src/data/uspto/milligram_train_random_split.tsv `
+  --output data/results/rxn_yields/scaler.json
+```
 
 ## DRFP 적용 이유와 조건
 

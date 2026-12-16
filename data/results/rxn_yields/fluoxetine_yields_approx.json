@@ -1,0 +1,25 @@
+{
+  "model": "rxn4chemistry/rxn_yields",
+  "checkpoint": "uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2",
+  "calibration_type": "approximate; public full-milligram-dataset statistics used because exact training split was unavailable",
+  "calibration_source": "https://rxn4chemistry.github.io/rxn_yields/uspto_data_exploration/",
+  "calibration_statistics": {
+    "mean_percent": 56.841559,
+    "std_percent": 26.642160,
+    "population_scope": "all milligram-scale dataset; not the checkpoint's random training split"
+  },
+  "inverse_transform": "approximate_yield_percent = standardized_prediction * std_percent + mean_percent",
+  "predictions": [
+    {
+      "reaction_smiles": "CNCCC(=O)c1ccccc1>>CNCCC(O)c1ccccc1",
+      "predicted_standardized_yield": 0.48748156428337097,
+      "approximate_predicted_yield_percent": 69.83
+    },
+    {
+      "reaction_smiles": "CNCCC(O)c1ccccc1.Fc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "predicted_standardized_yield": -0.726370632648468,
+      "approximate_predicted_yield_percent": 37.49
+    }
+  ],
+  "limitation": "Approximate model-derived estimates only. The published aggregate mean and standard deviation differ in scope from the exact training split; values are not experimental or literature yields."
+}
