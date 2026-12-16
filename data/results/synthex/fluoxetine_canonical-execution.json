@@ -1,0 +1,59 @@
+{
+  "input": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "input_kind": "smiles",
+  "smiles": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "target_id": "fluoxetine",
+  "model": "solar-pro4",
+  "provider": "solar",
+  "command": [
+    "C:\\Users\\DS\\organic-synthesis\\synthex\\.venv\\Scripts\\python.exe",
+    "-m",
+    "synthex.cli",
+    "plan",
+    "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "--config",
+    "configs/synthex.solar.yml",
+    "--output",
+    "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_canonical",
+    "--target-id",
+    "fluoxetine",
+    "--model",
+    "solar-pro4",
+    "--constraint",
+    "Generate only complete retrosynthetic strategies for this racemic target. Account for every atom in each disconnection and continue from advanced intermediates to plausible purchasable or simple starting materials. Do not present condition-prediction or safety-review tasks as synthesis strategies. Keep the stereocenter unspecified.",
+    "--strategy-count",
+    "2",
+    "--edit-rounds",
+    "1"
+  ],
+  "cwd": "C:\\Users\\DS\\organic-synthesis\\synthex",
+  "run_dir": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_canonical",
+  "report": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_canonical-report.md",
+  "log": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_canonical-console.log",
+  "started_at": "2026-12-16T11:34:32.111145+00:00",
+  "finished_at": "2026-12-16T11:34:57.819439+00:00",
+  "duration_seconds": 25.708,
+  "exit_code": 2,
+  "timed_out": false,
+  "status": "failed",
+  "completed_stages": [
+    "strategies"
+  ],
+  "failure": {
+    "stage": "routes",
+    "category": "ValueError",
+    "message": "every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 2: ValueError: step S2: execute_ops failed: Op [0] add_group: ValueError: fragment must contain exactly one `*` attachment atom; found 0 in 'Oc1ccc(C(F)(F)F)cc1'\n  op_dict: {'op': 'add_group', 'map_idx': 6, 'fragment_smiles': 'Oc1ccc(C(F)(F)F)cc1', 'order': 1}"
+  },
+  "llm_usage": {
+    "calls": 15,
+    "input_tokens": 5603,
+    "cached_input_tokens": 0,
+    "output_tokens": 3429,
+    "thought_tokens": 0,
+    "total_tokens": 9032
+  },
+  "stage_durations_seconds": {
+    "strategies": 11.400602,
+    "routes": 13.19373
+  }
+}

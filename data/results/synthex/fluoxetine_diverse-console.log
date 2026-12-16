@@ -1,0 +1,6 @@
+﻿$ C:\Users\DS\organic-synthesis\synthex\.venv\Scripts\python.exe -m synthex.cli plan CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F --config configs/synthex.solar.yml --output C:\Users\DS\organic-synthesis\synthex\runs\fluoxetine_diverse --target-id fluoxetine --model solar-pro4 --strategy-count 3 --edit-rounds 1
+# started 2026-12-16T11:31:42.060880+00:00
+
+complete run e4b00d1192b573f7: C:\Users\DS\organic-synthesis\synthex\runs\fluoxetine_diverse\manifest.json
+
+[20:32:00] Explicit valence for atom # 11 O, 3, is greater than permitted

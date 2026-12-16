@@ -29,3 +29,15 @@ Parrot은 상위 15개 조건 조합을 출력합니다. `scores`는 모델의 r
 
 Top-1은 NaH/DMF, Top-2는 NaH/DMSO, Top-3는 t-BuOK/DMSO였다. 특허 대안 조건인 t-BuOK/NMP와 비교할 때 염기 종류는 상위 후보에서 재현됐지만 용매는 다르다. Parrot 점수는 조건 순위 점수이지 성공확률·수율이 아니며 온도도 출력하지 않는다.
 
+## N,N-dimethyl 대안 경로
+
+세 단계 입력은 `data/inputs/fluoxetine_n_demethylation_route.txt`, 결과는 `data/results/parrot/fluoxetine_n_demethylation_route.csv`에 있다.
+
+| 단계 | Top-1 조건 | 점수 | 검토 |
+|---|---|---:|---|
+| tertiary amino ketone 환원 | NaBH₄ / MeOH | -1.4400 | 조건 후보 |
+| p-F O-arylation | NaH / DMF | -1.6741 | fluoxetine p-F 단계에서 DMSO 대신 DMF를 제안 |
+| N-demethylation 형식 입력 | NH₃ / MeOH | -2.7580 | 입력 반응에 절단 시약·부산물이 없어 조건 근거로 채택하지 않음 |
+
+온도는 예측하지 않았으며 점수는 순위값이다.
+

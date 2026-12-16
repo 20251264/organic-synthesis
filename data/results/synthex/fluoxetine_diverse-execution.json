@@ -1,0 +1,60 @@
+{
+  "input": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "input_kind": "smiles",
+  "smiles": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_id": "fluoxetine",
+  "model": "solar-pro4",
+  "provider": "solar",
+  "command": [
+    "C:\\Users\\DS\\organic-synthesis\\synthex\\.venv\\Scripts\\python.exe",
+    "-m",
+    "synthex.cli",
+    "plan",
+    "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+    "--config",
+    "configs/synthex.solar.yml",
+    "--output",
+    "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_diverse",
+    "--target-id",
+    "fluoxetine",
+    "--model",
+    "solar-pro4",
+    "--strategy-count",
+    "3",
+    "--edit-rounds",
+    "1"
+  ],
+  "cwd": "C:\\Users\\DS\\organic-synthesis\\synthex",
+  "run_dir": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_diverse",
+  "report": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_diverse-report.md",
+  "log": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_diverse-console.log",
+  "started_at": "2026-12-16T11:31:42.060880+00:00",
+  "finished_at": "2026-12-16T11:32:31.027391+00:00",
+  "duration_seconds": 48.966,
+  "exit_code": 0,
+  "timed_out": false,
+  "status": "complete",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes",
+    "analyses",
+    "stitched_routes"
+  ],
+  "failure": null,
+  "llm_usage": {
+    "calls": 36,
+    "input_tokens": 56602,
+    "cached_input_tokens": 0,
+    "output_tokens": 6034,
+    "thought_tokens": 0,
+    "total_tokens": 62636
+  },
+  "stage_durations_seconds": {
+    "strategies": 1.122123,
+    "routes": 26.101471,
+    "reviewed_routes": 16.802426,
+    "analyses": 2.704043,
+    "stitched_routes": 0.002726
+  }
+}

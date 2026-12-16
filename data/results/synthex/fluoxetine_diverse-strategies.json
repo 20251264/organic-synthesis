@@ -1,0 +1,8 @@
+{
+  "origin": "generated",
+  "strategies": [
+    "Retrosynthetic analysis",
+    "Reaction condition prediction",
+    "Safety assessment"
+  ]
+}

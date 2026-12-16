@@ -1,0 +1,10 @@
+﻿$ C:\Users\DS\organic-synthesis\synthex\.venv\Scripts\python.exe -m synthex.cli plan CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F --config configs/synthex.solar.yml --output C:\Users\DS\organic-synthesis\synthex\runs\fluoxetine_constrained --target-id fluoxetine --model solar-pro4 --constraint Generate retrosynthetic routes only, not separate condition-prediction or safety-review strategies. The target is racemic fluoxetine free base with unspecified stereochemistry. Propose complete routes that account for every atom and continue beyond advanced intermediates to plausible simple starting materials. Do not claim a route is complete if it leaves an unexplained amino alcohol or aryl fragment. Clearly distinguish proposed precursors from reaction conditions. --strategy-count 3 --edit-rounds 2
+# started 2026-12-16T11:33:00.285866+00:00
+
+
+[20:33:05] Can't kekulize mol.  Unkekulized atoms: 12 13 14 20 21
+[20:33:05] Can't kekulize mol.  Unkekulized atoms: 12 13 14 20 21
+[20:33:06] Explicit valence for atom # 11 O, 3, is greater than permitted
+[20:33:16] Explicit valence for atom # 11 O, 3, is greater than permitted
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] add_bond: ValueError: bond already exists between atoms 11 and 12
+  op_dict: {'op': 'add_bond', 'map_a': 12, 'map_b': 13, 'order': 1}

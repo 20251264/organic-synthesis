@@ -1,0 +1,17 @@
+[
+  {
+    "reaction_smiles": "CN(C)CCC(=O)c1ccccc1>>CN(C)CCC(O)c1ccccc1",
+    "predicted_standardized_yield": 0.7221644520759583,
+    "score_type": "standardized regression output; not a percentage"
+  },
+  {
+    "reaction_smiles": "CN(C)CCC(O)c1ccccc1.Fc1ccc(C(F)(F)F)cc1>>CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "predicted_standardized_yield": -0.8441993594169617,
+    "score_type": "standardized regression output; not a percentage"
+  },
+  {
+    "reaction_smiles": "CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "predicted_standardized_yield": 0.34480878710746765,
+    "score_type": "standardized regression output; not a percentage"
+  }
+]

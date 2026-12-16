@@ -32,3 +32,7 @@
 
 이는 훈련 분할의 scaler가 아닌 전체 자료 통계로 환산한 근사치이며, 실험값이 아니다. p-chloro 관련 특허는 서로 다른 조건에서 염산염 87% 또는 자유 염기 90%를 보고하므로, 이 모델의 낮은 출력은 특허 실험값과 어긋난다. 이를 반응이 나쁘다는 증거로 해석하지 않고, 이 체크포인트의 분자·조건별 예측이 신뢰할 만하지 않을 수 있음을 보여주는 사례로 기록한다. 원점수는 `data/results/rxn_yields/fluoxetine_p_chloro_yield_score.json`에 있다.
 
+## N,N-dimethyl 경로 후보의 점수
+
+동일 체크포인트가 내놓은 표준화 점수와 전체 milligram 통계 기반 근사치는 환원 단계 `0.7222` / `76.08%`, O-arylation `-0.8442` / `34.35%`, N-demethylation 형식 입력 `0.3448` / `66.03%`다. 이는 모두 정확한 training-split scaler로 환산한 값이 아니다. 세 번째 반응식은 분해 시약 및 부산물을 포함하지 않은 불완전한 식이므로 해당 점수는 화학적 수율 예측으로 해석할 수 없다. 원점수는 `data/results/rxn_yields/fluoxetine_n_demethylation_route_score.json`에 있다.
+

@@ -14,6 +14,20 @@ AiZynthFinder가 2단계 경로를 제안했습니다. 두 조건 모델과 수�
 | ASKCOS Context | DMSO/NaH, 340.68 K (67.53 °C); 3위 DMSO/t-BuOK, 352.26 K (79.11 °C) | 특허의 염기·용매 조건과 일부 후보가 겹침. 모델 온도는 문헌 조건과 다를 수 있음 |
 | RXN Yields | z = -0.8438; 전체 통계 기반 근사 34.36% | 특허 수율 87–90%와 불일치. 근사 환산 및 낮은 평가 성능(R² 0.1945) 때문에 이를 모델 한계 사례로 취급 |
 
+## 추가 경로 모델 비교: SynthEx
+
+경로 다양성을 위해 LLM agent 기반 SynthEx/Solar Pro 4도 3회 실행했다. 최초 실행의 전략 중 2개는 그래프 연산 오류로 경로를 만들지 못했고, 나머지 1개는 중간체를 누락해 Critic의 blocking 판정을 받았다. 완결 경로만 제안하도록 제약을 바꾸고 canonical SMILES도 입력했지만, 두 재실행은 각각 중복 결합 및 잘못된 `add_group` attachment 때문에 Route Builder에서 실패했다. 그러므로 SynthEx는 유효한 fluoxetine 경로를 추가 제공하지 못했으며, 결과는 모델 실패/한계로 보고한다. 전체 기록: `models/synthex.md` 및 `data/results/synthex/`.
+
+## AiZynthFinder의 별도 N,N-dimethyl route 후보
+
+AiZynthFinder ranked output 중에는 N,N-dimethyl amino ketone 출발의 3단계 변형도 있다. 세 단계에 조건·수율 모델을 적용했다. RXN Yields의 근사값은 76.08%, 34.35%, 66.03%였지만 마지막 입력 reaction SMILES는 demethylation reagent와 coproduct가 빠져 있어 수율 해석에서 제외한다. 나머지 두 값도 exact training scaler가 아닌 aggregate-statistic 근사치다.
+
+조건 모델은 1단계 환원에 NaBH₄/MeOH를 공통 제안했고, 2단계 arylation에 NaH/DMF 또는 NaH/DMSO를 제시했다. 3단계 N-demethylation 입력에 Parrot은 NH₃/MeOH, ASKCOS는 MeOH만 제안했으나 반응식 자체가 불완전하므로 조건 제안도 채택하지 않는다. 세 단계 결과 파일은 `data/results/parrot/fluoxetine_n_demethylation_route.csv`, `data/results/askcos_context/fluoxetine_n_demethylation_route.json`, `data/results/rxn_yields/fluoxetine_n_demethylation_route_approx.json`이다.
+
+## 물질 변경 여부 점검
+
+동일한 기본 AiZynthFinder 설정으로 aspirin과 acetaminophen은 각 한 단계에서 해결됐고, ibuprofen은 145개 검색 route 중 solved route가 없었다. Fluoxetine은 37/109 solved routes와 2단계 상위 경로를 보였다. 따라서 fluoxetine은 SyntheX의 실패에도 불구하고 다단계 비교·문헌 대안을 제공하는 과제 목표에 부합한다. Aspirin/acetaminophen은 단순 경로라 다양성이 줄고, RXN Yields의 aggregate-statistic 근사 출력도 다른 target에서 정확한 실험 수율로 바뀌지 않았다. 후보 스크리닝 근거는 `data/results/aizynthfinder/candidate_screening.md`에 기록했다.
+
 ## 합성 조건
 
 | 단계 | Parrot top-1 | ASKCOS Context top-1 | 비교 |

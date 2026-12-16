@@ -1,0 +1,157 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "eb3cc7f67050736d",
+  "target": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_id": "fluoxetine",
+  "constraint": "Generate retrosynthetic routes only, not separate condition-prediction or safety-review strategies. The target is racemic fluoxetine free base with unspecified stereochemistry. Propose complete routes that account for every atom and continue beyond advanced intermediates to plausible simple starting materials. Do not claim a route is complete if it leaves an unexplained amino alcohol or aryl fragment. Clearly distinguish proposed precursors from reaction conditions.",
+  "input_sha256": "bb9c5272bf7a01f220479d662195e00ee74f1004e097f68fb6596d83ba7d2894",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "solar",
+      "model": "solar-pro4",
+      "use_vertex_ai": false,
+      "timeout_seconds": 600.0,
+      "max_attempts": 5,
+      "thinking_level": "minimal"
+    },
+    "agents": {
+      "strategy_count": 3,
+      "route_step_limit": 25,
+      "route_proposal_attempts": 6,
+      "edit_iteration_limit": 2,
+      "editor_turn_limit": 12,
+      "strategy_temperature": 0.2,
+      "route_temperature": 0.4,
+      "critic_temperature": 0.2,
+      "editor_temperature": 0.4,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": "high",
+      "route_thinking_level": "minimal",
+      "critic_thinking_level": "minimal",
+      "editor_thinking_level": "minimal",
+      "analyst_thinking_level": "low"
+    },
+    "completion": {
+      "enabled": false,
+      "aizynthfinder_config": null,
+      "stocks": null,
+      "expansion_policies": null,
+      "filter_policies": null,
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 500,
+        "time_limit": 1200,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": null
+  },
+  "config_sha256": "d329848ae4e9c361c080a2d549105ecb974cf351235d1b01d77757d46a496913",
+  "code_revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "not-installed",
+    "google-genai": "not-installed",
+    "pydantic": "2.14.4",
+    "rdkit": "2026.3.6"
+  },
+  "dependency_lock_sha256": "73279d5062067ab4c36eeb665882128fac1351a0a43bba3b3accfc53c5d4fc3f",
+  "provider": "solar",
+  "model": "solar-pro4",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v1",
+    "route_builder": "route-builder-reactionjson-v2",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "7d1576d28634c7ec5f2b6fa8965d3b0dcbb2f981a25674a0437ce73cc10370ec",
+    "route_builder": "30964ffc3e4e4f8012dc6dff32f538ba243c1a4b011f991014fa3627b142e48f",
+    "critic": "7a22d3f990d6973926d4daf6f0bffed06197a1c5ac72025c9ebd728c83513f9d",
+    "editor": "071f9055b023b0f2443f59d36ada60819841e923f1102a7710675059ed28b023",
+    "analyst": "66287e23f36fa03d13839cbd0a81046fb820f6772321a0105b141e0e03ea6d5d"
+  },
+  "external_assets": {},
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 5,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 2,
+        "editor_turn_limit": 12,
+        "strategy_temperature": 0.2,
+        "route_temperature": 0.4,
+        "critic_temperature": 0.2,
+        "editor_temperature": 0.4,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": "high",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "low"
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "d329848ae4e9c361c080a2d549105ecb974cf351235d1b01d77757d46a496913"
+  },
+  "llm_usage": {
+    "calls": 13,
+    "input_tokens": 4193,
+    "cached_input_tokens": 0,
+    "output_tokens": 2752,
+    "thought_tokens": 0,
+    "total_tokens": 6945
+  },
+  "stage_durations_seconds": {
+    "strategies": 0.934811,
+    "routes": 16.40145
+  },
+  "status": "failed",
+  "current_stage": "routes",
+  "completed_stages": [
+    "strategies"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "fcbbf47835166650fb346ae59ef1e0a5485304cdf684d147ae285da22c153dff",
+      "parent_sha256": null
+    }
+  },
+  "failure": {
+    "stage": "routes",
+    "category": "ValueError",
+    "message": "every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] add_bond: ValueError: bond already exists between atoms 11 and 12\n  op_dict: {'op': 'add_bond', 'map_a': 12, 'map_b': 13, 'order': 1}"
+  },
+  "created_at": "2026-12-16T11:33:01.077905+00:00",
+  "updated_at": "2026-12-16T11:33:18.554451+00:00"
+}

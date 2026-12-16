@@ -1,0 +1,59 @@
+{
+  "input": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "input_kind": "smiles",
+  "smiles": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_id": "fluoxetine",
+  "model": "solar-pro4",
+  "provider": "solar",
+  "command": [
+    "C:\\Users\\DS\\organic-synthesis\\synthex\\.venv\\Scripts\\python.exe",
+    "-m",
+    "synthex.cli",
+    "plan",
+    "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+    "--config",
+    "configs/synthex.solar.yml",
+    "--output",
+    "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_constrained",
+    "--target-id",
+    "fluoxetine",
+    "--model",
+    "solar-pro4",
+    "--constraint",
+    "Generate retrosynthetic routes only, not separate condition-prediction or safety-review strategies. The target is racemic fluoxetine free base with unspecified stereochemistry. Propose complete routes that account for every atom and continue beyond advanced intermediates to plausible simple starting materials. Do not claim a route is complete if it leaves an unexplained amino alcohol or aryl fragment. Clearly distinguish proposed precursors from reaction conditions.",
+    "--strategy-count",
+    "3",
+    "--edit-rounds",
+    "2"
+  ],
+  "cwd": "C:\\Users\\DS\\organic-synthesis\\synthex",
+  "run_dir": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_constrained",
+  "report": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_constrained-report.md",
+  "log": "C:\\Users\\DS\\organic-synthesis\\synthex\\runs\\fluoxetine_constrained-console.log",
+  "started_at": "2026-12-16T11:33:00.285866+00:00",
+  "finished_at": "2026-12-16T11:33:18.665412+00:00",
+  "duration_seconds": 18.379,
+  "exit_code": 2,
+  "timed_out": false,
+  "status": "failed",
+  "completed_stages": [
+    "strategies"
+  ],
+  "failure": {
+    "stage": "routes",
+    "category": "ValueError",
+    "message": "every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] add_bond: ValueError: bond already exists between atoms 11 and 12\n  op_dict: {'op': 'add_bond', 'map_a': 12, 'map_b': 13, 'order': 1}"
+  },
+  "llm_usage": {
+    "calls": 13,
+    "input_tokens": 4193,
+    "cached_input_tokens": 0,
+    "output_tokens": 2752,
+    "thought_tokens": 0,
+    "total_tokens": 6945
+  },
+  "stage_durations_seconds": {
+    "strategies": 0.934811,
+    "routes": 16.40145
+  }
+}

@@ -99,9 +99,10 @@
 
 - [x] 프로젝트 목표 및 후보 모델 정리
 - [x] 목표 물질 선정: 라세미체 플루옥세틴 (선정 이유 및 범위 기록)
-- [ ] 모델별 실행 환경 및 라이선스 확인 (AiZynthFinder, Parrot, ASKCOS, RXN Yields 실행; DRFP 체크포인트 도메인/호환성 문제 기록)
+- [x] 주요 모델 실행 및 한계 기록 (AiZynthFinder, Parrot, ASKCOS Context, RXN Yields; SynthEx 3회 실행 실패/경로 검증 사례 기록; DRFP 체크포인트 도메인 불일치)
+- [x] 대체 물질 사전 점검 (aspirin, acetaminophen은 단일 단계로 너무 단순하고, ibuprofen은 현재 AiZynthFinder 설정에서 해결 경로 없음; fluoxetine 유지 근거 기록)
 - [x] RXN Yields 표준화 출력의 근사 환산 (공개 전체 milligram 통계 사용; 훈련 분할 통계와 다른 점을 한계로 기록)
-- [ ] 예측 파이프라인 통합 (경로·조건 실행 완료; DRFP 적합 모델 필요)
+- [ ] 예측 파이프라인 통합 (fluoxetine 대체 route 조건·수율 비교 완료; DRFP 적합 모델 필요)
 - [ ] 실제 사용 모델명을 기록하는 skill 작성 및 반복 개선
 - [ ] 보고서 생성 및 재현 검토
 - [ ] 선택적 추가 분석

@@ -27,3 +27,7 @@
 결과 파일: `data/results/askcos_context/fluoxetine_p_chloro.json`
 
 Top-1은 DMSO/NaH, 340.68 K (67.53 °C)이며, Top-3는 DMSO/t-BuOK, 352.26 K (79.11 °C)다. 특허의 KOH/DMSO 고온 조건과 t-BuOK/NMP 조건을 각각 직접 재현하지는 않지만, 염기·용매 후보 일부와 온도 범위를 비교할 근거를 제공한다. 모델의 조건 추천은 실행 처방이나 수율 보증이 아니다.
+
+## N,N-dimethyl 대안 경로
+
+세 반응의 top-5 원본은 `data/results/askcos_context/fluoxetine_n_demethylation_route.json`에 있다. Top-1은 (1) EtOH/NaBH₄, 273.39 K (0.24 °C), (2) DMSO/NaH, 331.89 K (58.74 °C), (3) MeOH만 제시, 334.36 K (61.21 °C)다. 첫 단계 온도는 화학적으로 재검토가 필요하다. 세 번째 입력에는 N-demethylation 시약과 부산물이 없으므로 추천값을 실험 조건으로 해석하지 않는다.

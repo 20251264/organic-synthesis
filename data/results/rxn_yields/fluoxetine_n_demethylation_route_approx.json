@@ -1,0 +1,27 @@
+{
+  "model": "rxn4chemistry/rxn_yields",
+  "checkpoint": "uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2",
+  "calibration_type": "approximate; public full-milligram-dataset statistics, not checkpoint training-split statistics",
+  "calibration_source": "https://rxn4chemistry.github.io/rxn_yields/uspto_data_exploration/",
+  "mean_percent": 56.841559,
+  "std_percent": 26.642160,
+  "predictions": [
+    {
+      "reaction_smiles": "CN(C)CCC(=O)c1ccccc1>>CN(C)CCC(O)c1ccccc1",
+      "predicted_standardized_yield": 0.7221644520759583,
+      "approximate_predicted_yield_percent": 76.08
+    },
+    {
+      "reaction_smiles": "CN(C)CCC(O)c1ccccc1.Fc1ccc(C(F)(F)F)cc1>>CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "predicted_standardized_yield": -0.8441993594169617,
+      "approximate_predicted_yield_percent": 34.35
+    },
+    {
+      "reaction_smiles": "CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "predicted_standardized_yield": 0.34480878710746765,
+      "approximate_predicted_yield_percent": 66.03,
+      "interpretation": "Do not treat as a meaningful reaction-yield estimate: the formal reaction omits the N-demethylating reagent and coproducts."
+    }
+  ],
+  "limitation": "Aggregate-statistic inverse scaling is approximate. The third reaction input is chemically incomplete."
+}

@@ -1,0 +1,356 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "e4b00d1192b573f7",
+  "target": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_id": "fluoxetine",
+  "constraint": null,
+  "input_sha256": "883476929586374d1fe0c263bdca2b7e1eb75b5e54c17c1973d5955073f1883f",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "solar",
+      "model": "solar-pro4",
+      "use_vertex_ai": false,
+      "timeout_seconds": 600.0,
+      "max_attempts": 5,
+      "thinking_level": "minimal"
+    },
+    "agents": {
+      "strategy_count": 3,
+      "route_step_limit": 25,
+      "route_proposal_attempts": 6,
+      "edit_iteration_limit": 1,
+      "editor_turn_limit": 12,
+      "strategy_temperature": 0.2,
+      "route_temperature": 0.4,
+      "critic_temperature": 0.2,
+      "editor_temperature": 0.4,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": "high",
+      "route_thinking_level": "minimal",
+      "critic_thinking_level": "minimal",
+      "editor_thinking_level": "minimal",
+      "analyst_thinking_level": "low"
+    },
+    "completion": {
+      "enabled": false,
+      "aizynthfinder_config": null,
+      "stocks": null,
+      "expansion_policies": null,
+      "filter_policies": null,
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 500,
+        "time_limit": 1200,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": null
+  },
+  "config_sha256": "62e5493562679849df5ffd05bc59bc3ec4948089fa409c4183a79a8fab307710",
+  "code_revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "not-installed",
+    "google-genai": "not-installed",
+    "pydantic": "2.14.4",
+    "rdkit": "2026.3.6"
+  },
+  "dependency_lock_sha256": "73279d5062067ab4c36eeb665882128fac1351a0a43bba3b3accfc53c5d4fc3f",
+  "provider": "solar",
+  "model": "solar-pro4",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v1",
+    "route_builder": "route-builder-reactionjson-v2",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "7d1576d28634c7ec5f2b6fa8965d3b0dcbb2f981a25674a0437ce73cc10370ec",
+    "route_builder": "30964ffc3e4e4f8012dc6dff32f538ba243c1a4b011f991014fa3627b142e48f",
+    "critic": "7a22d3f990d6973926d4daf6f0bffed06197a1c5ac72025c9ebd728c83513f9d",
+    "editor": "071f9055b023b0f2443f59d36ada60819841e923f1102a7710675059ed28b023",
+    "analyst": "66287e23f36fa03d13839cbd0a81046fb820f6772321a0105b141e0e03ea6d5d"
+  },
+  "external_assets": {},
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 5,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 12,
+        "strategy_temperature": 0.2,
+        "route_temperature": 0.4,
+        "critic_temperature": 0.2,
+        "editor_temperature": 0.4,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": "high",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "low"
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 5,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 12,
+        "strategy_temperature": 0.2,
+        "route_temperature": 0.4,
+        "critic_temperature": 0.2,
+        "editor_temperature": 0.4,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": "high",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "low"
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "reviewed_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 5,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 12,
+        "strategy_temperature": 0.2,
+        "route_temperature": 0.4,
+        "critic_temperature": 0.2,
+        "editor_temperature": 0.4,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": "high",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "low"
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "analyses": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 5,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 12,
+        "strategy_temperature": 0.2,
+        "route_temperature": 0.4,
+        "critic_temperature": 0.2,
+        "editor_temperature": 0.4,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": "high",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "low"
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "stitched_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 5,
+        "thinking_level": "minimal"
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 1,
+        "editor_turn_limit": 12,
+        "strategy_temperature": 0.2,
+        "route_temperature": 0.4,
+        "critic_temperature": 0.2,
+        "editor_temperature": 0.4,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": "high",
+        "route_thinking_level": "minimal",
+        "critic_thinking_level": "minimal",
+        "editor_thinking_level": "minimal",
+        "analyst_thinking_level": "low"
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "62e5493562679849df5ffd05bc59bc3ec4948089fa409c4183a79a8fab307710",
+    "routes": "62e5493562679849df5ffd05bc59bc3ec4948089fa409c4183a79a8fab307710",
+    "reviewed_routes": "62e5493562679849df5ffd05bc59bc3ec4948089fa409c4183a79a8fab307710",
+    "analyses": "62e5493562679849df5ffd05bc59bc3ec4948089fa409c4183a79a8fab307710",
+    "stitched_routes": "62e5493562679849df5ffd05bc59bc3ec4948089fa409c4183a79a8fab307710"
+  },
+  "llm_usage": {
+    "calls": 36,
+    "input_tokens": 56602,
+    "cached_input_tokens": 0,
+    "output_tokens": 6034,
+    "thought_tokens": 0,
+    "total_tokens": 62636
+  },
+  "stage_durations_seconds": {
+    "strategies": 1.122123,
+    "routes": 26.101471,
+    "reviewed_routes": 16.802426,
+    "analyses": 2.704043,
+    "stitched_routes": 0.002726
+  },
+  "status": "complete",
+  "current_stage": "complete",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes",
+    "analyses",
+    "stitched_routes"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "54af053a5cf41d3624ae68951b51e9f9ead27a7267f3b216d16cd706a801a345",
+      "parent_sha256": null
+    },
+    "routes": {
+      "path": "routes.json",
+      "sha256": "fb3d3e56773213b61fda7cc128e0dc815a6febfb9e78206e85866db03de9d11f",
+      "parent_sha256": "54af053a5cf41d3624ae68951b51e9f9ead27a7267f3b216d16cd706a801a345"
+    },
+    "reviewed_routes": {
+      "path": "reviewed_routes.json",
+      "sha256": "e466a24075b3e3661462372386bd3bf266903f70cb4b480439cf1fb826e7402b",
+      "parent_sha256": "fb3d3e56773213b61fda7cc128e0dc815a6febfb9e78206e85866db03de9d11f"
+    },
+    "analyses": {
+      "path": "analyses.json",
+      "sha256": "aaa0aae7345222f3211f0101ae06d1e28eaf1fefd59005b98d62687ba4fbe016",
+      "parent_sha256": "e466a24075b3e3661462372386bd3bf266903f70cb4b480439cf1fb826e7402b"
+    },
+    "stitched_routes": {
+      "path": "stitched_routes.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "parent_sha256": "aaa0aae7345222f3211f0101ae06d1e28eaf1fefd59005b98d62687ba4fbe016"
+    }
+  },
+  "failure": null,
+  "created_at": "2026-12-16T11:31:44.004507+00:00",
+  "updated_at": "2026-12-16T11:32:30.899860+00:00"
+}

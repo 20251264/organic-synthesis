@@ -1,0 +1,8 @@
+﻿$ C:\Users\DS\organic-synthesis\synthex\.venv\Scripts\python.exe -m synthex.cli plan CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1 --config configs/synthex.solar.yml --output C:\Users\DS\organic-synthesis\synthex\runs\fluoxetine_canonical --target-id fluoxetine --model solar-pro4 --constraint Generate only complete retrosynthetic strategies for this racemic target. Account for every atom in each disconnection and continue from advanced intermediates to plausible purchasable or simple starting materials. Do not present condition-prediction or safety-review tasks as synthesis strategies. Keep the stereocenter unspecified. --strategy-count 2 --edit-rounds 1
+# started 2026-12-16T11:34:32.111145+00:00
+
+
+[20:34:52] Explicit valence for atom # 5 O, 3, is greater than permitted
+[20:34:54] Explicit valence for atom # 5 O, 3, is greater than permitted
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 2: ValueError: step S2: execute_ops failed: Op [0] add_group: ValueError: fragment must contain exactly one `*` attachment atom; found 0 in 'Oc1ccc(C(F)(F)F)cc1'
+  op_dict: {'op': 'add_group', 'map_idx': 6, 'fragment_smiles': 'Oc1ccc(C(F)(F)F)cc1', 'order': 1}
