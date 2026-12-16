@@ -32,7 +32,16 @@
 7. 종합 결론과 우선 검토 경로
 8. 참고문헌
 
-최대 20쪽으로 작성한다. 실제 사용한 보고서 작성 모델의 이름과 식별자를 표기한다. 예: `사용 모델: Solar Mini 4.5 (solar-mini-4-5)`. 실제 사용하지 않은 모델을 사용 모델로 기재하지 않는다.
+최대 20쪽으로 작성한다. 보고서 작성 모델은 **Solar Mini 4.5 (`upstage/solar-mini-4-5`)** 로 고정하고, 기본 variant는 **`max`** (`reasoningEffort: max`)로 한다. 실제 사용한 model/provider/variant/reasoningEffort, context/output limit, 작성 시점의 컨텍스트 창/컴팩션 상태, 모델/변형 선택 방법을 표기한다. 실제 사용하지 않은 모델을 사용 모델로 기재하지 않는다.
+
+## 사용 모델 및 실행 조건
+
+- 작성 전에 `/api/model/default`와 `/api/session/{sessionID}/context/usage`로 model/provider/variant/reasoningEffort, context/output limit, 현재 컨텍스트 창/컴팩션 상태를 확인한다.
+- 보고서에 위 실제 값과 선택 방법(CLI `--model ...#max`, `/report` 커맨드, 세션 설정 등)을 기재한다. 가능하면 입력/출력/reasoning 토큰 사용량도 기재한다.
+- `--thinking`은 thinking 블록을 표시하는 옵션이며 reasoning level을 바꾸는 옵션이 아니다.
+- reasoning level은 설정이며, 더 많은 reasoning 토큰이나 더 나은 답을 보장하지 않는다. `#max`와 `#medium`의 토큰 수는 프롬프트/세션에 따라 달라질 수 있다.
+- `/report` 커맨드가 있으면 `model: upstage/solar-mini-4-5#max`로 실행하고, 없으면 `opencode run --model upstage/solar-mini-4-5#max ...`를 사용한다.
+- 확인하지 못한 값은 추정하지 말고 "확인 필요"로 표시한다.
 
 ## 문체와 편집
 - 한국어로 자연스럽고 간결하게 작성한다.
@@ -50,4 +59,4 @@
 - 모델 예측과 문헌·실험 사실을 구분했는가?
 - 경로의 각 단계에 조건 및 수율의 제공 여부가 표시됐는가?
 - 보고서가 20쪽 이내이고 간결한가?
-- 실제 사용한 보고서 작성 모델명과 식별자를 기재했는가?
+- 보고서 작성 모델(Solar Mini 4.5)과 variant/max, 컨텍스트/실행 조건을 확인·기재했는가?
