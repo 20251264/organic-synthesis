@@ -3,6 +3,7 @@
 ## 모델
 
 - 저장소: [rxn4chemistry/rxn_yields](https://github.com/rxn4chemistry/rxn_yields)
+- 로컬 소스 커밋: `d9e6b87ce1b881978490d68bfc00021e3b48127a`
 - 사용 체크포인트: `uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2`
 - 로컬 소스 경로: `rxn_yields_src/trained_models/uspto/`
 - 환경: Conda `yields_py38`; CPU 추론

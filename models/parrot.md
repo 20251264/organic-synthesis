@@ -3,6 +3,7 @@
 ## 모델
 
 - 저장소: [wangxr0526/Parrot](https://github.com/wangxr0526/Parrot)
+- 로컬 소스 커밋: `0fb2325567e21011589641544e32427c8244e2a9`
 - 실행 설정: `Parrot/configs/config_inference_use_uspto.yaml`
 - 체크포인트: `Parrot/outputs/Parrot_train_in_USPTO_Condition_enhance`
 - 환경: Conda `parrot_py39`, Python 3.9, PyTorch 1.13.1 CPU, Transformers 4.18.0, NumPy 1.26.4
