@@ -12,6 +12,18 @@
 - 모델 이름·버전·식별자, 실행 설정과 날짜
 - 참고 문헌, 실행 로그, 사용자가 제공한 분석 자료
 
+라세미체 플루옥세틴 보고서를 작성할 때는 현재 DOCX만 요약하지 말고 다음 최신 자료를 먼저 읽는다.
+
+- `report/report_template.md`
+- `report/source_manifest.md`
+- `data/results/literature/model_comparison.md`
+- `data/results/literature/fluoxetine_route_comparison.md`
+- `data/results/aizynthfinder/candidate_screening.md`
+- `models/aizynthfinder.md`, `models/parrot.md`, `models/askcos_context_recommender.md`, `models/rxn_yields.md`, `models/synthex.md`
+- `docs/yield_model_calibration.md`
+
+최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다.
+
 정보가 빠졌으면 가능한 자료만으로 초안을 작성하고, 확인되지 않은 항목은 `미제공` 또는 `확인 필요`로 표시한다. 모델 실행이 불가능한 환경이면 실행했다고 표현하지 말고, 필요한 입력이나 실행 결과를 명시한다.
 
 ## 작업 순서
