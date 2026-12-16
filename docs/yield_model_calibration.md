@@ -3,6 +3,30 @@
 ## 목표
 모델의 숫자를 실제 의미가 있는 수율(%)로 해석할 수 있는지 검증하고, 보고서에서 AI 예측·문헌 수율·실험값을 분리한다. 수율 숫자를 단순히 채우기 위해 서로 다른 값의 단위를 혼합하면 모델 비교가 왜곡되므로 보정 단계가 필요하다.
 
+## 훈련 파일 확보 방법
+
+1. [공식 Box 공유 폴더](https://ibm.ent.box.com/v/uspto-yields-data)를 브라우저에서 엽니다.
+2. 루트의 `milligram_train_random_split.tsv` (42,758,932 bytes)를 내려받습니다. 이 파일은 RXN Yields의 milligram 규모 무작위 훈련 분할입니다.
+3. 파일을 `rxn_yields_src/data/uspto/milligram_train_random_split.tsv`에 둡니다. 모델 체크아웃과 훈련 데이터는 대용량·외부 자료이므로 Git에 올리지 않습니다.
+4. 파일의 크기와 SHA-256을 확인한 뒤 scaler를 계산합니다.
+
+```powershell
+Get-Item rxn_yields_src/data/uspto/milligram_train_random_split.tsv | Select-Object Name,Length
+Get-FileHash rxn_yields_src/data/uspto/milligram_train_random_split.tsv -Algorithm SHA256
+conda run -n yields_py38 python src/extract_yield_scaler.py `
+  --input rxn_yields_src/data/uspto/milligram_train_random_split.tsv `
+  --output data/results/rxn_yields/scaler.json
+```
+
+계산된 scaler로 예측을 환산합니다.
+
+```powershell
+conda run -n yields_py38 python src/predict_yield.py `
+  --checkpoint rxn_yields_src/trained_models/uspto/uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2 `
+  --input data/inputs/fluoxetine_reactions.txt `
+  --output data/results/rxn_yields/fluoxetine_yields_percent.json `
+  --scaler-json data/results/rxn_yields/scaler.json
+```
 ## RXN Yields 보정 절차
 
 1. 체크포인트가 학습한 데이터 분할 `milligram_train_random_split.tsv`를 확보한다. milligram 분할은 반응 규모에 따른 수율 분포 차이를 고려해 선택한다. 해당 데이터셋은 USPTO 반응 수율을 특허에서 추출한 자료다. [데이터 분할 설명](https://rxn4chemistry.github.io/rxn_yields/uspto_data_exploration/)

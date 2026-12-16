@@ -14,6 +14,10 @@ def main() -> None:
     parser.add_argument("--input", required=True, help="Text file with one reaction SMILES per line")
     parser.add_argument("--output", required=True, help="JSON output path")
     parser.add_argument(
+        "--scaler-json",
+        help="Scaler metadata from src/extract_yield_scaler.py; alternatively pass mean and std",
+    )
+    parser.add_argument(
         "--yield-mean", type=float,
         help="Training-split mean of the model's scaled-yield labels (fraction units)",
     )
@@ -22,6 +26,13 @@ def main() -> None:
         help="Training-split standard deviation of the model's scaled-yield labels (fraction units)",
     )
     args = parser.parse_args()
+
+    if args.scaler_json:
+        if args.yield_mean is not None or args.yield_std is not None:
+            parser.error("Use --scaler-json or --yield-mean/--yield-std, not both")
+        scaler = json.loads(Path(args.scaler_json).read_text(encoding="utf-8"))
+        args.yield_mean = float(scaler["mean_fraction"])
+        args.yield_std = float(scaler["std_fraction_sample"])
 
     if (args.yield_mean is None) != (args.yield_std is None):
         parser.error("--yield-mean and --yield-std must be provided together")
