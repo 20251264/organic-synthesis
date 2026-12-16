@@ -4,6 +4,16 @@
 
 AiZynthFinder가 2단계 경로를 제안했습니다. 두 조건 모델과 수율 모델에는 같은 forward reaction SMILES를 입력했습니다.
 
+## p-chloro 대체 경로 검토
+
+문헌에 더 높은 수율의 p-chloro O-아릴화 경로가 있으므로, 같은 아미노 알코올에서 p-chlorobenzotrifluoride를 쓰는 반응을 추가 입력했다. 경로를 달리해 수율 모델의 판단이 바뀌는지 확인하고, 모델 조건을 문헌 조건과 비교하기 위한 것이다.
+
+| 모델 | 상위 조건/출력 | 비교 해석 |
+|---|---|---|
+| Parrot | NaH/DMF; 2위 NaH/DMSO; 3위 t-BuOK/DMSO | t-BuOK 염기는 문헌 대안과 겹치나 NMP 용매는 상위안에 없음. 온도 미제공 |
+| ASKCOS Context | DMSO/NaH, 340.68 K (67.53 °C); 3위 DMSO/t-BuOK, 352.26 K (79.11 °C) | 특허의 염기·용매 조건과 일부 후보가 겹침. 모델 온도는 문헌 조건과 다를 수 있음 |
+| RXN Yields | z = -0.8438; 전체 통계 기반 근사 34.36% | 특허 수율 87–90%와 불일치. 근사 환산 및 낮은 평가 성능(R² 0.1945) 때문에 이를 모델 한계 사례로 취급 |
+
 ## 합성 조건
 
 | 단계 | Parrot top-1 | ASKCOS Context top-1 | 비교 |

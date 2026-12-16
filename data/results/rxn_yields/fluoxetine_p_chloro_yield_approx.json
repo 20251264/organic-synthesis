@@ -1,0 +1,12 @@
+{
+  "model": "rxn4chemistry/rxn_yields",
+  "checkpoint": "uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2",
+  "reaction_smiles": "CNCCC(O)c1ccccc1.Clc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "predicted_standardized_yield": -0.8437802195549011,
+  "calibration_type": "approximate; public full-milligram-dataset statistics",
+  "mean_percent": 56.841559,
+  "std_percent": 26.642160,
+  "approximate_predicted_yield_percent": 34.36,
+  "calibration_source": "https://rxn4chemistry.github.io/rxn_yields/uspto_data_exploration/",
+  "limitation": "The public aggregate statistics are not the exact checkpoint training-split statistics. This is not an experimental or literature yield. The result conflicts with patent examples and should be treated as a model limitation, not evidence of low experimental yield."
+}

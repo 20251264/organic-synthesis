@@ -19,3 +19,11 @@
 | 2. 대안 | DMSO, potassium hydroxide 후보 (`O[K]`) | 368.09 K (94.94 °C) | 0.0359 |
 
 점수는 모델 ranking score이며 확률이나 수율이 아닙니다. reagent 목록, 제시량, temperature는 자동 추천 결과로 보존했으며 최적화된 실험 처방으로 간주하지 않습니다. 1단계 상위 조합은 환원제가 빠져 있어 반응에 사용할 완결된 조건으로 볼 수 없습니다.
+
+## p-chloro 문헌 대안 입력
+
+입력: `CNCCC(O)c1ccccc1.Clc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1`
+
+결과 파일: `data/results/askcos_context/fluoxetine_p_chloro.json`
+
+Top-1은 DMSO/NaH, 340.68 K (67.53 °C)이며, Top-3는 DMSO/t-BuOK, 352.26 K (79.11 °C)다. 특허의 KOH/DMSO 고온 조건과 t-BuOK/NMP 조건을 각각 직접 재현하지는 않지만, 염기·용매 후보 일부와 온도 범위를 비교할 근거를 제공한다. 모델의 조건 추천은 실행 처방이나 수율 보증이 아니다.

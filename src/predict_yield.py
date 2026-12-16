@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 from rxnfp.models import SmilesClassificationModel
 
 
@@ -58,6 +59,7 @@ def main() -> None:
         use_cuda=False,
     )
     predictions, _ = model.predict(reactions)
+    predictions = np.asarray(predictions).reshape(-1)
 
     payload = []
     for reaction, prediction in zip(reactions, predictions):

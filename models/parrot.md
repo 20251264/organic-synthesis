@@ -17,6 +17,15 @@
 |---|---|---:|
 | 1. 아미노 케톤 → 아미노 알코올 | NaBH₄, 메탄올 | -1.5630 |
 | 2. 아미노 알코올 + p-fluorobenzotrifluoride → fluoxetine | NaH, DMSO | -1.3494 |
+| 대안: 아미노 알코올 + p-chlorobenzotrifluoride → fluoxetine | NaH, DMF | -1.0490 |
 
 Parrot은 상위 15개 조건 조합을 출력합니다. `scores`는 모델의 ranking score이며 확률이나 수율이 아닙니다. 촉매는 두 단계 모두 비어 있고 반응 온도는 이 설정으로 예측하지 않았습니다. 모델 제안은 실험 조건으로 검증된 값이 아닙니다.
+
+## p-chloro 문헌 대안 입력 결과
+
+입력: `CNCCC(O)c1ccccc1.Clc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1`
+
+결과 파일: `data/results/parrot/fluoxetine_p_chloro_conditions.csv`
+
+Top-1은 NaH/DMF, Top-2는 NaH/DMSO, Top-3는 t-BuOK/DMSO였다. 특허 대안 조건인 t-BuOK/NMP와 비교할 때 염기 종류는 상위 후보에서 재현됐지만 용매는 다르다. Parrot 점수는 조건 순위 점수이지 성공확률·수율이 아니며 온도도 출력하지 않는다.
 

@@ -1,0 +1,16 @@
+rxn_smiles,top-k,catalyst1,solvent1,solvent2,reagent1,reagent2,scores
+CNCCC(O)c1ccccc1.FC(F)(F)c1ccc(Cl)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1,top-1,,CN(C)C=O,,[H-].[Na+],,-1.049
+,top-2,,CS(C)=O,,[H-].[Na+],,-2.1376
+,top-3,,CC(=O)N(C)C,,[H-].[Na+],,-2.8721
+,top-4,,CN(C)C=O,,O,[H-].[Na+],-3.0581
+,top-5,,CN(C)C=O,,[H][H],[H-].[Na+],-3.5542
+,top-6,,CS(C)=O,,O,[H-].[Na+],-3.6518
+,top-7,,CC(=O)N(C)C,,O,[H-].[Na+],-4.4326
+,top-8,,CS(C)=O,,[H][H],[H-].[Na+],-5.3951
+,top-9,C1COCCOCCOCCOCCOCCO1,CN(C)C=O,,[H-].[Na+],,-5.7267
+,top-10,,CC(=O)N(C)C,,CC(C)(C)[O-].[K+],,-6.0657
+,top-11,C1COCCOCCOCCOCCOCCO1,CS(C)=O,,[H-].[Na+],,-6.5736
+,top-12,C1COCCOCCOCCOCCOCCO1,Cc1ccccc1,,[H-].[Na+],,-7.5626
+,top-13,C1COCCOCCOCCOCCOCCO1,CN(C)C=O,,O,[H-].[Na+],-7.5938
+,top-14,C1COCCOCCOCCOCCOCCO1,CS(C)=O,,O,[H-].[Na+],-7.5941
+,top-15,C1COCCOCCOCCOCCOCCO1,CS(C)=O,,CC(C)(C)[O-].[K+],,-8.9973

@@ -1,0 +1,126 @@
+﻿[
+    {
+        "agents":  [
+                       {
+                           "smi_or_name":  "CNCCC(O)c1ccccc1",
+                           "role":  "REACTANT",
+                           "amt":  1.0
+                       },
+                       {
+                           "smi_or_name":  "Clc1ccc(C(F)(F)F)cc1",
+                           "role":  "REACTANT",
+                           "amt":  1.412632942199707
+                       },
+                       {
+                           "smi_or_name":  "CS(C)=O",
+                           "amt":  8.585911750793457
+                       },
+                       {
+                           "smi_or_name":  "[NaH]",
+                           "amt":  1.5109072923660278
+                       }
+                   ],
+        "temperature":  340.68362417221067,
+        "score":  0.06104461749502689
+    },
+    {
+        "agents":  [
+                       {
+                           "smi_or_name":  "CNCCC(O)c1ccccc1",
+                           "role":  "REACTANT",
+                           "amt":  1.0
+                       },
+                       {
+                           "smi_or_name":  "Clc1ccc(C(F)(F)F)cc1",
+                           "role":  "REACTANT",
+                           "amt":  1.3876566886901855
+                       },
+                       {
+                           "smi_or_name":  "O",
+                           "amt":  214.0441436767578
+                       },
+                       {
+                           "smi_or_name":  "CS(C)=O",
+                           "amt":  9.344399452209473
+                       },
+                       {
+                           "smi_or_name":  "[NaH]",
+                           "amt":  1.5913162231445312
+                       }
+                   ],
+        "temperature":  336.8010920226574,
+        "score":  0.022715124418348522
+    },
+    {
+        "agents":  [
+                       {
+                           "smi_or_name":  "CNCCC(O)c1ccccc1",
+                           "role":  "REACTANT",
+                           "amt":  1.0
+                       },
+                       {
+                           "smi_or_name":  "Clc1ccc(C(F)(F)F)cc1",
+                           "role":  "REACTANT",
+                           "amt":  1.4188822507858276
+                       },
+                       {
+                           "smi_or_name":  "CS(C)=O",
+                           "amt":  8.552350044250488
+                       },
+                       {
+                           "smi_or_name":  "CC(C)(C)O[K]",
+                           "amt":  1.418296217918396
+                       }
+                   ],
+        "temperature":  352.2590957522392,
+        "score":  0.01936852249456506
+    },
+    {
+        "agents":  [
+                       {
+                           "smi_or_name":  "CNCCC(O)c1ccccc1",
+                           "role":  "REACTANT",
+                           "amt":  1.0
+                       },
+                       {
+                           "smi_or_name":  "Clc1ccc(C(F)(F)F)cc1",
+                           "role":  "REACTANT",
+                           "amt":  1.4464002847671509
+                       },
+                       {
+                           "smi_or_name":  "CS(C)=O",
+                           "amt":  6.774425029754639
+                       },
+                       {
+                           "smi_or_name":  "O[K]",
+                           "amt":  6.122810363769531
+                       }
+                   ],
+        "temperature":  363.933946609497,
+        "score":  0.018212965807313058
+    },
+    {
+        "agents":  [
+                       {
+                           "smi_or_name":  "CNCCC(O)c1ccccc1",
+                           "role":  "REACTANT",
+                           "amt":  1.0
+                       },
+                       {
+                           "smi_or_name":  "Clc1ccc(C(F)(F)F)cc1",
+                           "role":  "REACTANT",
+                           "amt":  1.4493839740753174
+                       },
+                       {
+                           "smi_or_name":  "[NaH]",
+                           "amt":  1.1811604499816895
+                       },
+                       {
+                           "smi_or_name":  "CC(=O)N(C)C",
+                           "amt":  10.3108491897583
+                       }
+                   ],
+        "temperature":  347.7666118919849,
+        "score":  0.016154918422403266
+    }
+]
