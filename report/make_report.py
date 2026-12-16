@@ -233,7 +233,9 @@ body("문헌은 p-chloro/KOH/DMSO 100 °C 10 h에서 fluoxetine hydrochloride 87
      "p-chloro/t-BuOK/NMP 80 °C 6 h에서 free base 90%를 보고합니다. "
      "반면 p-fluoro/NaH/DMSO 기존 경로는 hydrochloride 63%로 보고되며 취급 위험도 지적됩니다. "
      "따라서 경로 타당성과 조건 일부는 문헌과 겹치지만, 수율은 근사 AI 예측과 다른 조건의 문헌값이 직접 일치하지 않습니다.")
-body("DRFP는 Buchwald–Hartwig용 체크포인트라 플루옥세틴에 적용하지 않았고, 정확한 RXN Yields 훈련 분할 scaler는 확보하지 못했습니다. "
+body("DRFP는 Buchwald–Hartwig용 체크포인트라 플루옥세틴에 적용하지 않았고, SynthEx/Solar Pro 4는 3회 실행 모두 유효 경로를 제공하지 못했습니다. "
+     "AiZynthFinder의 N,N-dimethyl 3단계 대안은 마지막 N-demethylation 입력이 불완전합니다. "
+     "정확한 RXN Yields 훈련 분할 scaler는 확보하지 못했습니다. "
      "실험적 검증, ADMET 최종 필터, 최종 후보 선정은 미수행입니다. "
      "우선 검토 경로는 p-chloro/KOH/DMSO 또는 p-chloro/t-BuOK/NMP 문헌 조건이며, "
      "1단계 환원제와 조건 완성도, 안전성, 실제 수율·순도 확인이 다음 단계입니다.", space_after=8)
@@ -267,7 +269,7 @@ bullet("라세미체를 대상으로 하여 비대칭 촉매나 입체선택성 
 bullet("특허와 교육용 보고에 실험 경로가 있어 AI 예측과 비교하고 실패·불일치를 분석할 기준을 확보할 수 있습니다.")
 bullet("SMILES에 입체화학이 없으므로 거울상 조성이나 제조 재현성은 이 보고서의 결론이 아닙니다.", space_after=6)
 
-body("범위: 2단계 경로의 예측·비교·한계 검토까지입니다. "
+body("범위: 주 2단계 경로와 N,N-dimethyl 3단계 대안(마지막 N-demethylation 단계 불완전 포함)의 예측·비교·한계 검토까지입니다. "
      "스케일업, 비용, 독성, ADMET, 실제 합성·분석은 포함하지 않습니다. "
      "문헌값의 염 형태(hydrochloride vs free base)와 출발물질·조건이 다르므로, "
      "수율을 하나의 경로 전체 값으로 합산하지 않습니다.", space_after=6)
@@ -278,6 +280,7 @@ body("범위: 2단계 경로의 예측·비교·한계 검토까지입니다. "
 h1("2. 사용한 모델과 실행 정보")
 body("경로 생성은 후보 반응 경로를 만들고, 조건 예측은 각 변환에 필요한 반응 환경(촉매·용매·염기·온도)을 연결하며, "
      "수율 예측은 단계별 점수를 단위가 있는 참고값으로 해석하기 위해 사용했습니다. "
+     "SynthEx는 LLM agent 기반 경로 생성 모델로 검토했지만, 3회 실행 모두 유효한 플루옥세틴 경로를 제공하지 못했습니다. "
      "DRFP는 교차 표현 방식 비교를 위해 검토했지만, 저장된 체크포인트가 Buchwald–Hartwig 반응용이어서 플루옥세틴에는 적용하지 않았습니다. "
      "모델 출력은 예측이며 실험 조건이 아닙니다.", space_after=6)
 
@@ -304,6 +307,10 @@ add_table(
          "`drfp/notebooks/buchwald_hartwig_model.pkl`; Buchwald–Hartwig 도메인",
          "XGBoost 3.2.0 직렬화 호환 오류",
          "미실행/미제공; 플루옥세틴 수율 모델로 사용하지 않음"],
+        ["합성 경로(LLM agent)", "SynthEx + Solar Pro 4(경로 백엔드), SynthEx commit e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+         "`configs/synthex.solar.yml`; 3 runs(diverse/constrained/canonical); AiZynthFinder leaf completion off",
+         "Windows, Python 3.14.7, `synthex/.venv`",
+         "`data/results/synthex/*`; 유효 경로 없음(실패/미제공)"],
         ["보고서 작성", "Solar Mini 4.5 (upstage/solar-mini-4-5), variant max",
          "`reasoningEffort: max`; context/output 524,288/131,072",
          "현재 세션 및 `/report` 커맨드 설정",
@@ -326,6 +333,15 @@ body("Parrot의 `scores`는 조건 순위 점수이고 확률·수율이 아닙�
      "ASKCOS의 점수 역시 ranking score이며 온도만 별도로 반환됩니다. "
      "RXN Yields의 출력은 표준화된 회귀 값이므로 백분율로 그대로 읽으면 안 되고, "
      "아래 근사 역변환은 공개 전체 통계 기반 근사치입니다.", space_after=4)
+
+body("SynthEx는 Solar Pro 4를 경로 작성 백엔드로 쓰는 LLM agent 파이프라인입니다. "
+     "`fluoxetine_diverse`는 3전략 중 2개가 route builder 오류(중복 add_bond, 단계 2의 map id 부재)로 실패하고, "
+     "1개 1단계 ether 절단 경로는 벤질아민 중간체를 누락해 Critic이 blocking 판정했습니다. "
+     "`fluoxetine_constrained`와 `fluoxetine_canonical`은 경로 생성 단계에서 각각 중복 결합과 "
+     "attachment marker 없는 add_group 오류로 실패했습니다. "
+     "LLM 사용량은 36 calls/62,636 tokens, 13/6,945, 15/9,032입니다. "
+     "따라서 SynthEx는 유효한 플루옥세틴 경로를 추가 제공하지 못했고, 결과는 실패/미제공으로 기록합니다. "
+     "경로 백엔드는 Solar Pro 4이며, 이 보고서 작성은 별도의 Solar Mini 4.5(max)로 수행했습니다.", space_after=4)
 
 p = doc.add_paragraph()
 p.paragraph_format.space_after = Pt(2)
@@ -400,6 +416,45 @@ add_table(
 )
 caption("표 5. p-클로로 대안의 조건·수율 상세.")
 
+h2("3-2. N,N-dimethyl 3단계 대안")
+body("AiZynthFinder의 순위 출력에는 N,N-dimethyl 아미노 케톤에서 시작해 "
+     "환원, p-F O-arylation, N-demethylation을 거치는 3단계 변형이 포함됩니다. "
+     "1·2단계는 주 경로의 환원과 아릴 에터화에 대응하지만, 3단계 N-demethylation은 "
+     "분해 시약과 부산물을 포함하지 않은 형식 입력입니다.", space_after=4)
+
+add_table(
+    ["단계", "반응물 → 생성물", "Parrot top-1", "ASKCOS top-1", "RXN Yields(표준화 → 근사)", "해석/상태"],
+    [
+        ["1",
+         "`CN(C)CCC(=O)c1ccccc1` → `CN(C)CCC(O)c1ccccc1`\n(N,N-dimethyl amino ketone → 알코올)",
+         "NaBH₄/MeOH, -1.4400",
+         "EtOH/NaBH₄, 273.39 K (0.24 °C), 0.0256",
+         "0.7222 → 약 76.08%",
+         "환원 단계; ASKCOS 첫 단계 온도는 0 °C 부근이라 화학적 재검토 필요"],
+        ["2",
+         "`CN(C)CCC(O)c1ccccc1` + `Fc1ccc(C(F)(F)F)cc1` → `CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1`\n(N,N-dimethyl O-aryl 플루옥세틴)",
+         "NaH/DMF, -1.6741",
+         "DMSO/NaH, 331.89 K (58.74 °C), 0.0771",
+         "-0.8442 → 약 34.35%",
+         "O-arylation; 주 경로 2단계와 유사"],
+        ["3",
+         "`CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1` → `CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1`\n(N-demethylation, 형식 입력)",
+         "NH₃/MeOH, -2.7580",
+         "MeOH만, 334.36 K (61.21 °C), 0.0117",
+         "0.3448 → 약 66.03%",
+         "분해 시약/부산물이 없는 불완전 입력; 조건/수율로 해석하지 않음"],
+    ],
+    widths_cm=[1.2, 4.0, 3.0, 3.6, 3.6, 4.6],
+    font_size=7.8,
+    header_size=8.2,
+)
+caption("표 6. N,N-dimethyl 3단계 대안의 조건·수율. 3단계는 불완전한 형식 입력이므로 예측값이 아님.")
+
+body("1·2단계는 주 경로와 유사한 환원/O-arylation이지만, 3단계는 N-demethylation 시약과 "
+     "부산물이 빠진 형식 입력입니다. 따라서 이 대안은 1·2단계까지만 화학적으로 해석되며, "
+     "전체 경로 수율이나 최종 후보 근거로는 사용하지 않습니다. "
+     "주 2단계 경로가 이 보고서의 주 경로입니다.", space_after=6)
+
 # ---------------------------------------------------------------------------
 # 4. Comparison and literature
 # ---------------------------------------------------------------------------
@@ -431,7 +486,7 @@ add_table(
     font_size=8.0,
     header_size=8.4,
 )
-caption("표 6. 모델 간 조건·수율 비교. 점수는 모델별 순위/표준화 값이며 확률이 아님.")
+caption("표 7. 모델 간 조건·수율 비교. 점수는 모델별 순위/표준화 값이며 확률이 아님.")
 
 add_table(
     ["출처/문헌 경로", "조건", "생성물 형태/수율", "이 보고서와의 관계"],
@@ -457,7 +512,7 @@ add_table(
     font_size=8.0,
     header_size=8.4,
 )
-caption("표 7. 문헌 대조. 문헌값은 서로 다른 출발물질·조건·염 형태의 실험 보고값이며, "
+caption("표 8. 문헌 대조. 문헌값은 서로 다른 출발물질·조건·염 형태의 실험 보고값이며, "
         "AI 단계별 예측값이나 하나의 경로 전체 수율로 대체하지 않음.")
 
 body("비교 결론: 경로는 타당하고, 2단계의 NaH/DMSO는 문헌의 기존 p-F 경로와 겹칩니다. "
@@ -498,12 +553,16 @@ add_table(
          "실험적 효능/안전성/최종 선정 결론 불가", "실험 및 후속 필터 필요"],
         ["문헌 비교 가능성", "비교 주의", "염 형태(HCl/free base), 출발물질, 조건이 다름",
          "수율을 직접 합산/비교하면 왜곡", "조건·형태·출처를 함께 기록"],
+        ["SynthEx", "실패/유효 경로 없음", "diverse: 2개 route builder 오류 + 1개 불완전 경로(Critic blocking); constrained/canonical: routes 단계 add_bond/add_group 오류",
+         "유효 플루옥세틴 경로 추가 없음", "실패 사례로 기록; 그래프 연산/attachment 검증 후 재실행"],
+        ["N,N-dimethyl 3단계", "3단계 입력 불완전", "N-demethylation 형식 입력에 분해 시약/부산물 없음",
+         "1·2단계만 해석 가능; 전체 수율/최종 후보 근거 불가", "3단계 반응식 보완 후 재평가"],
     ],
     widths_cm=[3.0, 3.0, 4.4, 4.2, 5.4],
     font_size=8.0,
     header_size=8.4,
 )
-caption("표 8. 실패/미제공/한계와 대응.")
+caption("표 9. 실패/미제공/한계와 대응.")
 
 body("성능 해석: RXN Yields의 기존 평가 R²는 약 0.19로 제한적이며, "
      "근사 역변환은 공개 전체 통계의 평균/표준편차를 사용하므로 훈련 분할과 분포가 다를 수 있습니다. "
@@ -536,12 +595,16 @@ add_table(
          "선택 방법(세션/`/report` 설정)을 기록", "확인"],
         ["10", "컨텍스트", "작성 전 창 64,250/524,288, compacted true/count 1", "컴팩션 후 측정값",
          "컴팩션 전 이력은 창에 없음; 필요 시 별도 기록", "기록 완료"],
+        ["11", "실패/미제공", "SynthEx 3회 실행", "diverse 2/3 실패 + 1 불완전; constrained/canonical routes 단계 실패",
+         "유효 경로 없음; 그래프 연산/attachment 검증 후 재실행", "미제공/실패"],
+        ["12", "불완전", "N,N-dimethyl 3단계 N-demethylation", "분해 시약/부산물 없는 형식 입력",
+         "반응식 보완 후 조건/수율 재평가", "불완전/확인 필요"],
     ],
     widths_cm=[1.4, 2.4, 4.0, 4.6, 5.4, 2.6],
     font_size=7.8,
     header_size=8.2,
 )
-caption("표 9. 확인 사항: 누락/모순/불명확 항목과 처리.")
+caption("표 10. 확인 사항: 누락/모순/불명확 항목과 처리.")
 
 # ---------------------------------------------------------------------------
 # 6. Conclusion
@@ -552,7 +615,9 @@ body("예측 경로는 라세미체 플루옥세틴의 핵심 변환(케톤 환�
      "p-Cl 대안은 KOH/DMSO와 t-BuOK/NMP 문헌 조건과 염기·용매 일부에서 겹칩니다. "
      "그러나 ASKCOS 1단계 상위안의 환원제 누락, Parrot의 온도/촉매 제한, "
      "RXN Yields의 근사 통계와 낮은 R², p-Cl 34.36%와 문헌 87–90%의 불일치는 "
-     "예측을 그대로 실험 처방으로 채택하지 말아야 함을 보여줍니다.", space_after=4)
+     "예측을 그대로 실험 처방으로 채택하지 말아야 함을 보여줍니다. "
+     "SynthEx는 3회 실행 모두 유효 경로를 제공하지 못했고, N,N-dimethyl 대안의 3단계는 "
+     "불완전한 형식 입력이므로 각각 실패/미제공/불완전으로 기록합니다.", space_after=4)
 
 body("우선 검토 경로는 다음과 같습니다. "
      "① p-Cl/KOH/DMSO 100 °C 10 h(hydrochloride 87%) 또는 ② p-Cl/t-BuOK/NMP 80 °C 6 h(free base 90%)를 "
@@ -560,7 +625,9 @@ body("우선 검토 경로는 다음과 같습니다. "
      "③ p-F/NaH/DMSO는 문헌 63%(hydrochloride)와 취급 위험이 있으므로 안전성 검토 후 제한적으로 검토합니다. "
      "④ 1단계는 NaBH₄/MeOH와 LiAlH₄/THF(저온) 중 환원제·온도·기질 용해도 관점에서 확인하고, "
      "ASKCOS 상위안의 불완전한 조건을 보완합니다. "
-     "⑤ 이후 실제 수율/순도/염 형태를 측정하고, 필요 시 ADMET/물성 필터와 최종 후보 선정을 진행합니다.", space_after=4)
+     "⑤ 이후 실제 수율/순도/염 형태를 측정하고, 필요 시 ADMET/물성 필터와 최종 후보 선정을 진행합니다. "
+     "⑥ N,N-dimethyl 3단계는 3단계 반응식을 보완해 재평가하고, SynthEx 실패는 "
+     "그래프 연산/attachment 검증 후 재실행 여부를 결정합니다.", space_after=4)
 
 add_table(
     ["우선순위", "경로/확인", "근거", "다음 확인", "주의"],
@@ -577,12 +644,16 @@ add_table(
          "수율/순도/염 형태/안전성, ADMET/물성", "예측을 실험 결과로 대체하지 않음"],
         ["6", "모델 개선", "정확한 scaler, DRFP 재학습",
          "파일/데이터 확보 후 재산출/재학습", "개선 전 근사/도메인 한계 유지"],
+        ["7", "N,N-dimethyl 3단계 보완", "1·2단계 조건/수율 후보; 3단계 형식 입력 불완전",
+         "N-demethylation 반응식/시약/부산물 보완 후 재평가", "3단계 예측값은 사용하지 않음"],
+        ["8", "SynthEx 재실행/한계 기록", "3회 실행 모두 유효 경로 없음",
+         "그래프 연산/attachment 검증 후 필요 시 재실행", "개선 전 실패/미제공 유지"],
     ],
     widths_cm=[2.0, 4.6, 4.6, 4.4, 4.6],
     font_size=8.0,
     header_size=8.4,
 )
-caption("표 10. 우선 검토 경로와 다음 확인 사항.")
+caption("표 11. 우선 검토 경로와 다음 확인 사항.")
 
 body("이 보고서는 중간 보고서이므로 최종 후보/순위/ADMET 결과를 제시하지 않습니다. "
      "실험적 검증, 독성/임상, 상업적 제조성은 범위 밖이며, "
@@ -596,17 +667,18 @@ add_table(
     ["점검 항목", "결과"],
     [
         ["물질명과 구조(SMILES) 일치", "일치: 라세미체 플루옥세틴, free base, 입체화학 미지정"],
-        ["모든 모델 결과에 모델명/출처/실행 정보", "경로/조건/수율 결과에 모델·파일·설정 기재; DRFP는 미사용 명시"],
-        ["미제공 정보를 추측으로 채우지 않음", "Parrot 온도/촉매, ASKCOS 불완전 조건, DRFP 미실행을 미제공/미실행으로 표시"],
-        ["예측과 문헌/실험 사실 구분", "수율은 ‘근사 AI 예측’ 또는 ‘문헌 보고값’으로 표기; 실험 미수행 명시"],
-        ["단계별 조건/수율 제공 여부 표시", "표 4/5/6에 각 단계와 대안의 제공/미제공/불일치 표시"],
+        ["모든 모델 결과에 모델명/출처/실행 정보", "경로/조건/수율 결과에 모델·파일·설정 기재; DRFP는 미사용, SynthEx는 실패로 명시"],
+        ["미제공 정보를 추측으로 채우지 않음", "Parrot 온도/촉매, ASKCOS 불완전 조건, DRFP 미실행, SynthEx 실패/미제공, N,N-dimethyl 3단계 불완전 입력을 표시"],
+        ["예측과 문헌/실험 사실 구분", "수율은 ‘근사 AI 예측’ 또는 ‘문헌 보고값’으로 표기; SynthEx/N,N-dimethyl은 실패/불완전으로 표기; 실험 미수행 명시"],
+        ["단계별 조건/수율 제공 여부 표시", "표 4/5/6(경로/대안)과 표 7/9/10(비교/실패/확인)에 제공/미제공/불일치 표시"],
+        ["SynthEx/N,N-dimethyl 결과 반영", "SynthEx 3회 실패/미제공과 N,N-dimethyl 3단계 불완전 입력을 표 7/9/10에 기록; 최종 점검에서도 실패/불완전으로 표시"],
         ["20쪽 이내/간결성", "이 보고서는 20쪽 이내로 작성(표/그림 포함)"],
         ["작성 모델/variant/컨텍스트 조건 기록", "표 1에 Solar Mini 4.5 max, context/output, 컴팩션 상태, 선택 방법 기록"],
     ],
     widths_cm=[6.0, 10.8],
     font_size=9,
 )
-caption("표 11. 보고서 최종 점검.")
+caption("표 12. 보고서 최종 점검.")
 
 # ---------------------------------------------------------------------------
 # References
@@ -618,7 +690,8 @@ refs = [
     "ASKCOS Context Recommender v2 FP (mlpds_mit/askcosv2/context_recommender), commit d3422bf7681d6dd62abec214ac2ddbb319d6031f; `models/askcos_context_recommender.md`; `data/results/askcos_context/*.json`.",
     "rxn4chemistry/rxn_yields, commit d9e6b87ce1b881978490d68bfc00021e3b48127a; checkpoint `uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2`; `models/rxn_yields.md`; `data/results/rxn_yields/*.json`.",
     "DRFP (reymond-group/drfp); `models/drfp.md`; `drfp/notebooks/buchwald_hartwig_model.pkl` (플루옥세틴 도메인 아님, 직렬화 오류).",
-    "프로젝트 문서: `skill/SKILL.md`, `docs/yield_model_calibration.md`, `data/results/literature/model_comparison.md`, `data/results/literature/fluoxetine_route_comparison.md`.",
+    "SynthEx (schwallergroup/synthex, submission branch), commit e4ff392ef0e9bdd58799922444901d6e76e5e6fd; `models/synthex.md`; `data/results/synthex/*`.",
+    "프로젝트 문서: `skill/SKILL.md`, `docs/yield_model_calibration.md`, `data/results/literature/model_comparison.md`, `data/results/literature/fluoxetine_route_comparison.md`, `models/synthex.md`.",
     "WO1994000416A1, https://patents.google.com/patent/WO1994000416A1/en (lines 118–121 및 Example 1).",
     "US5166437A, https://patents.google.com/patent/US5166437A/en (Example 2).",
     "Perrine et al., J. Chem. Educ. 1998, educational fluoxetine synthesis report, https://chemistry.wilkes.edu/~trujillo/Integrated_Lab/Organic/Prozac/Prozac.pdf.",
