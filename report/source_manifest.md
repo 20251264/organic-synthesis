@@ -10,6 +10,8 @@
 | `data/results/literature/fluoxetine_route_comparison.md` | AI 경로와 실제 특허 경로·문헌 수율 비교 |
 | `data/results/aizynthfinder/candidate_screening.md` | Fluoxetine을 유지한 이유와 aspirin, acetaminophen, ibuprofen 간 빠른 비교 |
 | `docs/yield_model_calibration.md` | 69.83%, 37.49%, 34.36%의 근사 환산식·출처·범위 한계 |
+| `docs/mopac_analysis.md` | 추가 분석: 7개 구조의 PM7 계산 결과와 해석 한계 |
+| `docs/example_report_review.md` | 교수님 예시 보고서에서 반영한 구성·표기 원칙 |
 
 ## 모델별 실행 근거
 
@@ -29,5 +31,9 @@
 3. N,N-dimethyl 경로는 추가 후보로 간략히 다루고, 반응식에서 demethylation 시약·부산물이 빠진 단계는 수율/조건 결론에서 제외한다.
 4. SynthEx의 실패와 DRFP 적용 불가, RXN Yields scaler 근사 문제는 한 개의 짧은 한계 표에 모은다.
 5. 성공한 예측·모델 간 일치·문헌과의 연결을 먼저 설명한다. 실행 로그와 상세 재현 명령은 본문을 채우지 말고 GitHub 자료를 인용한다.
+6. 경로 점수의 의미, 재고 근거, 수율 적용 가능 여부를 구분하고 단계별 통합 검토안을 제시한다.
+7. MOPAC은 별도 추가 분석으로 간단히 요약한다. 기체상 PM7 결과를 반응 장벽, 실험 수율 또는 고체/기체 상태 판정으로 해석하지 않는다.
 
 모든 RXN Yields 퍼센트는 공개 전체 milligram 통계로 환산한 근사 AI 예측이다. 훈련 분할 scaler를 확보하지 못했으며, 이를 실험값이나 문헌값으로 표현하지 않는다.
+
+보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)** 로 표기한다. 이 저장소 환경에서 Solar 호출은 하지 않는다. 최종 보고서는 프로젝트 분석 완료 후 사용자가 지정한 Solar 환경에서 생성한다.
