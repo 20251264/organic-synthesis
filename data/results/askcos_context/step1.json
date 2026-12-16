@@ -1,0 +1,85 @@
+[
+  {
+    "agents": [
+      {
+        "smi_or_name": "CNCCC(=O)c1ccccc1",
+        "role": "REACTANT",
+        "amt": 1.0
+      },
+      {
+        "smi_or_name": "CO",
+        "amt": 22.883092880249023
+      }
+    ],
+    "temperature": 332.82771184444425,
+    "score": 0.0206395126394181
+  },
+  {
+    "agents": [
+      {
+        "smi_or_name": "CNCCC(=O)c1ccccc1",
+        "role": "REACTANT",
+        "amt": 1.0
+      },
+      {
+        "smi_or_name": "Cl",
+        "amt": 1.4552291631698608
+      }
+    ],
+    "temperature": 362.26250569224356,
+    "score": 0.014681845699554441
+  },
+  {
+    "agents": [
+      {
+        "smi_or_name": "CNCCC(=O)c1ccccc1",
+        "role": "REACTANT",
+        "amt": 1.0
+      },
+      {
+        "smi_or_name": "C1CCOC1",
+        "amt": 30.977249145507812
+      }
+    ],
+    "temperature": 318.3361162304878,
+    "score": 0.013755266915641273
+  },
+  {
+    "agents": [
+      {
+        "smi_or_name": "CNCCC(=O)c1ccccc1",
+        "role": "REACTANT",
+        "amt": 1.0
+      },
+      {
+        "smi_or_name": "C1CCOC1",
+        "amt": 58.208065032958984
+      },
+      {
+        "smi_or_name": "[Li][AlH4]",
+        "amt": 2.375636577606201
+      }
+    ],
+    "temperature": 290.20191448330877,
+    "score": 0.013362746984803116
+  },
+  {
+    "agents": [
+      {
+        "smi_or_name": "CNCCC(=O)c1ccccc1",
+        "role": "REACTANT",
+        "amt": 1.0
+      },
+      {
+        "smi_or_name": "CO",
+        "amt": 21.317445755004883
+      },
+      {
+        "smi_or_name": "Cl",
+        "amt": 0.9026831388473511
+      }
+    ],
+    "temperature": 325.7318621277809,
+    "score": 0.013235131902067779
+  }
+]

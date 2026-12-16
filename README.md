@@ -95,7 +95,7 @@
 
 - [x] 프로젝트 목표 및 후보 모델 정리
 - [x] 목표 물질 선정: 라세미체 플루옥세틴 (선정 이유 및 범위 기록)
-- [ ] 모델별 실행 환경 및 라이선스 확인 (AiZynthFinder 경로 추론 완료)
+- [ ] 모델별 실행 환경 및 라이선스 확인 (AiZynthFinder, Parrot, ASKCOS, RXN Yields 실행; DRFP 체크포인트 도메인/호환성 문제 기록)
 - [ ] 예측 파이프라인 통합 (AiZynthFinder 경로, Parrot 조건, rxn_yields 표준화 출력 실행 완료)
 - [ ] 실제 사용 모델명을 기록하는 skill 작성 및 반복 개선
 - [ ] 보고서 생성 및 재현 검토
