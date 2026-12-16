@@ -1,0 +1,65 @@
+[
+  {
+    "name": "fluoxetine_target",
+    "smiles": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+    "final_heat_of_formation_kcal_mol": -160.20919,
+    "dipole_debye": 5.204,
+    "homo_ev": -9.228,
+    "lumo_ev": -0.363,
+    "optimization_converged": true
+  },
+  {
+    "name": "fluoxetine_amino_alcohol",
+    "smiles": "CNCCC(O)c1ccccc1",
+    "final_heat_of_formation_kcal_mol": -30.40657,
+    "dipole_debye": 2.424,
+    "homo_ev": -8.98,
+    "lumo_ev": 0.153,
+    "optimization_converged": true
+  },
+  {
+    "name": "fluoxetine_amino_ketone",
+    "smiles": "CNCCC(=O)c1ccccc1",
+    "final_heat_of_formation_kcal_mol": -14.98806,
+    "dipole_debye": 3.815,
+    "homo_ev": -9.305,
+    "lumo_ev": -0.551,
+    "optimization_converged": true
+  },
+  {
+    "name": "p_chloro_trifluoromethylbenzene",
+    "smiles": "Clc1ccc(C(F)(F)F)cc1",
+    "final_heat_of_formation_kcal_mol": -146.16606,
+    "dipole_debye": 1.438,
+    "homo_ev": -10.453,
+    "lumo_ev": -1.113,
+    "optimization_converged": true
+  },
+  {
+    "name": "p_fluoro_trifluoromethylbenzene",
+    "smiles": "Fc1ccc(C(F)(F)F)cc1",
+    "final_heat_of_formation_kcal_mol": -184.41829,
+    "dipole_debye": 1.763,
+    "homo_ev": -10.696,
+    "lumo_ev": -0.979,
+    "optimization_converged": true
+  },
+  {
+    "name": "dimethyl_amino_alcohol",
+    "smiles": "CN(C)CCC(O)c1ccccc1",
+    "final_heat_of_formation_kcal_mol": -31.97375,
+    "dipole_debye": 2.754,
+    "homo_ev": -8.603,
+    "lumo_ev": 0.063,
+    "optimization_converged": true
+  },
+  {
+    "name": "dimethyl_fluoxetine_ether",
+    "smiles": "CN(C)CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "final_heat_of_formation_kcal_mol": -162.08288,
+    "dipole_debye": 4.265,
+    "homo_ev": -8.995,
+    "lumo_ev": -0.436,
+    "optimization_converged": true
+  }
+]
