@@ -11,6 +11,8 @@
 - 입력: `data/inputs/fluoxetine_reactions.txt`
 - 출력: `data/results/rxn_yields/fluoxetine_yields.json`
 
+`src/predict_yield.py`는 타깃에 관계없이 한 줄에 하나씩 forward reaction SMILES를 담은 파일을 받는다. 일반 실행 예시는 [`skill/WORKFLOW.md`](../skill/WORKFLOW.md)에 있다. 정확한 훈련 scaler가 없으면 표준화 회귀 출력만 기록하며, 다른 공개 통계로 환산할 때는 근사치로 분류한다.
+
 ## 출력과 해석
 
 | 단계 | 표준화 출력 | 근사 수율 |
