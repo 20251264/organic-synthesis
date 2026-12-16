@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from rxnfp.models import SmilesClassificationModel
@@ -12,11 +13,30 @@ def main() -> None:
     parser.add_argument("--checkpoint", required=True, help="Path to a trained rxn_yields checkpoint")
     parser.add_argument("--input", required=True, help="Text file with one reaction SMILES per line")
     parser.add_argument("--output", required=True, help="JSON output path")
+    parser.add_argument(
+        "--yield-mean", type=float,
+        help="Training-split mean of the model's scaled-yield labels (fraction units)",
+    )
+    parser.add_argument(
+        "--yield-std", type=float,
+        help="Training-split standard deviation of the model's scaled-yield labels (fraction units)",
+    )
     args = parser.parse_args()
 
-    reactions = [line.strip() for line in Path(args.input).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if (args.yield_mean is None) != (args.yield_std is None):
+        parser.error("--yield-mean and --yield-std must be provided together")
+    if args.yield_std is not None and args.yield_std <= 0:
+        parser.error("--yield-std must be greater than zero")
+
+    reactions = [
+        line.strip()
+        for line in Path(args.input).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
     model = SmilesClassificationModel(
-        "bert", args.checkpoint, num_labels=1,
+        "bert",
+        args.checkpoint,
+        num_labels=1,
         args={
             "regression": True,
             "max_seq_length": 300,
@@ -27,14 +47,30 @@ def main() -> None:
         use_cuda=False,
     )
     predictions, _ = model.predict(reactions)
-    payload = [
-        {
+
+    payload = []
+    for reaction, prediction in zip(reactions, predictions):
+        score = float(prediction)
+        item = {
             "reaction_smiles": reaction,
-            "predicted_standardized_yield": float(prediction),
+            "predicted_standardized_yield": score,
             "score_type": "standardized regression output; not a percentage",
         }
-        for reaction, prediction in zip(reactions, predictions)
-    ]
+        if args.yield_mean is not None and args.yield_std is not None:
+            yield_fraction = score * args.yield_std + args.yield_mean
+            yield_percent = yield_fraction * 100
+            item.update(
+                {
+                    "training_label_mean_fraction": args.yield_mean,
+                    "training_label_std_fraction": args.yield_std,
+                    "predicted_yield_percent": yield_percent,
+                    "yield_percent_in_physical_range": math.isfinite(yield_percent)
+                    and 0 <= yield_percent <= 100,
+                    "score_type": "inverse-scaled predicted yield percent",
+                }
+            )
+        payload.append(item)
+
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -43,4 +79,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
