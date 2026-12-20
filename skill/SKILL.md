@@ -25,8 +25,11 @@
 - `docs/yield_model_calibration.md`
 - `docs/mopac_analysis.md`
 - `docs/example_report_review.md`
+- `docs/report-support/README.md`
 
 최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다. `docs/report-support/report_template.md`는 현재 플루옥세틴 사례의 예시이므로 다른 타깃에서는 물질명·SMILES·자료 경로를 입력 타깃에 맞게 교체한다.
+
+현재 라세미체 플루옥세틴의 실제 실행 자료는 `data/targets/fluoxetine-multistep-validation/` 아래에 있다. 이 타깃에서는 폴더의 `manifest.json`과 `analysis_summary.md`를 먼저 읽은 뒤 `input.json`, `aizynthfinder/routes.json`, `route/route_steps.json`, `route/reaction_smiles.txt`, `askcos_context/step1.json`, `askcos_context/step2.json`, `parrot/predictions.csv`, `rxn_yields/predictions.json`을 확인한다. 이 입력 세트가 이전의 샘플 route 또는 helper check 결과와 다르면 현재 validation 폴더의 원본을 쓴다. 별도의 문헌 비교 및 과거 분석은 `data/results/literature/model_comparison.md`, `data/results/literature/fluoxetine_route_comparison.md`, `data/results/aizynthfinder/candidate_screening.md`, `data/results/mopac/summary.json` 및 해당 문서의 근거 링크를 확인한다. 경로 실행 결과가 있다는 이유로 조건 또는 수율 예측도 성공했다고 추정하지 않는다.
 
 다른 타깃이면 위 플루옥세틴 결과를 해당 물질의 근거로 사용하지 않는다. 해당 타깃 전용 `data/targets/<target-slug>/manifest.json`와 원본 결과만 읽는다. Skill 파일만 제공되고 이 저장소의 코드·결과·외부 모델 접근이 없으면, 받은 물질 정보만으로 경로·조건·수율 예측이 재현된다고 주장하지 않는다. 확보된 정보로 보고서 초안을 만들고 미실행 항목을 밝힌다.
 
@@ -35,6 +38,7 @@
 ## 작업 순서
 1. 사용자 입력 JSON에서 물질명·SMILES·염/중성형·입체화학 범위·출처를 확인한다. 아래 실행 절차의 `prepare_target.py`로 SMILES를 검증한다. 입력 구조가 모호하거나 이름과 일치하지 않으면 임의로 고치지 않고 불일치를 표시한다.
 2. 타깃에 해당하는 경로 모델을 실행하거나 그 원본 결과를 읽는다. 완결 경로만 조건·수율 단계 입력으로 변환한다. 각 단계의 forward reaction SMILES, route index, stock 판정을 저장한다.
+   - 반응물 SMILES는 RDKit canonical isomeric SMILES로 바꾸고 정렬해 모델 입력 순서를 고정한다. 정규화된 반응식 파일을 모든 조건·수율 모델에 공통으로 사용하고 manifest에도 기록한다.
 3. 경로 단계별로 조건·수율 모델을 실행하거나 기존 원본 결과를 읽는다. 모델 원본, 버전·설정, 성공/실패/미실행 상태를 타깃별 `manifest.json`에 남긴다.
 4. 각 예측 결과를 반응 단계별로 정리한다: 반응물 → 생성물, 반응 유형, 제안 조건, 예측 수율.
 5. 핵심 방법 선택마다 무엇을 했는지, 왜 필요했는지, 결과 해석에 어떤 영향을 주는지 짧게 설명한다. 예: 반응 단계별 조건 예측은 경로의 각 변환에 필요한 반응 환경을 연결하기 위해 수행한다.
@@ -217,6 +221,35 @@ conda run -n yields_py38 python src/predict_yield.py `
 
 SynthEx는 별도 LLM 설정과 외부 API가 정상 동작할 때 선택적으로 실행한다. 실행하지 않았거나 유효 route를 생성하지 못했다면 상태와 오류를 남긴다. MOPAC, EPI Suite, Discovery Studio, 다른 harness도 실제 실행한 입력·버전·조건·결과만 보고한다. 플루옥세틴의 기존 결과를 새 타깃의 결과로 재사용하지 않는다.
 
+### EPI Suite
+
+EPA가 안내하는 EPI Suite web beta API에서 중성형 canonical SMILES 물성 추정을 실행할 수 있다. 결과에는 입력 SMILES, 조회 날짜, API 주소, 모델별 원본 출력, 오류, 제한 사항을 함께 저장한다.
+
+```powershell
+conda run -n aizynth-course python src/run_episuite_analysis.py `
+  --smiles "<canonical isomeric SMILES>" `
+  --name "<물질명과 염/중성형>" `
+  --output-dir data/targets/<target-slug>/episuite
+```
+
+MPBPWIN의 녹는점·끓는점·증기압, KOWWIN 및 용해도 모델 값은 추정치로 보고한다. 서로 다른 용해도 모델의 값을 평균내지 않는다. 염/중성형이 바뀌면 다시 실행한다. surfactant/polymer 전용 ECOSAR 모듈 오류는 해당 물성 모델의 실패와 구분한다.
+
+### Discovery Studio에 제공할 3D 구조
+
+고정 seed로 RDKit ETKDGv3 conformer를 만들고 MMFF94s로 최소화한 SDF를 생성한다. DS Visualizer에서 좌표를 열어 반응 중심을 확인할 수 있다. atom SASA는 국소 노출을 보는 구조 스크리닝 지표이며, 전이 상태·반응물 간 접근성·활성화 에너지를 계산하지 않는다. 따라서 `Discovery Studio 반응 시뮬레이션` 결과로 부르지 않는다.
+
+```powershell
+conda run -n aizynth-course python src/analyze_3d_accessibility.py `
+  --output-dir data/targets/<target-slug>/discovery_studio `
+  --conformers 30
+```
+
+반응 중심 SMILES atom 인덱스와 지표, conformer 수, seed를 manifest에 기록한다. SMILES와 반응 중심 매핑이 검증되지 않았거나 conformer 생성이 실패한 분자는 지표를 내지 말고 원인을 기록한다.
+
+### 하네스 비교
+
+OpenCode, Pi, Feynman 등 하네스를 비교할 때 같은 Skill 파일, 같은 Solar Mini 4.5 모델 ID, 같은 입력 자료와 사용자 요청을 사용한다. 가능하면 시스템 프롬프트, temperature, 토큰 한도, 반복 횟수, 웹·도구 접근도 맞춘다. 하네스가 설정을 허용하지 않거나 기본값이 달라 통제가 안 되면 실제 차이를 기록하고 성능 순위나 하네스의 인과 효과를 주장하지 않는다. 각 출력과 실행 설정을 보존하고, 필수 항목 누락·원본 수치 재현·부적용 결과의 분리·근거 없는 주장·결론 일관성을 동일한 rubric으로 평가한다. Feynman telemetry는 프롬프트/출력 이외 metadata를 전송할 수 있으므로 비교 중에는 끈다.
+
 ## 6. 결과물 계약
 
 각 입력 타깃의 폴더를 분리하고 다음을 남긴다.
@@ -242,6 +275,33 @@ data/targets/<target-slug>/
 모델별 원본 결과와 manifest를 준비한 다음 이 문서의 보고서 지침을 적용한다. Solar Mini가 새 물질의 모델 출력이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 자료를 명시한다. 모델별 출력이 없으면 해당 물질의 합성 경로·조건·수율을 임의로 생성하지 않는다.
 
 최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 보고서는 프로젝트 결과가 확정된 뒤 한 번 생성하며, 중간 Skill 수정 단계에서는 재생성하지 않는다.
+
+보고서 최종 원고는 Solar Mini 4.5가 이 Skill과 검증된 자료를 읽고 직접 작성한다. 별도 스크립트, 다른 AI 모델 또는 사람이 본문 문장을 대신 작성하거나 고쳐 Solar Mini 작성물로 표시하지 않는다. 문체나 구성에 문제가 있으면 문제 사례를 Skill 지침에 반영한 뒤 Solar Mini가 다시 작성하게 한다. 이미지·표·서식 적용을 위한 자동화는 수치와 문장을 임의 변경하지 않는 범위에서 쓸 수 있지만, 작성 모델 표기는 실제 작성자와 일치해야 한다.
+
+### 라세미체 플루옥세틴 사례의 추가 분석 재현 규칙
+
+아래 규칙은 입력 구조가 이 사례의 canonical isomeric SMILES `CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1`와 일치할 때만 적용한다. 해당 타깃의 저장소 파일이 제공되면 다음 자료를 먼저 읽고 원본 수치와 대조한다.
+
+- `data/targets/fluoxetine-multistep-validation/manifest.json`
+- `data/targets/fluoxetine-multistep-validation/analysis_summary.md`
+- `data/targets/fluoxetine-multistep-validation/input.json`, `aizynthfinder/routes.json`, `route/route_steps.json`, `route/reaction_smiles.txt`, `askcos_context/step1.json`, `askcos_context/step2.json`, `parrot/predictions.csv`, `rxn_yields/predictions.json`
+- `data/targets/fluoxetine-multistep-validation/episuite/episuite_summary.json` 및 `episuite_web_result.json`
+- `data/targets/fluoxetine-multistep-validation/discovery_studio/accessibility_metrics.csv` 및 `accessibility_metrics.json`
+- `data/targets/fluoxetine-multistep-validation/harness_comparison/comparison.md`, `opencode.md`, `pi.md`, `feynman.md`
+- `src/run_episuite_analysis.py`, `src/analyze_3d_accessibility.py`
+- `data/results/mopac/summary.json` 및 `docs/mopac_analysis.md` (존재하고 해당 타깃 결과를 가리킬 때만 사용)
+- `data/results/literature/model_comparison.md`, `fluoxetine_route_comparison.md`, `data/results/aizynthfinder/candidate_screening.md` (문헌·모델 비교에만 사용)
+
+보고서에는 실제 완료된 분석만 다음 원칙으로 요약한다.
+
+0. **경로·조건·수율 결과 판정:** AiZynthFinder는 108개 탐색 경로 중 37개 solved를 반환했고 선택 route index 0은 2단계, configured ZINC 기준 말단 전구체 2/2 stock 판정이다. 두 template label `Unrecognized`는 route 탐색 실패가 아니라 분류 taxonomy 한계다. 1단계 NaBH₄/MeOH는 Parrot 상위 제안에만 있으며 ASKCOS 상위 1개에는 환원제가 없다. 2단계 NaH/DMSO만 Parrot과 ASKCOS 상위 후보에서 일치하고, ASKCOS 제안 온도 337.98 K는 64.83 °C다. RXN Yields 원출력 0.4874815643, −0.7263706326은 표준화 점수이며 실험 백분율 수율이 아니다. 정확한 훈련 분할 scaler가 없어 공개 집계 통계로 환산한 수치를 쓰더라도 근사 AI 예측으로만 표시한다. SynthEx의 세 실행은 유효 route를 만들지 못했고, 저장된 DRFP 수율 회귀기는 Buchwald–Hartwig 영역이므로 플루옥세틴 경로에 적용하지 않는다.
+1. **EPI Suite:** 중성 free-base canonical SMILES 입력 결과를 추정값으로 표시한다. MP 105.2667 °C, BP 347.2288 °C, 25 °C 증기압 0.003356 Pa, logKow 4.6483, WSKOWWIN 용해도 11.8257 mg/L, WATERNT 용해도 0.9577 mg/L, Henry 상수 8.90×10⁻⁸ atm·m³/mol, logKoc 4.97065를 원본 요약과 대조한다. 용해도 모델 결과를 평균내거나 하나만 확정값으로 선택하지 않는다. 이 값들만으로 반응 혼합물의 용해도, 고체·액체·기체 상태 또는 반응성을 단정하지 않는다. surfactant/polymer ECOSAR 8개 모듈의 입력 범주 오류는 EPI Suite 전체 실패로 처리하지 않는다.
+2. **3D/SASA와 Discovery Studio:** RDKit ETKDGv3, 분자별 conformer 30개, MMFF94s 최소화, 30개 전체 평균 FreeSASA라는 계산 조건을 명시한다. 평균 반응 중심 SASA는 amino-ketone carbonyl C 4.433 Å², amino-alcohol O 23.674 Å², aryl-fluoride ipso C 3.079 Å², aryl F 64.943 Å²다. Discovery Studio Visualizer에서 확인한 범위는 네 분자의 전체 120-conformer SDF를 화면에 표시한 구조 확인이다. 별도로 만든 최저 에너지 conformer 4개 SDF는 DS에서 확인하지 않았다. SASA를 반응물 간 접근 거리, 전이상태, 활성화 에너지, 반응속도, DS의 계산 결과로 표현하지 않는다.
+3. **하네스 비교:** `harness_comparison/comparison.md`의 입력 동일성, 버전·도구 조건, 정성 rubric과 세 출력에 근거한다. 동일 Solar Mini 4.5 및 Skill로 비교한 단일 소규모 실행에서 세 하네스가 5개 항목 rubric 10/10을 받은 사실은 기록할 수 있다. 이를 통계적 동등성, 하네스의 인과 효과 또는 성능 순위로 확대 해석하지 않는다. 기본 프롬프트, 설정과 도구 동작의 차이를 제한점으로 명시한다.
+4. 이 사례의 기존 DOCX는 형식 참고 자료일 뿐 재현 근거가 아니다. 최신 manifest와 원본 JSON/CSV/분석 Markdown의 숫자 및 상태가 다르면 원본 결과를 따른다. 존재하지 않는 자료는 읽었다고 주장하지 않고 미제공으로 표시한다.
+5. MOPAC은 `data/results/mopac/summary.json`의 분자명·SMILES가 보고 대상과 일치하는지 확인하고, manifest와 별도 파일에서 얻은 결과라면 출처 경로를 함께 남긴다. SynthEx 실행 실패와 DRFP의 체크포인트/도메인 부적합은 각 모델 문서와 원본 로그에 근거해 분리하며, 실행하거나 결과 파일을 확인하지 않은 상태를 성공 결과로 바꾸지 않는다.
+
+이 추가 분석은 “추가 분석” 절에 넣고, 요약에는 핵심 메시지를 한 개의 짧은 글머리표로만 압축한다. 본문은 표와 설명을 합쳐 중복을 줄인다. 전체 분량은 20쪽 이하로 유지한다.
 
 ## 보고서 산출 위치
 
