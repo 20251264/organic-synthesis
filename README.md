@@ -64,10 +64,12 @@
 ```text
 .
 ├── README.md                 # 프로젝트 개요와 진행 안내
-├── skill/                    # 보고서 Skill 본문, 실행 절차, 스크립트, 원고, 백업
+├── skill/SKILL.md            # 보고서 Skill 전체 — 내용 규칙과 실행 절차
 ├── models/                   # 모델별 정보, 설치·실행 안내와 출처
 ├── src/                      # 타깃 준비, 경로 실행/변환, 구조 그림, 조건·수율 추론 코드
+│   └── report/               # 보고서 사전 점검·렌더링·DOCX 변환 스크립트
 ├── data/                     # 입력과 모델별 원본 결과; 새 타깃별 작업은 data/targets/<slug>/
+│   └── targets/<slug>/report/  # 보고서 원고, 실행 기록, 이전 보고서 백업
 ├── report/                   # 최종 보고서
 ├── .opencode/
 │   └── skills/
@@ -80,7 +82,7 @@
 
 ## 새 물질 입력과 재현
 
-`skill/SKILL.md`는 보고서 작성 규칙이며, 물질 예측에는 각 모델 코드·가중치·설정·stock 데이터가 추가로 필요합니다. 큰 모델 자산은 용량이나 라이선스 때문에 GitHub에 포함하지 않습니다. 새 타깃 입력, 실행 순서, 출력 폴더와 모델을 구동할 수 없을 때의 처리 규칙은 `skill/SKILL.md`에 있습니다. 실행 helper는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`, `src/run_askcos_conditions.py`, `src/predict_yield.py`입니다.
+`skill/SKILL.md`는 보고서 작성 규칙이며, 물질 예측에는 각 모델 코드·가중치·설정·stock 데이터가 추가로 필요합니다. 큰 모델 자산은 용량이나 라이선스 때문에 GitHub에 포함하지 않습니다. 새 타깃 입력, 실행 순서, 출력 폴더와 모델을 구동할 수 없을 때의 처리 규칙은 `skill/SKILL.md`에 있습니다. 보고서 스크립트는 `src/report/` 아래에 있습니다. 실행 helper는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`, `src/run_askcos_conditions.py`, `src/predict_yield.py`입니다.
 
 각 타깃의 결과는 `data/targets/<target-slug>/`에서 분리합니다. 플루옥세틴 결과를 다른 물질에 재사용하지 않으며, 필요한 모델 자산이나 서비스가 없을 때는 예측을 꾸며내지 않고 미실행 사유를 기록합니다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)**이고, 최종 보고서는 분석 완료 후 생성합니다.
 
@@ -88,7 +90,7 @@
 
 OpenCode에서 Solar Mini 4.5를 선택하고 `@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해줘`라고 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
 
-스킬 내용은 모두 **`skill/SKILL.md` 한 파일**에 있습니다 — 보고서 내용 규칙과 실행 절차가 같이 들어 있고, 스크립트는 `skill/scripts/`, 원고와 실행 기록은 `skill/current/<target-slug>/`, 이전 보고서 백업은 `skill/backups/`에 둡니다. 규칙을 고칠 때는 `skill/SKILL.md`만 고칩니다.
+스킬 내용은 모두 **`skill/SKILL.md` 한 파일**에 있습니다 — 보고서 내용 규칙과 실행 절차가 같이 들어 있으며, `skill/`에는 이 파일 하나만 둡니다. 스크립트는 `src/report/`에, 원고·실행 기록·백업은 `data/targets/<target-slug>/report/`에 둡니다. 규칙을 고칠 때는 `skill/SKILL.md`만 고칩니다.
 
 `.opencode/skills/synthesis-report-update/SKILL.md`은 OpenCode가 스킬을 찾을 수 있게 두는 14줄짜리 포인터입니다. OpenCode는 `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`에서만 스킬을 찾고 저장소 루트의 `skill/`은 찾지 않아서 필요합니다.
 

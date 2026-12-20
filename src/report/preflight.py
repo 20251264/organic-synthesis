@@ -43,7 +43,11 @@ def main():
     parser.add_argument("--target-dir", default=None)
     parser.add_argument("--target-name", default=None)
     parser.add_argument("--report", default="report/report.docx")
-    parser.add_argument("--backup-dir", default="skill/backups")
+    parser.add_argument(
+        "--backup-dir",
+        default=None,
+        help="Backup directory (default: <target-dir>/report/backups)",
+    )
     parser.add_argument("--strict", action="store_true", help="Treat warnings as failures.")
     args = parser.parse_args()
 
@@ -86,11 +90,15 @@ def main():
     else:
         check("WARN", "report-dir-extras", f"{report_dir} not found; it will be created")
 
-    backup = root / args.backup_dir
-    if backup.is_dir():
-        check("PASS", "backup-dir", str(args.backup_dir))
+    backup_rel = args.backup_dir
+    if backup_rel is None and args.target_dir:
+        backup_rel = str(Path(args.target_dir) / "report" / "backups")
+    if backup_rel is None:
+        check("WARN", "backup-dir", "no --backup-dir and no --target-dir; backups were not checked")
+    elif (root / backup_rel).is_dir():
+        check("PASS", "backup-dir", backup_rel)
     else:
-        check("WARN", "backup-dir", f"{args.backup_dir} not found; it will be created")
+        check("WARN", "backup-dir", f"{backup_rel} not found; it will be created")
 
     target_json = root / args.target_json if args.target_json else None
     target_data = None

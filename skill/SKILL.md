@@ -299,12 +299,12 @@ data/targets/<target-slug>/
 저장소 루트에서 실행한다.
 
 ```powershell
-python skill/scripts/preflight.py --target-json data/targets/fluoxetine-multistep-validation/input.json --target-dir data/targets/fluoxetine-multistep-validation --report report/report.docx
+python src/report/preflight.py --target-json data/targets/fluoxetine-multistep-validation/input.json --target-dir data/targets/fluoxetine-multistep-validation --report report/report.docx
 ```
 
 - `FAIL`이면 중단하고 막힌 원인을 알린다.
 - `WARN`은 기록하고, 부분·초안 보고서가 허용될 때만 진행한다.
-- 기존 `report/report.docx`는 교체 전에 `skill/backups/report_YYYY-MM-DD_HHMM.docx`로 백업한다.
+- 기존 `report/report.docx`는 교체 전에 `data/targets/<target-slug>/report/backups/report_YYYY-MM-DD_HHMM.docx`로 백업한다.
 
 **2) 자료 수집**
 
@@ -312,12 +312,12 @@ python skill/scripts/preflight.py --target-json data/targets/fluoxetine-multiste
 
 **3) 원고 작성**
 
-Solar Mini 4.5가 `skill/current/<target-slug>/report_YYYY-MM-DD.md`를 작성한다. 플루옥세틴은 `skill/current/fluoxetine-multistep-validation/report_2026-12-21.md`에서 출발해 갱신하고, 무관한 초안을 새로 만들지 않는다. 이 파일의 필수 항목·구성·문체 규칙을 따르고, 본문에 로컬 경로·명령어·토큰 수를 넣지 않는다. `report/`에는 최종 DOCX 외의 초안·백업·PDF를 만들지 않는다.
+Solar Mini 4.5가 `data/targets/<target-slug>/report/report_YYYY-MM-DD.md`를 작성한다. 플루옥세틴은 `data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md`에서 출발해 갱신하고, 무관한 초안을 새로 만들지 않는다. 이 파일의 필수 항목·구성·문체 규칙을 따르고, 본문에 로컬 경로·명령어·토큰 수를 넣지 않는다. `report/`에는 최종 DOCX 외의 초안·백업·PDF를 만들지 않는다.
 
 **4) 렌더링**
 
 ```powershell
-python skill/scripts/render_report.py --input skill/current/<target-slug>/report_YYYY-MM-DD.md --output report/report.docx
+python src/report/render_report.py --input data/targets/<target-slug>/report/report_YYYY-MM-DD.md --output report/report.docx
 ```
 
 - 출력 경로는 항상 `report/report.docx`로 고정한다. 날짜가 붙은 파일명이나 다른 이름으로 렌더링하지 않는다.
@@ -333,11 +333,11 @@ python skill/scripts/render_report.py --input skill/current/<target-slug>/report
 
 **6) 실행 기록**
 
-`skill/current/<target-slug>/manifest.json`에 스킬 경로·해시, 타깃명·SMILES·형태·입체화학·출처, 입출력 파일, 모델별 상태(`succeeded`/`failed`/`not_run`/`not_provided`), 렌더러 버전, 날짜, 주의사항을 기록한다.
+`data/targets/<target-slug>/report/manifest.json`에 스킬 경로·해시, 타깃명·SMILES·형태·입체화학·출처, 입출력 파일, 모델별 상태(`succeeded`/`failed`/`not_run`/`not_provided`), 렌더러 버전, 날짜, 주의사항을 기록한다.
 
 **7) GitHub 반영**
 
-저장소 remote가 `https://github.com/20251264/organic-synthesis.git`이면 DOCX 검증 성공 후 `report/report.docx`와 해당 타깃의 `skill/current/<target-slug>/` 원고·매니페스트만 stage해 현재 브랜치에 commit/push한다. 사용자의 다른 변경은 포함하지 않는다. 인증이나 push가 실패하면 검증된 로컬 보고서는 유지하고, 로컬 저장 성공과 push 실패를 나누어 알린다.
+저장소 remote가 `https://github.com/20251264/organic-synthesis.git`이면 DOCX 검증 성공 후 `report/report.docx`와 해당 타깃의 `data/targets/<target-slug>/report/` 원고·매니페스트만 stage해 현재 브랜치에 commit/push한다. 사용자의 다른 변경은 포함하지 않는다. 인증이나 push가 실패하면 검증된 로컬 보고서는 유지하고, 로컬 저장 성공과 push 실패를 나누어 알린다.
 
 **8) 응답**
 
@@ -393,20 +393,22 @@ python skill/scripts/render_report.py --input skill/current/<target-slug>/report
 
 최종 보고서는 `report/report.docx`로 저장한다. `report/`에는 이 파일 하나만 둔다. 렌더러가 렌더링 성공 후 그 외의 파일을 삭제해 이 규칙을 강제한다.
 
-이 Skill의 구성은 다음과 같다. 스킬 본문, 스크립트, 원고, 백업이 모두 `skill/` 아래 한곳에 있다.
+이 Skill은 `skill/SKILL.md` 한 파일이 전부다. `skill/`에는 다른 파일을 두지 않는다. 스크립트와 타깃별 산출물은 저장소의 기존 규칙을 따라 각각 `src/`와 `data/targets/<target-slug>/` 아래에 둔다.
 
 ```text
-skill/
-├── SKILL.md                        # 이 파일 - 보고서 내용 규칙과 실행 절차
-├── scripts/
-│   ├── preflight.py                # 읽기 전용 사전 점검
-│   ├── render_report.py            # 백업 → 렌더 → 검증 → report/ 정리
-│   └── md_to_docx.py               # Markdown → DOCX 변환
-├── current/<target-slug>/
-│   ├── report_YYYY-MM-DD.md        # 편집 가능한 원고
-│   └── manifest.json               # 실행 기록
-└── backups/                        # 교체 전 보고서 백업
+skill/SKILL.md                              # 이 파일 - 스킬 전체
+src/report/
+├── preflight.py                             # 읽기 전용 사전 점검
+├── render_report.py                         # 백업 → 렌더 → 검증 → report/ 정리
+└── md_to_docx.py                            # Markdown → DOCX 변환
+data/targets/<target-slug>/report/
+├── report_YYYY-MM-DD.md                     # 편집 가능한 원고
+├── manifest.json                            # 실행 기록
+└── backups/                                 # 교체 전 보고서 백업
+report/report.docx                          # 최종 보고서 (이 파일 하나만)
 ```
+
+원고의 그림 경로는 저장소 루트 기준으로 쓴다. 렌더러를 저장소 루트에서 실행해야 그림이 찾아진다.
 
 OpenCode는 `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`에서만 스킬을 찾으므로, `.opencode/skills/synthesis-report-update/SKILL.md`에 이 파일을 읽으라는 짧은 포인터만 둔다. 내용은 그 포인터에 중복해 적지 않는다.
 

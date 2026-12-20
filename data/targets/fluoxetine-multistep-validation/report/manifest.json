@@ -51,10 +51,10 @@
     "Harness comparison": "completed (qualitative, single small run; 10/10 on five items; no statistical/causal claim)"
   },
   "output": {
-    "manuscript": "skill/current/fluoxetine-multistep-validation/report_2026-12-21.md",
+    "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
-    "renderer": "skill/scripts/render_report.py",
-    "backup_dir": "skill/backups",
+    "renderer": "src/report/render_report.py",
+    "backup_dir": "data/targets/fluoxetine-multistep-validation/report/backups",
     "pages": 9,
     "tables": 9,
     "images": 2

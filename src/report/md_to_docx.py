@@ -309,7 +309,7 @@ def parse_markdown(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Render an authored Markdown report to DOCX.")
-    parser.add_argument("--input", default="skill/current/fluoxetine-multistep-validation/report_2026-12-21.md")
+    parser.add_argument("--input", default="data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md")
     parser.add_argument("--output", default="report/report.docx")
     args = parser.parse_args()
 

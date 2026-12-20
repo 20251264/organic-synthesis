@@ -18,10 +18,6 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-def skill_dir() -> Path:
-    return Path(__file__).resolve().parents[1]
-
-
 def sweep_report_dir(dst: Path):
     """Delete every file in dst's folder except dst itself.
 
@@ -44,7 +40,11 @@ def main():
     parser = argparse.ArgumentParser(description="Render a report manuscript to DOCX with backup.")
     parser.add_argument("--input", required=True, help="Authored Markdown manuscript")
     parser.add_argument("--output", default="report/report.docx", help="Destination DOCX")
-    parser.add_argument("--backup-dir", default=None, help="Backup directory (default: skill/backups)")
+    parser.add_argument(
+        "--backup-dir",
+        default=None,
+        help="Backup directory (default: a backups/ folder beside the manuscript)",
+    )
     parser.add_argument(
         "--keep-extras",
         action="store_true",
@@ -53,11 +53,10 @@ def main():
     args = parser.parse_args()
 
     repo = repo_root()
-    skill = skill_dir()
     src = (repo / args.input).resolve() if not Path(args.input).is_absolute() else Path(args.input)
     dst = (repo / args.output).resolve() if not Path(args.output).is_absolute() else Path(args.output)
-    backups = Path(args.backup_dir).resolve() if args.backup_dir else skill / "backups"
-    converter = skill / "scripts" / "md_to_docx.py"
+    backups = Path(args.backup_dir).resolve() if args.backup_dir else src.parent / "backups"
+    converter = Path(__file__).resolve().parent / "md_to_docx.py"
 
     if not src.is_file():
         raise SystemExit(f"Input manuscript not found: {src}")
