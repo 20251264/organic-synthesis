@@ -27,6 +27,27 @@ GREY = "595959"
 
 # Report models permitted for this project. The manuscript must name exactly one
 # of them, and the DOCX author metadata is set from whichever it names.
+def picture_width_cm(path: str) -> float:
+    """Page width to give a figure, chosen so no figure grows too tall.
+
+    Width is capped at the text column and otherwise set by the figure's own
+    proportions against a maximum height, so a wide route scheme or chart fills
+    the column while a near-square structure drawing stays a readable block
+    rather than running down the page.
+    """
+    max_width, max_height, min_width = 15.5, 7.5, 6.0
+    try:
+        from PIL import Image
+
+        with Image.open(path) as img:
+            w, h = img.size
+    except Exception:
+        return max_width if "route" in path else 9.0
+    if h == 0:
+        return 9.0
+    return max(min_width, min(max_width, max_height * (w / h)))
+
+
 REPORT_MODELS = (
     ("Solar Pro 4", "solar-pro4"),
     ("Solar Mini 4.5", "solar-mini-4-5"),
@@ -377,7 +398,7 @@ def main():
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_before = Pt(4)
             p.paragraph_format.space_after = Pt(1)
-            p.add_run().add_picture(path, width=Cm(13.0 if "route" in path else 7.0))
+            p.add_run().add_picture(path, width=Cm(picture_width_cm(path)))
             caption(doc, alt)
         elif kind == "table":
             headers, rows = block[1], block[2]
