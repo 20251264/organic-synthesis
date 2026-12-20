@@ -12,6 +12,7 @@ Checks:
   restated     prose reading more than two of the numbers its own section's
                table already gives
   caveats      the same disclaimer repeated after its first use
+  repos        a model repository URL, which belongs in the skill, not here
 
 Run from the repository root:
   python src/report/lint_manuscript.py --input <manuscript.md>
@@ -156,6 +157,16 @@ def main():
     for n, clause, first in repeats:
         where = "같은 문단에서 반복" if first == n else f"{first}행에서 이미 밝힘"
         findings.append(f"[면책반복] {n}행 · {where} · {clause[:52]}…")
+
+    # 5. Model repository URLs, which the skill carries instead.
+    for n, raw in enumerate(md.split("\n"), 1):
+        for host in ("github.com", "gitlab.com"):
+            if host in raw and "20251264/organic-synthesis" not in raw:
+                findings.append(
+                    f"[저장소] {n}행 · 모델 저장소 주소는 보고서에 넣지 않는다 · "
+                    f"{raw.strip()[:52]}…"
+                )
+                break
 
     prose = sum(len(p) for s in sections for _, p in s["paras"])
     tables = sum(len(r) for s in sections for r in s["tables"])

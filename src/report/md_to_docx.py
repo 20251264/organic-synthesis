@@ -98,6 +98,23 @@ def set_repeat_header(row):
     tr_pr.append(tbl_header)
 
 
+def keep_table_together(table, max_rows=12):
+    """Ask Word to keep a short table, and the caption after it, on one page.
+
+    cantSplit stops a single row breaking in half, but a table can still be
+    cut between rows at a page boundary. Keeping every paragraph in the table
+    with the one after it makes Word move the whole table to the next page
+    instead, and carries the caption along with it. A table too tall for one
+    page is left alone, since binding it would only push a gap down the page.
+    """
+    if len(table.rows) > max_rows:
+        return
+    for row in table.rows:
+        for cell in row.cells:
+            for para in cell.paragraphs:
+                para.paragraph_format.keep_with_next = True
+
+
 def prevent_row_split(row):
     tr_pr = row._tr.get_or_add_trPr()
     cant_split = OxmlElement("w:cantSplit")
@@ -198,6 +215,7 @@ def add_table(doc, headers, rows, font_size=7.3):
             write_cell(cell, value, size=font_size)
             if r_idx % 2 == 1:
                 set_cell_bg(cell, ALT)
+    keep_table_together(table)
     return table
 
 
