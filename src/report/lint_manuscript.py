@@ -12,6 +12,7 @@ Checks:
   restated     prose reading more than two of the numbers its own section's
                table already gives
   caveats      the same disclaimer repeated after its first use
+  opening      a section that starts on a table or figure, not a sentence
   repos        a model repository URL, which belongs in the skill, not here
 
 Run from the repository root:
@@ -66,25 +67,28 @@ def caveat_key(clause: str):
 def parse(md: str):
     """Split the manuscript into sections of paragraphs, tables and figures."""
     sections, current = [], {"title": "(머리말)", "paras": [], "tables": [],
-                             "figures": 0, "bullets": 0, "line": 0}
+                             "figures": 0, "bullets": 0, "line": 0, "order": []}
     for n, raw in enumerate(md.split("\n"), 1):
         line = raw.strip()
         if raw.startswith("## "):
             sections.append(current)
             current = {"title": raw[3:].strip(), "paras": [], "tables": [],
-                       "figures": 0, "bullets": 0, "line": n}
+                       "figures": 0, "bullets": 0, "line": n, "order": []}
         elif not line:
             continue
         elif line.startswith("|"):
             current["tables"].append(line)
+            current["order"].append("table")
         elif line.startswith("!["):
             current["figures"] += 1
+            current["order"].append("figure")
         elif line.startswith(("- ", "* ")) or re.match(r"^\d+\.\s", line):
             current["bullets"] += 1
         elif line.startswith(("#", ">")):
             continue
         else:
             current["paras"].append((n, line))
+            current["order"].append("para")
     sections.append(current)
     return [s for s in sections if s["paras"] or s["tables"] or s["figures"]]
 
@@ -158,7 +162,18 @@ def main():
         where = "같은 문단에서 반복" if first == n else f"{first}행에서 이미 밝힘"
         findings.append(f"[면책반복] {n}행 · {where} · {clause[:52]}…")
 
-    # 5. Model repository URLs, which the skill carries instead.
+    # 5. A section opening on a table or figure instead of a sentence.
+    for sec in sections:
+        if any(e in sec["title"] for e in EXEMPT) or not sec["order"]:
+            continue
+        if sec["order"][0] in ("table", "figure"):
+            findings.append(
+                f"[도입] {sec['line']}행 · 절이 "
+                f"{'표로' if sec['order'][0] == 'table' else '그림으로'} 시작한다. "
+                f"한 줄 설명을 먼저 둔다 · {sec['title'][:30]}"
+            )
+
+    # 6. Model repository URLs, which the skill carries instead.
     for n, raw in enumerate(md.split("\n"), 1):
         for host in ("github.com", "gitlab.com"):
             if host in raw and "20251264/organic-synthesis" not in raw:
