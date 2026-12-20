@@ -3,7 +3,7 @@
   "generated_at": "2026-12-21",
   "skill": {
     "path": "skill/SKILL.md",
-    "sha256": "298ad778121f57be645a5eb7192776f5a53c072c03f7d64692d163c8f7294334"
+    "sha256": "fa43c5fbde85bb7ee8483c0f9a3ae153ff64e0f1c1881231ba0850fc5952271f"
   },
   "opencode_skill": {
     "path": ".opencode/skills/synthesis-report-update/SKILL.md",
@@ -53,7 +53,7 @@
   "output": {
     "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
-    "docx_sha256": "73b3ca9c7f66394f81328ed1bfb1d1a2c6f67ea99bdce27dbfef48caf03b99f0",
+    "docx_sha256": "7dd66ddc1eda7e0d0365b083c1714fa6a00b293c2c577a5095b801caf5fb90d6",
     "renderer": "src/report/render_report.py",
     "renderer_sha256": "04fd7f000a749b201b3bc82e2526f04416b506741b3344f5ebebc184923364a8",
     "converter_sha256": "74a1df2367e79125c0386bc7e3fdfc9cba554574875f5f22613c74d7a20b792c",
@@ -92,6 +92,7 @@
       "section_openings_pass": true,
       "comparison_direction_checked": true,
       "like_with_like_comparison_checked": true,
+      "harness_roles_recorded": true,
       "model_repo_urls_absent": true,
       "disclaimer_sentence_ratio": 0.173,
       "disclaimer_budget_le_1_5": true,
