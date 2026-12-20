@@ -3,7 +3,7 @@
   "generated_at": "2026-12-21",
   "skill": {
     "path": "skill/SKILL.md",
-    "sha256": "fca4ec3b17b11f3b4f41c0152bb43e6e837df0aa0ecdbd4da9b1bdf4c8e7c188"
+    "sha256": "fd69f8907261490c3d32d9cdc50295be7b8958d9ca4bbbf8f02f573987ed47e3"
   },
   "opencode_skill": {
     "path": ".opencode/skills/synthesis-report-update/SKILL.md",
@@ -53,7 +53,7 @@
   "output": {
     "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
-    "docx_sha256": "a2fdb3083543bf010fe7b63ac3d78919fff460d8b31321c690b9752a2d040f07",
+    "docx_sha256": "93c5b75156d30f80f9b86c1682fe0b493b76dfe3d375867b8b61ce969b5c8b5a",
     "renderer": "src/report/render_report.py",
     "renderer_sha256": "04fd7f000a749b201b3bc82e2526f04416b506741b3344f5ebebc184923364a8",
     "converter_sha256": "0fdee4bf4a5524fd4e78b2ac73383fc5fbeebf3875b98491dc136d1ca90614ee",
@@ -75,11 +75,14 @@
       "checked_with": "Microsoft Word COM (Documents.Open, ComputeStatistics wdStatisticPages)",
       "docx_opens": true,
       "pages_le_20": true,
-      "pages_within_8_14_target": true,
+      "pages_within_7_12_target": true,
       "tables_present": 9,
       "images_present": 7,
       "author": "Solar Mini 4.5 (solar-mini-4-5)",
       "key_figures_match_manuscript": true,
+      "terms_block_present": true,
+      "disclaimer_sentence_ratio": 0.197,
+      "disclaimer_budget_le_1_5": true,
       "report_dir_contains_only_report_docx": true
     }
   },
