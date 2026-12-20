@@ -53,7 +53,7 @@
   "output": {
     "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
-    "docx_sha256": "631f6c8cc30ffb0d2f14219a978a67f550c71fe524084147e313aa3c5ef73c58",
+    "docx_sha256": "ec25fd6206cbb692dceda5b7258e5675ec319e0b51c8a44ca1e39fd62c318a0e",
     "renderer": "src/report/render_report.py",
     "renderer_sha256": "380548917f4e89dade7d100d102e1fa0c5f547d69b56fec45f55fa74cc62e152",
     "converter_sha256": "d0149a7a75ea735b342589a30fbf176b517a70d4f710b6c75c6a0d0e0c34abd1",
