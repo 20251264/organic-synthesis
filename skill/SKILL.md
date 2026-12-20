@@ -16,18 +16,16 @@
 
 라세미체 플루옥세틴 보고서를 작성할 때만 현재 DOCX를 그대로 요약하지 말고 다음 최신 자료를 먼저 읽는다.
 
-- `docs/report-support/report_template.md`
-- `docs/report-support/source_manifest.md`
 - `data/results/literature/model_comparison.md`
 - `data/results/literature/fluoxetine_route_comparison.md`
 - `data/results/aizynthfinder/candidate_screening.md`
 - `models/aizynthfinder.md`, `models/parrot.md`, `models/askcos_context_recommender.md`, `models/rxn_yields.md`, `models/synthex.md`
-- `docs/yield_model_calibration.md`
-- `docs/mopac_analysis.md`
-- `docs/example_report_review.md`
-- `docs/report-support/README.md`
+- `data/targets/fluoxetine-multistep-validation/manifest.json`, `analysis_summary.md`, `validation_summary.md`, and the original route/ASKCOS/Parrot/RXN Yields files
+- `data/results/mopac/summary.json`
 
-최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다. `docs/report-support/report_template.md`는 현재 플루옥세틴 사례의 예시이므로 다른 타깃에서는 물질명·SMILES·자료 경로를 입력 타깃에 맞게 교체한다.
+보고서 형식과 수율 보정/MOPAC 해석 규칙은 이 파일에 통합되어 있으며, 별도 `docs/` 자료는 사용하지 않는다.
+
+최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다. 이 파일의 권장 구성표를 따르며, 다른 타깃에서는 물질명·SMILES·자료 경로를 입력 타깃에 맞게 교체한다.
 
 현재 라세미체 플루옥세틴의 실제 실행 자료는 `data/targets/fluoxetine-multistep-validation/` 아래에 있다. 이 타깃에서는 폴더의 `manifest.json`과 `analysis_summary.md`를 먼저 읽은 뒤 `input.json`, `aizynthfinder/routes.json`, `route/route_steps.json`, `route/reaction_smiles.txt`, `askcos_context/step1.json`, `askcos_context/step2.json`, `parrot/predictions.csv`, `rxn_yields/predictions.json`을 확인한다. 이 입력 세트가 이전의 샘플 route 또는 helper check 결과와 다르면 현재 validation 폴더의 원본을 쓴다. 별도의 문헌 비교 및 과거 분석은 `data/results/literature/model_comparison.md`, `data/results/literature/fluoxetine_route_comparison.md`, `data/results/aizynthfinder/candidate_screening.md`, `data/results/mopac/summary.json` 및 해당 문서의 근거 링크를 확인한다. 경로 실행 결과가 있다는 이유로 조건 또는 수율 예측도 성공했다고 추정하지 않는다.
 
@@ -274,9 +272,38 @@ data/targets/<target-slug>/
 
 모델별 원본 결과와 manifest를 준비한 다음 이 문서의 보고서 지침을 적용한다. Solar Mini가 새 물질의 모델 출력이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 자료를 명시한다. 모델별 출력이 없으면 해당 물질의 합성 경로·조건·수율을 임의로 생성하지 않는다.
 
-최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 보고서는 프로젝트 결과가 확정된 뒤 한 번 생성하며, 중간 Skill 수정 단계에서는 재생성하지 않는다.
+최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 사용자가 Skill을 불러 보고서 작성 또는 갱신을 요청하면, 절차만 설명하지 말고 자료 확인부터 DOCX 저장과 검증까지 수행한다.
 
 보고서 최종 원고는 Solar Mini 4.5가 이 Skill과 검증된 자료를 읽고 직접 작성한다. 별도 스크립트, 다른 AI 모델 또는 사람이 본문 문장을 대신 작성하거나 고쳐 Solar Mini 작성물로 표시하지 않는다. 문체나 구성에 문제가 있으면 문제 사례를 Skill 지침에 반영한 뒤 Solar Mini가 다시 작성하게 한다. 이미지·표·서식 적용을 위한 자동화는 수치와 문장을 임의 변경하지 않는 범위에서 쓸 수 있지만, 작성 모델 표기는 실제 작성자와 일치해야 한다.
+
+### 호출 시 실행 절차와 파일 저장
+
+1. 사용자 입력과 타깃 manifest를 확인하고, 같은 물질의 최신 원본 결과를 읽는다. 누락·충돌·실패 상태는 보고서에서 구별한다.
+2. Solar Mini 4.5가 보고서 본문을 직접 작성한다. 작업 중인 Markdown 원고와 실행 manifest가 필요하면 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에 둔다. 해당 폴더나 도구를 사용할 수 없으면 다른 임시 위치를 쓸 수 있으나, `report/`에는 최종 DOCX 외의 초안·백업·PDF를 만들지 않는다.
+3. 최종 DOCX를 `report/report.docx`에 저장한다. 기존 파일을 교체하기 전 `.opencode/skills/synthesis-report-update/backups/`에 날짜가 포함된 백업을 둔다. 이 저장소에서 OpenCode 갱신 skill과 렌더러를 사용할 수 있으면 `.opencode/skills/synthesis-report-update/SKILL.md`의 preflight→자료 수집→Solar 원고 작성→렌더링→검증 절차를 따른다. 렌더러는 문장을 다시 쓰거나 수치를 바꾸지 않는다.
+4. 저장 후 DOCX 열기, 20쪽 이하, 표·구조 그림, 중요 수치와 모델 표기, `report/` 안의 최종 문서 한 개를 확인한다. 렌더링/검증이 실패하면 백업을 복구하고 실패 이유를 알린다.
+5. 실행 환경에 파일 쓰기나 DOCX 생성 기능이 없으면 `report/report.docx`가 갱신됐다고 말하지 않는다. 그 경우 Solar Mini 본문을 제공하고 어떤 파일 접근이 없어 저장하지 못했는지 밝힌다.
+
+이 저장소의 보고서 작성 요청에서 최종 출력은 DOCX 하나다. `report/`에는 `report.docx`만 둔다. 이전 DOCX를 형식이나 기존 내용 참고로 열 수 있지만, 수치와 사실은 최신 타깃 원본 결과에서 다시 확인한다.
+
+### 보고서 예시에서 옮긴 구성·표현 규칙
+
+- 첫 페이지에 제목, 대상 물질과 구조, 실제 작성 모델, 작성일을 둔다. 요약은 핵심 결과를 3–5문장 또는 최대 4개 글머리표로 정리한다.
+- 결과 순서는 목표 물질·선정 이유, 모델과 선택 이유, 완결된 AI 경로 그림, 단계별 조건·수율 판정, 문헌과의 비교, 모델 성능·한계, 실제 수행한 추가 분석, 결론, 참고문헌으로 구성한다.
+- 핵심 경로는 단계 번호와 구조식을 보이는 그림으로 제시한다. 출발물질 근거, 반응 유형과 가능한 조건은 그림 또는 바로 아래 경로 표에 연결한다. 실패한 경로를 성공 경로 그림에 섞지 않는다.
+- 각 단계 표는 반응물→생성물/반응 유형, 경로 점수의 뜻과 출발물질 근거, 모델별 조건 후보, 수율 원출력·적용 판정을 연결한다. 상위 조건 후보는 각 모델의 순위를 보존한다.
+- 모델 선택 이유는 해당 모델이 어떤 질문에 답하는지 한 문장으로 설명한다. 실행 환경·버전·checkpoint·설정은 재현에 필요한 범위만 적고, 장황한 로그·명령·토큰 정보는 본문에서 생략한다.
+- 문헌 경로·수율과 AI 경로·예측은 출발물질, 염/자유 염기, 조건이 같은지 확인한 뒤 비교한다. 다른 조건에서 얻은 특허 수율을 AI 예측의 검증값으로 둔갑시키지 않는다.
+- 결론에는 우선 검토 경로와 조건, 그 근거, 적용 가능한 수율의 유무, 가장 중요한 후속 확인 사항을 연결한다. 한계를 반복하는 대신 한 곳의 간결한 표/문단에서 정리한다.
+
+### 수율 보정과 MOPAC 해석 근거
+
+- RXN Yields의 표준화 점수는 백분율 수율이 아니다. 정확한 checkpoint 훈련 분할에서 평균·표준편차를 추출할 수 있을 때만 그 scaler로 변환한다. 현재 저장소의 정확한 훈련 분할 scaler가 없으면 원점수를 우선 보존한다.
+- 공개 전체 milligram 통계로 환산한 경우는 근사 AI 예측으로 표시한다. 현재 fluoxetine 원점수 `0.4874815643`, `−0.7263706326`의 과거 환산치 69.83%, 37.49%도 정확한 훈련 분할 scaler를 쓴 실험 수율이 아니다. 체크포인트의 평가 R² 약 0.1945는 제한적인 성능 근거일 뿐 특정 반응의 예측 정확도를 보증하지 않는다.
+- DRFP는 fingerprint 표현만 제공하며 회귀기를 별도로 학습해야 한다. 현재 Buchwald–Hartwig용 checkpoint는 fluoxetine O-arylation 예측에 적용하지 않는다. 같은 반응 도메인과 데이터 분할에서 학습·독립 평가된 회귀기가 없으면 적용 가능한 DRFP 수율을 제시하지 않는다.
+- MOPAC 보조 분석의 재현 조건은 MOPAC 23.2.5, RDKit 2023.09.6, PM7/PRECISE, 중성 분자·진공, ETKDGv3 seed `20261217`, 가능한 구조의 MMFF94 사전 최소화다. 원본 `.mop`/`.out`과 파싱 결과를 대조하고 수렴 여부를 확인한다.
+- 현재 7개 구조의 fluoxetine MOPAC 결과는 표적물 (생성열 −160.209 kcal/mol, 쌍극자 5.204 D, HOMO −9.228 eV, LUMO −0.363 eV), amino alcohol (−30.407, 2.424, −8.980, 0.153), amino ketone (−14.988, 3.815, −9.305, −0.551), p-Cl 아릴 기질 (−146.166, 1.438, −10.453, −1.113), p-F 아릴 기질 (−184.418, 1.763, −10.696, −0.979), N,N-dimethyl amino alcohol (−31.974, 2.754, −8.603, 0.063), N,N-dimethyl fluoxetine ether (−162.083, 4.265, −8.995, −0.436) 순이다. 타깃별 원본 JSON을 확인하고 실제 일치할 때만 수치를 사용한다.
+- MOPAC 값은 단일 기체상 conformer 계산이다. 원소 조성이 다른 분자 간 생성열을 안정도 순위로 비교하거나 HOMO/LUMO·쌍극자를 반응 장벽, 속도, 수율, 물질의 고체/기체 상태 또는 용해도의 증거로 해석하지 않는다.
 
 ### 라세미체 플루옥세틴 사례의 추가 분석 재현 규칙
 
@@ -289,12 +316,12 @@ data/targets/<target-slug>/
 - `data/targets/fluoxetine-multistep-validation/discovery_studio/accessibility_metrics.csv` 및 `accessibility_metrics.json`
 - `data/targets/fluoxetine-multistep-validation/harness_comparison/comparison.md`, `opencode.md`, `pi.md`, `feynman.md`
 - `src/run_episuite_analysis.py`, `src/analyze_3d_accessibility.py`
-- `data/results/mopac/summary.json` 및 `docs/mopac_analysis.md` (존재하고 해당 타깃 결과를 가리킬 때만 사용)
+- `data/results/mopac/summary.json` (분자명/SMILES가 보고 대상과 일치할 때만 사용)
 - `data/results/literature/model_comparison.md`, `fluoxetine_route_comparison.md`, `data/results/aizynthfinder/candidate_screening.md` (문헌·모델 비교에만 사용)
 
 보고서에는 실제 완료된 분석만 다음 원칙으로 요약한다.
 
-0. **경로·조건·수율 결과 판정:** AiZynthFinder는 108개 탐색 경로 중 37개 solved를 반환했고 선택 route index 0은 2단계, configured ZINC 기준 말단 전구체 2/2 stock 판정이다. 두 template label `Unrecognized`는 route 탐색 실패가 아니라 분류 taxonomy 한계다. 1단계 NaBH₄/MeOH는 Parrot 상위 제안에만 있으며 ASKCOS 상위 1개에는 환원제가 없다. 2단계 NaH/DMSO만 Parrot과 ASKCOS 상위 후보에서 일치하고, ASKCOS 제안 온도 337.98 K는 64.83 °C다. RXN Yields 원출력 0.4874815643, −0.7263706326은 표준화 점수이며 실험 백분율 수율이 아니다. 정확한 훈련 분할 scaler가 없어 공개 집계 통계로 환산한 수치를 쓰더라도 근사 AI 예측으로만 표시한다. SynthEx의 세 실행은 유효 route를 만들지 못했고, 저장된 DRFP 수율 회귀기는 Buchwald–Hartwig 영역이므로 플루옥세틴 경로에 적용하지 않는다.
+0. **경로·조건·수율 결과 판정:** AiZynthFinder는 108개 탐색 경로 중 37개 solved를 반환했고 선택 route index 0은 2단계, configured ZINC 기준 말단 전구체 2/2 stock 판정이다. 두 template label `Unrecognized`는 route 탐색 실패가 아니라 분류 taxonomy 한계다. 1단계 NaBH₄/MeOH는 Parrot 상위 제안에만 있으며 ASKCOS 상위 1개에는 환원제가 없다. 2단계 NaH/DMSO만 Parrot과 ASKCOS 상위 후보에서 일치하고, ASKCOS 제안 온도 337.98 K는 64.83 °C다. RXN Yields 원출력 0.4874815643, −0.7263706326은 표준화 점수이며 실험 백분율 수율이 아니다. 정확한 훈련 분할 scaler가 없어 공개 집계 통계로 환산한 수치를 쓰더라도 근사 AI 예측으로만 표시한다. SynthEx의 세 실행은 유효 route를 만들지 못했고, 저장된 DRFP 수율 회귀기는 Buchwald–Hartwig 영역이므로 플루옥세틴 경로에 적용하지 않는다. N,N-dimethyl 대안 경로에서 demethylation 시약·부산물이 반응식에 빠졌다면 단계 조건·수율 결론에서 제외한다.
 1. **EPI Suite:** 중성 free-base canonical SMILES 입력 결과를 추정값으로 표시한다. MP 105.2667 °C, BP 347.2288 °C, 25 °C 증기압 0.003356 Pa, logKow 4.6483, WSKOWWIN 용해도 11.8257 mg/L, WATERNT 용해도 0.9577 mg/L, Henry 상수 8.90×10⁻⁸ atm·m³/mol, logKoc 4.97065를 원본 요약과 대조한다. 용해도 모델 결과를 평균내거나 하나만 확정값으로 선택하지 않는다. 이 값들만으로 반응 혼합물의 용해도, 고체·액체·기체 상태 또는 반응성을 단정하지 않는다. surfactant/polymer ECOSAR 8개 모듈의 입력 범주 오류는 EPI Suite 전체 실패로 처리하지 않는다.
 2. **3D/SASA와 Discovery Studio:** RDKit ETKDGv3, 분자별 conformer 30개, MMFF94s 최소화, 30개 전체 평균 FreeSASA라는 계산 조건을 명시한다. 평균 반응 중심 SASA는 amino-ketone carbonyl C 4.433 Å², amino-alcohol O 23.674 Å², aryl-fluoride ipso C 3.079 Å², aryl F 64.943 Å²다. Discovery Studio Visualizer에서 확인한 범위는 네 분자의 전체 120-conformer SDF를 화면에 표시한 구조 확인이다. 별도로 만든 최저 에너지 conformer 4개 SDF는 DS에서 확인하지 않았다. SASA를 반응물 간 접근 거리, 전이상태, 활성화 에너지, 반응속도, DS의 계산 결과로 표현하지 않는다.
 3. **하네스 비교:** `harness_comparison/comparison.md`의 입력 동일성, 버전·도구 조건, 정성 rubric과 세 출력에 근거한다. 동일 Solar Mini 4.5 및 Skill로 비교한 단일 소규모 실행에서 세 하네스가 5개 항목 rubric 10/10을 받은 사실은 기록할 수 있다. 이를 통계적 동등성, 하네스의 인과 효과 또는 성능 순위로 확대 해석하지 않는다. 기본 프롬프트, 설정과 도구 동작의 차이를 제한점으로 명시한다.
@@ -305,4 +332,4 @@ data/targets/<target-slug>/
 
 ## 보고서 산출 위치
 
-현재 보고서는 `report/report.docx` 또는 `report/report.pdf` 중 하나로 저장한다. `report/`에는 최신 보고서 파일 하나만 두고 새 보고서를 만들면 기존 파일을 교체한다. 템플릿, 그림, 생성 스크립트는 `docs/report-support/`에 둔다. 현재 DOCX는 중간 보고서이므로 분석을 마친 뒤 최종본으로 교체한다.
+최종 보고서는 `report/report.docx`로 저장한다. `report/`에는 이 파일 하나만 둔다. OpenCode 갱신 워크플로를 사용할 수 있으면 스킬·렌더링 스크립트·원고/매니페스트·백업은 `.opencode/skills/synthesis-report-update/` 아래에 둔다. DOCX 갱신 전 백업하고, 성공적으로 검증한 뒤에만 기존 파일을 교체한다.

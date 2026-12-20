@@ -1,0 +1,70 @@
+{
+  "report_model": "Solar Mini 4.5 (solar-mini-4-5)",
+  "generated_at": "2026-12-21",
+  "skill": {
+    "path": "skill/SKILL.md",
+    "sha256": "000c79c45099fef1628ea2abd3751ecde31ddf82065575ef03c3ce2377c1e688"
+  },
+  "opencode_skill": {
+    "path": ".opencode/skills/synthesis-report-update/SKILL.md",
+    "sha256": "2e4268ae78920b75b64ec57179ceb154f3034d62f276a4711c9a5b3cb018b656"
+  },
+  "target": {
+    "name": "racemic fluoxetine",
+    "smiles_input": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+    "smiles_canonical": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "form": "free base",
+    "stereochemistry": "unspecified (racemic target)",
+    "source": "PubChem CID 3386",
+    "target_dir": "data/targets/fluoxetine-multistep-validation"
+  },
+  "inputs": [
+    "data/targets/fluoxetine-multistep-validation/manifest.json",
+    "data/targets/fluoxetine-multistep-validation/analysis_summary.md",
+    "data/targets/fluoxetine-multistep-validation/validation_summary.md",
+    "data/targets/fluoxetine-multistep-validation/input.json",
+    "data/targets/fluoxetine-multistep-validation/route/route_steps.json",
+    "data/targets/fluoxetine-multistep-validation/route/reaction_smiles.txt",
+    "data/targets/fluoxetine-multistep-validation/askcos_context/step1.json",
+    "data/targets/fluoxetine-multistep-validation/askcos_context/step2.json",
+    "data/targets/fluoxetine-multistep-validation/parrot/predictions.csv",
+    "data/targets/fluoxetine-multistep-validation/rxn_yields/predictions.json",
+    "data/targets/fluoxetine-multistep-validation/episuite/episuite_summary.json",
+    "data/targets/fluoxetine-multistep-validation/discovery_studio/accessibility_metrics.json",
+    "data/targets/fluoxetine-multistep-validation/harness_comparison/comparison.md",
+    "data/results/literature/model_comparison.md",
+    "data/results/literature/fluoxetine_route_comparison.md",
+    "data/results/aizynthfinder/candidate_screening.md",
+    "data/results/mopac/summary.json",
+    "skill/SKILL.md",
+    ".opencode/skills/synthesis-report-update/SKILL.md"
+  ],
+  "models": {
+    "AiZynthFinder": "succeeded",
+    "ASKCOS Context Recommender": "succeeded",
+    "Parrot": "succeeded",
+    "RXN Yields": "succeeded (standardized outputs; exact training-split scaler not available; aggregate-statistic approximation)",
+    "SynthEx": "failed/no valid route (3 runs)",
+    "DRFP": "not_run/not_applicable (Buchwald-Hartwig checkpoint, domain mismatch, serialization error)",
+    "EPI Suite": "succeeded (estimated values only; 8 ECOSAR module input-category errors)",
+    "3D/SASA": "succeeded (conformer/SASA screening proxy; no reaction complex/TS/kinetics)",
+    "Harness comparison": "completed (qualitative, single small run; 10/10 on five items; no statistical/causal claim)"
+  },
+  "output": {
+    "manuscript": ".opencode/skills/synthesis-report-update/current/fluoxetine-multistep-validation/report_2026-12-21.md",
+    "docx": "report/report.docx",
+    "renderer": ".opencode/skills/synthesis-report-update/scripts/render_report.py",
+    "backup_dir": ".opencode/skills/synthesis-report-update/backups",
+    "pages": 9,
+    "tables": 9,
+    "images": 2
+  },
+  "caveats": [
+    "No experimental synthesis or validation was performed.",
+    "RXN Yields percentages are approximate AI predictions from public full-milligram aggregate statistics, not exact training-split conversions or literature/experimental yields.",
+    "SynthEx did not produce a valid route; DRFP was not applicable to fluoxetine.",
+    "EPI Suite values are screening estimates, not measurements; the two solubility models differ and were not averaged.",
+    "SASA is a conformer-based surface proxy, not a reaction complex, transition-state, or kinetics calculation.",
+    "The harness comparison is a single small qualitative run; it is not a statistical benchmark or performance ranking."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "source_file": "data\\targets\\fluoxetine-multistep-validation\\aizynthfinder\\routes.json",
+  "route_index": 0,
+  "target_smiles": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "is_solved": true,
+  "route_scores": {
+    "state score": 0.994039853898894,
+    "number of reactions": 2,
+    "number of pre-cursors": 2,
+    "number of pre-cursors in stock": 2
+  },
+  "steps": [
+    {
+      "step": 1,
+      "reaction_smiles": "CNCCC(=O)c1ccccc1>>CNCCC(O)c1ccccc1",
+      "reactants": [
+        "CNCCC(=O)c1ccccc1"
+      ],
+      "product": "CNCCC(O)c1ccccc1",
+      "classification": "0.0 Unrecognized",
+      "policy_name": "uspto",
+      "policy_probability": 0.07090000063180923,
+      "precursor_in_stock": [
+        true
+      ]
+    },
+    {
+      "step": 2,
+      "reaction_smiles": "CNCCC(O)c1ccccc1.Fc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "reactants": [
+        "CNCCC(O)c1ccccc1",
+        "Fc1ccc(C(F)(F)F)cc1"
+      ],
+      "product": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "classification": "0.0 Unrecognized",
+      "policy_name": "uspto",
+      "policy_probability": 0.09749999642372131,
+      "precursor_in_stock": [
+        false,
+        true
+      ]
+    }
+  ],
+  "starting_materials": [
+    {
+      "smiles": "Fc1ccc(C(F)(F)F)cc1",
+      "in_stock": true
+    },
+    {
+      "smiles": "CNCCC(=O)c1ccccc1",
+      "in_stock": true
+    }
+  ]
+}

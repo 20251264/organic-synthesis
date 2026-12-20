@@ -1,0 +1,17 @@
+{
+  "input": "data\\targets\\fluoxetine-multistep-validation\\route\\reaction_smiles.txt",
+  "endpoint": "http://127.0.0.1:9901/api/v2/condition/FP",
+  "n_conditions": 5,
+  "results": [
+    {
+      "step": 1,
+      "reaction_smiles": "CNCCC(=O)c1ccccc1>>CNCCC(O)c1ccccc1",
+      "output": "step1.json"
+    },
+    {
+      "step": 2,
+      "reaction_smiles": "CNCCC(O)c1ccccc1.Fc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "output": "step2.json"
+    }
+  ]
+}

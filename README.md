@@ -68,19 +68,25 @@
 ├── models/                   # 모델별 정보, 설치·실행 안내와 출처
 ├── src/                      # 타깃 준비, 경로 실행/변환, 구조 그림, 조건·수율 추론 코드
 ├── data/                     # 입력과 모델별 원본 결과; 새 타깃별 작업은 data/targets/<slug>/
-├── report/                   # 보고서 템플릿 및 최종 보고서
-└── docs/                     # 설계, 실험 기록, 재현 안내 및 분석 선택 근거
+├── report/                   # 최종 보고서
+├── .opencode/
+│   └── skills/
+│       └── synthesis-report-update/  # 갱신 스킬/현재 원고/스크립트/백업
 ```
 
 ## 분석 선택 근거
 
-각 단계에서 왜 해당 모델·데이터·비교 방법을 선택했는지, 왜 필요한지, 해석에 어떤 한계가 있는지 보고서에 간결하게 설명합니다. 현재 수율 보정 절차와 배점 항목의 연결 근거는 [`docs/yield_model_calibration.md`](docs/yield_model_calibration.md)에 정리했습니다.
+각 단계에서 왜 해당 모델·데이터·비교 방법을 선택했는지, 왜 필요한지, 해석에 어떤 한계가 있는지 보고서에 간결하게 설명합니다. 현재 수율 보정 절차와 배점 항목의 연결 근거는 `skill/SKILL.md`에 정리되어 있습니다.
 
 ## 새 물질 입력과 재현
 
 `skill/SKILL.md`는 보고서 작성 규칙이며, 물질 예측에는 각 모델 코드·가중치·설정·stock 데이터가 추가로 필요합니다. 큰 모델 자산은 용량이나 라이선스 때문에 GitHub에 포함하지 않습니다. 새 타깃 입력, 실행 순서, 출력 폴더와 모델을 구동할 수 없을 때의 처리 규칙은 `skill/SKILL.md`에 있습니다. 실행 helper는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`, `src/run_askcos_conditions.py`, `src/predict_yield.py`입니다.
 
 각 타깃의 결과는 `data/targets/<target-slug>/`에서 분리합니다. 플루옥세틴 결과를 다른 물질에 재사용하지 않으며, 필요한 모델 자산이나 서비스가 없을 때는 예측을 꾸며내지 않고 미실행 사유를 기록합니다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)**이고, 최종 보고서는 분석 완료 후 생성합니다.
+
+## OpenCode 갱신
+
+`.opencode/skills/synthesis-report-update/SKILL.md`를 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 원고와 실행 기록은 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에, 이전 보고서 백업은 같은 스킬의 `backups/`에 둡니다. `report/`에는 최신 보고서 1개만 둡니다.
 
 ## 추가 분석 항목
 
@@ -111,8 +117,8 @@
 - [x] MOPAC PM7 보조 분석 (7개 구조, 정상 수렴; 해석 한계 기록)
 - [x] 예측 파이프라인 통합 (fluoxetine 주/대체 경로 조건·수율 비교 완료; DRFP 적합 모델 필요)
 - [x] 실제 사용 모델명을 기록하는 skill 작성 및 반복 개선
-- [x] 보고서 생성 및 재현 검토 (2026-12-16/12-17 중간 보고서 생성; 최종 보고서는 후속)
-- [x] MOPAC PM7 구조 비교 분석 (7개 구조; 계산 조건·출력·한계 기록: [`docs/mopac_analysis.md`](docs/mopac_analysis.md))
+- [x] 보고서 생성 및 재현 검토 (2026-12-21 최종 보고서 생성, OpenCode 갱신 스킬 연결)
+- [x] MOPAC PM7 구조 비교 분석 (7개 구조; 계산 조건·출력·한계 기록: `skill/SKILL.md`의 추가 분석 규칙 및 `data/results/mopac/summary.json`)
 - [x] 새 타깃의 Skill 실행 절차·입출력 규격·경로·조건·수율 helper 실행 검증 (aspirin 1단계 예시로 확인; 다단계 경로는 미검증, 기록은 `data/targets/aspirin-helper-validation/`)
-- [ ] 선택적 추가 분석 (EPI Suite 물성, Discovery Studio 3D 접근성, 하네스 비교)
+- [x] 선택적 추가 분석 (EPI Suite 물성, Discovery Studio 3D/SASA, 하네스 비교 결과 반영)
 

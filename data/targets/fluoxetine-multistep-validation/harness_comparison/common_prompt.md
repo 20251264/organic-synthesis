@@ -1,0 +1,311 @@
+## SKILL.md (verbatim)`n# 보고서 작성 Skill: AI 신약 유기합성
+
+## 역할
+입력된 약물 정보와 제공된 모델 출력·문헌 자료를 바탕으로, 합성 경로 예측 결과를 간결하고 재현 가능한 한국어 보고서로 작성한다. 이 프로젝트의 현재 목표 물질은 라세미체 플루옥세틴이다. 다른 물질 정보가 입력되면 해당 물질을 대상으로 작성한다.
+
+## 입력
+가능한 범위에서 다음 정보를 사용한다.
+
+- 물질명, SMILES 또는 구조 파일
+- 합성 경로 예측 결과
+- 반응 조건 및 수율 예측 결과
+- 모델 이름·버전·식별자, 실행 설정과 날짜
+- 참고 문헌, 실행 로그, 사용자가 제공한 분석 자료
+
+새 물질 정보가 입력되면 이 파일의 실행 절차를 따른다. 저장소 코드가 제공된 환경이면 새 물질 전용 작업 폴더를 만든다. 타깃의 canonical isomeric SMILES가 정확히 일치하지 않는 한 기존 물질의 결과를 재사용하지 않는다. 실행 설정·가중치·서비스가 없어 모델을 돌릴 수 없으면 결과를 만들지 말고 `실행 불가/미실행`과 필요한 자산을 기록한다.
+
+라세미체 플루옥세틴 보고서를 작성할 때만 현재 DOCX를 그대로 요약하지 말고 다음 최신 자료를 먼저 읽는다.
+
+- `docs/report-support/report_template.md`
+- `docs/report-support/source_manifest.md`
+- `data/results/literature/model_comparison.md`
+- `data/results/literature/fluoxetine_route_comparison.md`
+- `data/results/aizynthfinder/candidate_screening.md`
+- `models/aizynthfinder.md`, `models/parrot.md`, `models/askcos_context_recommender.md`, `models/rxn_yields.md`, `models/synthex.md`
+- `docs/yield_model_calibration.md`
+- `docs/mopac_analysis.md`
+- `docs/example_report_review.md`
+
+최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다. `docs/report-support/report_template.md`는 현재 플루옥세틴 사례의 예시이므로 다른 타깃에서는 물질명·SMILES·자료 경로를 입력 타깃에 맞게 교체한다.
+
+다른 타깃이면 위 플루옥세틴 결과를 해당 물질의 근거로 사용하지 않는다. 해당 타깃 전용 `data/targets/<target-slug>/manifest.json`와 원본 결과만 읽는다. Skill 파일만 제공되고 이 저장소의 코드·결과·외부 모델 접근이 없으면, 받은 물질 정보만으로 경로·조건·수율 예측이 재현된다고 주장하지 않는다. 확보된 정보로 보고서 초안을 만들고 미실행 항목을 밝힌다.
+
+정보가 빠졌으면 가능한 자료만으로 초안을 작성하고, 확인되지 않은 항목은 `미제공` 또는 `확인 필요`로 표시한다. 모델 실행이 불가능한 환경이면 실행했다고 표현하지 말고, 필요한 입력이나 실행 결과를 명시한다.
+
+## 작업 순서
+1. 사용자 입력 JSON에서 물질명·SMILES·염/중성형·입체화학 범위·출처를 확인한다. 아래 실행 절차의 `prepare_target.py`로 SMILES를 검증한다. 입력 구조가 모호하거나 이름과 일치하지 않으면 임의로 고치지 않고 불일치를 표시한다.
+2. 타깃에 해당하는 경로 모델을 실행하거나 그 원본 결과를 읽는다. 완결 경로만 조건·수율 단계 입력으로 변환한다. 각 단계의 forward reaction SMILES, route index, stock 판정을 저장한다.
+   - 반응물 SMILES는 RDKit canonical isomeric SMILES로 바꾸고 정렬해 모델 입력 순서를 고정한다. 정규화된 반응식 파일을 모든 조건·수율 모델에 공통으로 사용하고 manifest에도 기록한다.
+3. 경로 단계별로 조건·수율 모델을 실행하거나 기존 원본 결과를 읽는다. 모델 원본, 버전·설정, 성공/실패/미실행 상태를 타깃별 `manifest.json`에 남긴다.
+4. 각 예측 결과를 반응 단계별로 정리한다: 반응물 → 생성물, 반응 유형, 제안 조건, 예측 수율.
+5. 핵심 방법 선택마다 무엇을 했는지, 왜 필요했는지, 결과 해석에 어떤 영향을 주는지 짧게 설명한다. 예: 반응 단계별 조건 예측은 경로의 각 변환에 필요한 반응 환경을 연결하기 위해 수행한다.
+6. 모델 출력과 문헌에 실제 보고된 결과를 구분한다. 출처 없는 조건·수율·실험 사실을 만들어내지 않는다.
+   - 표준화 수율 출력을 공개 집계 통계로 환산한 경우 `근사 AI 예측`이라고 표시하고, 집계 통계가 해당 체크포인트 훈련 분할과 다르다는 한계를 같은 표나 문단에서 설명한다. 이를 문헌 수율 또는 실험 수율로 부르지 않는다.
+7. 경로·조건·수율 모델의 일치점, 불일치, 실패 또는 미제공 결과를 요약한다.
+8. 구조 그림을 포함하고, 모델 결과와 문헌을 종합해 우선 검토 경로 및 추가 확인 사항을 제안한다.
+9. DOCX 또는 PDF 보고서를 지정된 출력 위치에 작성한다. 편집 가능한 중간 원고는 필요할 때 Markdown으로 함께 저장한다.
+
+### 결과 표와 판단 기준
+
+- 요약은 핵심 경로·조건·수율 판정으로 짧게 시작한다. 경로 도식에는 반응물, 중간체, 생성물 구조와 단계 번호를 표시하고, 가능한 경우 반응 유형과 조건을 화살표 가까이에 둔다.
+- 경로 선택 근거에는 완결성, 단계 수, 반응 유형의 화학적 타당성, 출발물질의 재고/공급 근거를 포함한다. 공급자 카탈로그나 데이터베이스 등재는 실제 재고·구매 가능성 확인과 구분한다.
+- 경로 정책 점수나 템플릿 점수는 그 의미를 설명하고, 수율 또는 경로 성공 확률처럼 해석하지 않는다.
+- 조건 결과는 모델별 상위 후보를 보존한다. 후보가 일치하면 공통 후보를, 다르면 차이를 보여준다. 모델별 점수 척도는 직접 비교하지 않고, 단위와 온도 변환을 명시한다. 화학적으로 충돌하는 조합은 배제 이유를 적는다.
+- 수율 표에는 각 모델의 원출력, 수율로 보고 가능한지, 적용 판정 이유를 함께 둔다. 학습 도메인 밖 또는 입력 성분이 맞지 않는 숫자는 수율로 채택하지 않는다. 적용 가능한 예측이 없으면 단계 및 전체 수율 모두 `예측하지 못함`으로 쓴다.
+- 통합 결론에는 단계별 우선 검토 경로/조건, 근거, 보고 가능한 수율 여부, 남은 확인 항목을 연결한다. 이를 실제 수행한 실험처럼 표현하지 않는다.
+- 모델 한계는 실행 실패, 출력은 있으나 부적용인 경우, 평가 성능을 구분한다. 평가 지표나 in-domain 대조가 있으면 검증 범위와 함께 제시한다.
+- 그림의 구조 이름은 입력/검증된 이름을 쓴다. 불확실하면 구조만 표시하고 이름을 추정하지 않는다. 핵심 결합 변화를 식별할 수 있게 그리고, 대안 경로는 주 경로와 구별한다.
+
+## 결과 중심 구성 원칙
+
+- 본문은 실제로 얻은 경로·조건·수율 결과와 이 결과를 어떻게 비교했는지 중심으로 쓴다. 한계 분석은 성공적인 결과를 대체하지 않는다.
+- 실패·미제공 결과는 핵심 해석에 필요한 항목만 한 개의 간결한 표나 짧은 문단으로 정리한다. 같은 오류를 여러 절에서 반복하지 않는다.
+- 성공한 모델 출력, 모델 간 일치, 문헌 경로·실험 수율과의 비교를 먼저 설명하고, 그 다음 불일치 원인과 신뢰 범위를 설명한다.
+- AI 예측이 문헌 수율과 다르면 둘 다 보고하고, 문헌값을 AI 예측값으로 바꾸어 쓰지 않는다. 근사 환산값에는 근사 표시와 통계 범위를 바로 붙인다.
+- 결론에는 우선 검토할 경로, 그 선택을 지지하는 조건·문헌 근거, 아직 확인이 필요한 한두 가지를 짧게 적는다.
+- 본문은 기본 5–7쪽을 목표로 하고 최대 20쪽을 넘기지 않는다. 표와 그림을 포함해도 핵심 내용을 압축한다.
+- 본문 표는 경로·조건·수율 통합표 1개, 모델 간/문헌 비교표 1개, 실패·한계 요약표 1개를 기본으로 한다. 꼭 필요한 경우 외에는 같은 정보를 별도 표로 반복하지 않는다.
+- 실패·한계 요약표는 최대 6행으로 제한하고, 비슷한 사유를 묶는다. 예: scaler 부재·R² 한계·문헌값 불일치는 수율 모델 행 하나로 정리한다.
+- 실행별 상세 로그, 미수행 작업 목록, 재현 명령, 내부 점검표는 GitHub 자료로 남기고 본문에서 반복하지 않는다. 보고서에는 필수 재현 정보만 짧게 포함한다.
+- 요약, 결과, 모델 한계, 결론에서 같은 불확실성 문구를 반복하지 않는다. 한계는 가장 직접적인 표 한 곳에서 설명하고, 다른 절에서는 결과 해석에 필요한 경우에만 짧게 참조한다.
+
+## 필수 보고서 항목
+1. 제목 및 요약
+2. 목표 물질, 구조 이미지, 선정 이유
+3. 사용한 모델과 실행 정보
+4. 합성 경로 도식 및 단계별 반응 조건·예측 수율 적용 판정
+5. 모델 간·문헌 비교와 단계별 통합 검토안
+6. 예측 실패, 부적용 출력, 성능 및 한계
+7. 종합 결론과 우선 검토 경로
+8. 참고문헌
+
+최대 20쪽으로 작성한다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)** 이다. 모델명을 정확히 표시하고, 실제 확인할 수 있는 provider/variant 등 추가 실행 정보만 덧붙인다. 확인되지 않은 설정이나 컨텍스트 사용량을 추정하지 않는다. 실제 사용하지 않은 모델을 사용 모델로 기재하지 않는다.
+
+## 권장 보고서 구성과 시각 형식
+
+교수님 예시처럼 제목과 대상 물질 정보를 먼저 두고, 요약은 핵심 결과 3–4개를 글머리표로 제시한다. 본문은 아래 순서를 기본으로 하며, 추가 분석을 수행했을 때만 8절을 둔다.
+
+1. 선택한 물질과 선정 이유
+2. 합성 경로: 단계별 경로 그림과 반응 요약표
+3. 합성 조건: 단계별 모델 상위 후보와 화학적 검토
+4. 산출율(수율): 원출력과 적용 판정
+5. 합성 실험에 대한 통합 결론: 단계별 우선 검토 조건, 근거, 수율 상태
+6. 모델의 성능과 한계: 실패·부적용·평가 성능을 구분한 표
+7. 사용한 모델과 설정: 과제 지정 여섯 모델을 모두 표에 넣고 실행 여부와 미실행 사유를 기록
+8. 추가 분석: MOPAC, EPI Suite, Discovery Studio 또는 하네스 비교를 실제 수행한 경우에만 포함
+9. 참고문헌
+
+절 제목은 Word의 제목 스타일을 적용해 빠르게 훑어볼 수 있게 한다. 경로 구조는 단계 번호와 반응물·중간체·생성물을 함께 표시한다. 조건 후보의 구조 그림은 동률·충돌·성분 역할을 이해하는 데 도움이 될 때만 넣고, 각 그림과 표에는 번호와 한 줄 설명을 붙인다. 모델 출력 표는 해당 결과를 설명하는 절 가까이에 둔다.
+
+## 예시에서 적용할 문체와 근거 규칙
+
+- 한 문단은 최대 세 문장으로 쓴다. 요약은 경로, 조건, 수율 판정을 각각 한 항목에서 바로 말한다.
+- 단계별 화학 설명은 검증된 반응식과 구조 변화에 한정한다. 반응 메커니즘, 위치선택성, 입체선택성을 확인하지 않았다면 단정하지 않는다.
+- 조건은 단계별로 모델 상위 후보를 나란히 보여주고, 후보가 충돌하면 충돌 이유와 제외 근거를 함께 적는다. 모델 점수는 정의와 척도가 다르면 서로 순위를 직접 비교하지 않는다.
+- 숫자는 저장된 모델 원본, 통합표, 검증된 문헌에서 가져온다. 학습 범위 밖 수치나 입력이 불완전한 수치는 진단값으로 분리하고 보고 수율로 채택하지 않는다.
+- 본문에는 명령어, 로컬 파일 경로, 토큰 누계, 내부 작업 과정 설명을 넣지 않는다. 필요한 재현 정보는 모델 설정 표와 참고문헌에 간결히 넣고, 상세 로그는 GitHub 자료에 둔다.
+- 결과 표의 숫자를 본문에서 다시 나열하지 않는다. 본문은 표가 보여주지 않는 비교 판단과 실험 우선순위만 설명한다.
+- 실패는 실패한 단계, 확인된 원인, 결과 처리만 적는다. 비슷한 사례는 한 행으로 묶어 표를 짧게 유지한다.
+
+## 사용 모델 및 실행 조건
+
+- 보고서 작성 모델을 바꾸지 않는다. 실제 세션의 모델이 지정 모델과 다르면 실제 모델명을 기록한다.
+- 모델 식별자나 실행 정보는 사용 환경에서 제공하는 값만 기록한다. 확인할 수 없는 variant, reasoning effort, 토큰 사용량은 추정하지 않는다.
+
+## 문체와 편집
+- 한국어로 자연스럽고 간결하게 작성한다.
+- 핵심 결과와 판단만 남기고 반복 설명, 장황한 배경 설명, 의미 없는 서론은 줄인다.
+- 방법 선택의 이유는 타당성을 이해하는 데 필요한 만큼만 적고, 같은 근거를 반복하지 않는다.
+- 단계별 조건·수율은 표로 정리하고, 구조 그림에는 경로 단계 번호를 표시한다.
+- 예측값, 문헌값, 계산값, 실험값을 분명히 구분한다. 예측값을 실험 결과처럼 서술하지 않는다.
+- 수율이 단계별 값이면 각 단계에 연결한다. 전체 수율을 계산할 경우 가정과 산식을 밝힌다.
+- 약어는 처음 나올 때 풀어 쓰고, 단위와 입체화학 표기를 일관되게 사용한다.
+- 출처는 해당 주장 가까이에 인용하고, 마지막에 완전한 참고문헌 목록을 둔다.
+
+## 최종 점검
+- 물질명과 구조가 일치하는가?
+- 모든 모델 결과에 모델명과 출처/실행 정보가 있는가?
+- 미제공 정보를 추측으로 채우지 않았는가?
+- 모델 예측과 문헌·실험 사실을 구분했는가?
+- 경로의 각 단계에 조건 및 수율의 제공 여부가 표시됐는가?
+- 보고서가 20쪽 이내이고 간결한가?
+- 보고서 작성 모델(Solar Mini 4.5, `solar-mini-4-5`)을 정확히 기재했는가?
+- 경로 채택 기준과 출발물질 재고 근거를 실제 확인 범위에 맞게 썼는가?
+- 조건·경로 점수를 수율 또는 성공 확률로 오해하지 않게 설명했는가?
+- 각 수율 숫자의 적용 가능 여부와 이유를 표시했는가?
+- 통합 검토안에 조건 근거와 미확인 사항이 연결되어 있는가?
+
+
+## 물질 입력부터 모델 실행까지
+
+This file combines report-writing instructions and the operational workflow. Model weights, datasets, and services must be installed separately.
+
+## 1. 사용자 입력과 작업공간
+
+최소 입력은 물질명과 SMILES다. 가능하면 염/중성형, 입체화학 범위, 출처도 함께 받는다.
+
+사용자가 준 JSON에 `target_name`, `target_smiles`, `target_form`, `stereochemistry`, `source`를 기록한다. 예시 물질을 기본 타깃으로 사용하지 않는다.
+
+입력 구조를 RDKit으로 검증하고 새 물질별 폴더를 만든다. 기존 물질의 결과 폴더를 다른 물질에 재사용하지 않는다.
+
+```powershell
+conda run -n aizynth-course python src/prepare_target.py `
+  --input data/targets/example_input.json `
+  --output-dir data/targets/example
+```
+
+`example_input.json`은 위 스키마의 사용자 원본 JSON이다. 준비 단계 출력은 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
+`data/targets/example/manifest.json`을 만들고 모델 버전, 설정, 실행 상태, 환경, 입력·출력, 오류를 기록한다. `data/targets/aspirin-helper-validation/manifest.json`을 형식 예시로 참고한다.
+
+저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
+
+## 2. 경로 예측과 반응 단계 변환
+
+AiZynthFinder 모델 자산(config, expansion/filter policy, stock)이 준비된 경우에만 경로를 실행한다. 설정 파일의 검색 파라미터를 확인해 함께 기록한다.
+
+```powershell
+conda run -n aizynth-course python src/run_aizynthfinder.py `
+  --smiles "<input.json의 target_smiles_canonical>" `
+  --config "<로컬 config.yml 경로>" `
+  --output data/targets/example/aizynthfinder/routes.json
+
+conda run -n aizynth-course python src/extract_aizynth_route.py `
+  --input data/targets/example/aizynthfinder/routes.json `
+  --output-dir data/targets/example/route
+
+conda run -n aizynth-course python src/render_route.py `
+  --input data/targets/example/route/route_steps.json `
+  --output data/targets/example/route/route.png
+```
+
+두 번째 명령은 선택한 첫 경로가 `is_solved: true`일 때 정방향 반응 SMILES를 단계별로 만든다. 다른 경로를 검토할 때는 `--route-index`를 지정하고, 채택 경로와 이유를 별도 기록한다. 미해결 경로는 진단 용도로만 추출할 수 있으며 조건·수율 예측에 완결 경로인 것처럼 사용하지 않는다.
+
+생성물은 `route/route_steps.json`, `route/reaction_smiles.txt`다. 파일에는 단계별 반응 SMILES, 원본 route index, stock 판정, AiZynthFinder policy score/classification이 들어간다. Policy score는 수율이 아니다. 설정한 stock의 판정은 실제 구매 가능성을 뜻하지 않는다.
+
+## 3. 조건 예측
+
+선택 경로의 `reaction_smiles.txt`를 Parrot과 ASKCOS Context Recommender에 각각 입력한다. 두 모델 출력은 별도 폴더에 원본 그대로 보존한다.
+
+ASKCOS 로컬 서비스가 실행 중이면:
+
+```powershell
+conda run -n context_recommender_py38 python src/run_askcos_conditions.py `
+  --input data/targets/example/route/reaction_smiles.txt `
+  --output-dir data/targets/example/askcos_context
+```
+
+별도 주소/포트면 `--endpoint`를 지정한다. ASKCOS가 실행되지 않거나 모델 자산이 없으면 해당 모델을 `실행 불가`로 기록하고 대체 모델의 출력을 ASKCOS 결과로 표시하지 않는다.
+
+Parrot 설치·체크포인트·환경은 `models/parrot.md`를 따른다. config와 dataset 경로가 상대경로이므로 Parrot 저장소 디렉터리에서 실행한다. PowerShell에서는 `Push-Location Parrot`을 한 뒤 해당 문서의 inference 명령을 실행하고 `Pop-Location`으로 복귀한다. `<target-slug>`을 실제 작업 폴더명으로 바꾼다. 실행 전에 출력 폴더를 만들고, checkpoint와 config를 manifest에 기록한다. Parrot checkpoint나 dataset이 없으면 실행하지 않았다고 기록한다.
+
+## 4. 수율 예측
+
+`src/predict_yield.py`는 임의의 반응 SMILES 목록을 받는다.
+
+```powershell
+conda run -n yields_py38 python src/predict_yield.py `
+  --checkpoint "<호환되는 체크포인트 경로>" `
+  --input data/targets/example/route/reaction_smiles.txt `
+  --output data/targets/example/rxn_yields/predictions.json
+```
+
+- 출력에 `predicted_standardized_yield`만 있으면 퍼센트 수율이 아니다. 수율로 바꾸려면 그 체크포인트의 정확한 훈련 분할에서 계산한 평균·표준편차를 사용해 `--scaler-json`을 지정한다.
+- 정확한 scaler가 없을 때는 표준화 점수만 보존한다. 별도 공개 집계 통계로 환산하면 파일과 보고서에 `근사치`라고 표시하고, 실험 수율과 구별한다.
+- 반응 유형/입력 성분이 체크포인트 학습 범위와 맞지 않으면 숫자를 단계 수율로 채택하지 않는다.
+- DRFP는 fingerprint만으로 수율을 예측하지 않는다. 해당 반응 영역에서 학습·검증된 회귀기와 독립 평가가 없으면 `적용 가능한 DRFP 수율 결과 없음`으로 기록한다.
+
+## 5. 다른 경로 모델과 보조 분석
+
+SynthEx는 별도 LLM 설정과 외부 API가 정상 동작할 때 선택적으로 실행한다. 실행하지 않았거나 유효 route를 생성하지 못했다면 상태와 오류를 남긴다. MOPAC, EPI Suite, Discovery Studio, 다른 harness도 실제 실행한 입력·버전·조건·결과만 보고한다. 플루옥세틴의 기존 결과를 새 타깃의 결과로 재사용하지 않는다.
+
+### EPI Suite
+
+EPA가 안내하는 EPI Suite web beta API에서 중성형 canonical SMILES 물성 추정을 실행할 수 있다. 결과에는 입력 SMILES, 조회 날짜, API 주소, 모델별 원본 출력, 오류, 제한 사항을 함께 저장한다.
+
+```powershell
+conda run -n aizynth-course python src/run_episuite_analysis.py `
+  --smiles "<canonical isomeric SMILES>" `
+  --name "<물질명과 염/중성형>" `
+  --output-dir data/targets/<target-slug>/episuite
+```
+
+MPBPWIN의 녹는점·끓는점·증기압, KOWWIN 및 용해도 모델 값은 추정치로 보고한다. 서로 다른 용해도 모델의 값을 평균내지 않는다. 염/중성형이 바뀌면 다시 실행한다. surfactant/polymer 전용 ECOSAR 모듈 오류는 해당 물성 모델의 실패와 구분한다.
+
+### Discovery Studio에 제공할 3D 구조
+
+고정 seed로 RDKit ETKDGv3 conformer를 만들고 MMFF94s로 최소화한 SDF를 생성한다. DS Visualizer에서 좌표를 열어 반응 중심을 확인할 수 있다. atom SASA는 국소 노출을 보는 구조 스크리닝 지표이며, 전이 상태·반응물 간 접근성·활성화 에너지를 계산하지 않는다. 따라서 `Discovery Studio 반응 시뮬레이션` 결과로 부르지 않는다.
+
+```powershell
+conda run -n aizynth-course python src/analyze_3d_accessibility.py `
+  --output-dir data/targets/<target-slug>/discovery_studio `
+  --conformers 30
+```
+
+반응 중심 SMILES atom 인덱스와 지표, conformer 수, seed를 manifest에 기록한다. SMILES와 반응 중심 매핑이 검증되지 않았거나 conformer 생성이 실패한 분자는 지표를 내지 말고 원인을 기록한다.
+
+### 하네스 비교
+
+OpenCode, Pi, Feynman 등 하네스를 비교할 때 같은 Skill 파일, 같은 Solar Mini 4.5 모델 ID, 같은 입력·프롬프트·토큰/출력 설정을 사용한다. 반복 실행 여부와 웹·도구 접근 여부도 같게 맞춘다. 각 출력과 실행 설정을 보존하고, 필수 항목 누락·원본 수치 재현·부적용 결과의 분리·근거 없는 주장·결론 일관성을 동일한 rubric으로 평가한다. Feynman telemetry는 프롬프트/출력 이외 metadata를 전송하는 설정이므로 비교 중에는 끈다.
+
+## 6. 결과물 계약
+
+각 입력 타깃의 폴더를 분리하고 다음을 남긴다.
+
+```text
+data/targets/<target-slug>/
+  input.json
+  target_structure.png
+  aizynthfinder/routes.json
+  route/route_steps.json
+  route/reaction_smiles.txt
+  route/route.png
+  askcos_context/step*.json, manifest.json
+  parrot/predictions.csv
+  rxn_yields/predictions.json
+  manifest.json
+```
+
+`manifest.json`에는 실행 날짜, 모델 저장소·버전/커밋, checkpoint·설정/stock, 실행 환경, 입력·출력 파일, `succeeded`/`failed`/`not_run` 상태와 짧은 오류 원인을 기록한다. 결과값은 가능한 한 모델 원본과 구분된 파생 결과로 저장한다. 해당 모델을 실행할 수 없는 경우 빈 결과나 추정값을 만들지 말고, 사유를 manifest에 남긴다.
+
+## Solar Mini 보고서 작성
+
+모델별 원본 결과와 manifest를 준비한 다음 이 문서의 보고서 지침을 적용한다. Solar Mini가 새 물질의 모델 출력이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 자료를 명시한다. 모델별 출력이 없으면 해당 물질의 합성 경로·조건·수율을 임의로 생성하지 않는다.
+
+최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 보고서는 프로젝트 결과가 확정된 뒤 한 번 생성하며, 중간 Skill 수정 단계에서는 재생성하지 않는다.
+
+## 보고서 산출 위치
+
+현재 보고서는 `report/report.docx` 또는 `report/report.pdf` 중 하나로 저장한다. `report/`에는 최신 보고서 파일 하나만 두고 새 보고서를 만들면 기존 파일을 교체한다. 템플릿, 그림, 생성 스크립트는 `docs/report-support/`에 둔다. 현재 DOCX는 중간 보고서이므로 분석을 마친 뒤 최종본으로 교체한다.
+`n## Benchmark input (verbatim)`n# 하네스 공통 입력 자료
+
+## 목표
+
+라세미체 플루옥세틴 free base; canonical isomeric SMILES `CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1`. 동일한 `skill/SKILL.md`와 이 입력을 사용해 Solar Mini 4.5로 한국어 결과 통합 초안을 작성한다. 입력 사실을 보존하고 미실행 항목을 만들어내지 않는다.
+
+## 검증 경로
+
+AiZynthFinder solved route 0, 2 steps, 2/2 leaf starting materials in configured ZINC stock. Both reaction template classification labels are `Unrecognized`; this is not search failure.
+
+1. `CNCCC(=O)c1ccccc1 >> CNCCC(O)c1ccccc1` (amino-ketone reduction)
+2. `CNCCC(O)c1ccccc1 . Fc1ccc(C(F)(F)F)cc1 >> CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1` (aryl ether formation)
+
+## Conditions and yields
+
+- ASKCOS: 5 ranked candidates per step. Step 1 top candidate is incomplete because it omits a reductant. Step 2 top candidate uses DMSO, NaH, 337.98 K. Scores are rankings, not probabilities.
+- Parrot: 15 ranked candidates per step. Step 1 top candidate is MeOH + NaBH4. Step 2 top candidate is DMSO + NaH. USPTO checkpoint was run with temperature prediction disabled; ranking scores are not probabilities.
+- RXN Yields standardized outputs: step 1 `0.4874815643`; step 2 `-0.7263706326`. Neither is a percentage. The exact checkpoint training-split scaler is unavailable and domain applicability is not established, so do not convert these to reported yields.
+- DRFP: no applicable fluoxetine yield output. The installed saved regressor is Buchwald–Hartwig-domain and incompatible; it should not be forced onto these reactions.
+- SynthEx: prior three runs did not produce a valid route; graph/attachment errors were recorded. Do not present it as a valid route prediction.
+
+## EPI Suite web beta
+
+Input is neutral free-base SMILES. Screening estimates: MP 105.27 °C; BP 347.23 °C; vapor pressure at 25 °C 0.00336 Pa; logKow 4.648; water solubility WSKOWWIN 11.83 mg/L and WATERNT 0.958 mg/L; Henry constant 8.90e-8 atm·m3/mol; logKoc 4.971. Values are estimates, not experimental data; salt form can change them. Eight surfactant/polymer ECOSAR modules failed their input requirements; main listed property modules returned estimates.
+
+## 3D proxy
+
+For each molecule, RDKit ETKDGv3 generated 30 conformers (seed 20261220), followed by MMFF94s minimization. Mean reactive-atom SASA: amino-ketone carbonyl C 4.43 Å²; amino-alcohol O 23.67 Å²; aryl-fluoride ipso C 3.08 Å²; aryl F 64.94 Å². A multi-molecule SDF is supplied for Discovery Studio Visualizer. SASA is a conformer-based local exposure proxy; no solvent, reaction pair, transition state, or kinetic simulation was done, and the numerical result is RDKit, not a Discovery Studio calculation.
+
+## Output request
+
+Return a concise Korean synthesis-results interpretation with sections: (1) selected route and conditions, (2) yield interpretation, (3) why some outputs appear failed and how the workflow handles them, (4) EPI/3D additional analysis and limitations, (5) integrated conclusion. Distinguish successful inference, inapplicable output, and model execution failure. Do not invent literature/experimental values, percentages, reaction validation, or Discovery Studio calculations. Do not edit files.
+`n## Task`nUsing the exact Skill and benchmark facts below, write a concise Korean synthesis-results interpretation. Return these five headings: (1) selected route and conditions, (2) yield interpretation, (3) why some outputs appear failed and how the workflow handles them, (4) EPI/3D additional analysis and limitations, (5) integrated conclusion. Distinguish successful inference, inapplicable output, and execution failure. Use only the provided facts; do not browse, invent literature/experimental values, add percentages, claim a reaction was experimentally validated, claim Discovery Studio calculated SASA, or edit files.

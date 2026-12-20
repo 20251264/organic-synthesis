@@ -1,0 +1,12 @@
+[
+  {
+    "reaction_smiles": "CNCCC(=O)c1ccccc1>>CNCCC(O)c1ccccc1",
+    "predicted_standardized_yield": 0.48748156428337097,
+    "score_type": "standardized regression output; not a percentage"
+  },
+  {
+    "reaction_smiles": "CNCCC(O)c1ccccc1.Fc1ccc(C(F)(F)F)cc1>>CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "predicted_standardized_yield": -0.726370632648468,
+    "score_type": "standardized regression output; not a percentage"
+  }
+]

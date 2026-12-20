@@ -1,0 +1,150 @@
+{
+  "target_name": "racemic fluoxetine free base",
+  "input_smiles": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "endpoint": "https://episuite.dev/api/submit",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-20T14:08:52.062615+00:00",
+  "chemical_properties": {
+    "name": null,
+    "systematicName": null,
+    "cas": null,
+    "smiles": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "molecularWeight": 309.3340148925781,
+    "molecularFormula": "C17H18F3N1O1",
+    "molecularFormulaHtml": "C<sub>17</sub>H<sub>18</sub>F<sub>3</sub>N<sub>1</sub>O<sub>1</sub>",
+    "organic": true,
+    "organicAcid": false,
+    "aminoAcid": false,
+    "nonStandardMetal": false,
+    "flags": null
+  },
+  "properties": {
+    "melting_point": {
+      "value": 105.26665496826172,
+      "units": "celsius",
+      "value_type": "ESTIMATED",
+      "source": "module:mpbpvp",
+      "selected_value": 105.26665496826172,
+      "selected_units": "celsius",
+      "selected_source": "module:mpbpvp",
+      "model_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 105.26665496826172\nMelting Point (adapted Joback, deg C): 137.62997436523438\nMelting Point (Gold/Ogle, deg C): 89.08499145507812\nMelting Point (mean, deg C): 113.35748291015625\nBoiling Point (deg C): 347.2287902832031\nBoiling Point (K uncorrected): 704.8399658203125\nBoiling Point (K corrected): 620.3887939453125\nVapor Pressure selected (mm Hg): 2.5173999888279044E-5\nVapor Pressure selected (Pa): 0.003356248013105139\nVapor Pressure subcooled (mm Hg): 1.5354967035818845E-4\nVapor Pressure subcooled (Pa): 0.020471549151494402\n"
+    },
+    "boiling_point": {
+      "value": 347.2287902832031,
+      "units": "celsius",
+      "value_type": "ESTIMATED",
+      "source": "module:mpbpvp",
+      "selected_value": 347.2287902832031,
+      "selected_units": "celsius",
+      "selected_source": "module:mpbpvp",
+      "model_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 105.26665496826172\nMelting Point (adapted Joback, deg C): 137.62997436523438\nMelting Point (Gold/Ogle, deg C): 89.08499145507812\nMelting Point (mean, deg C): 113.35748291015625\nBoiling Point (deg C): 347.2287902832031\nBoiling Point (K uncorrected): 704.8399658203125\nBoiling Point (K corrected): 620.3887939453125\nVapor Pressure selected (mm Hg): 2.5173999888279044E-5\nVapor Pressure selected (Pa): 0.003356248013105139\nVapor Pressure subcooled (mm Hg): 1.5354967035818845E-4\nVapor Pressure subcooled (Pa): 0.020471549151494402\n"
+    },
+    "vapor_pressure": {
+      "value": 2.5173999888279044e-05,
+      "units": "mmHg",
+      "value_type": "ESTIMATED",
+      "source": "module:mpbpvp",
+      "selected_value": 2.5173999888279044e-05,
+      "selected_units": "mmHg",
+      "selected_source": "module:mpbpvp",
+      "model_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 105.26665496826172\nMelting Point (adapted Joback, deg C): 137.62997436523438\nMelting Point (Gold/Ogle, deg C): 89.08499145507812\nMelting Point (mean, deg C): 113.35748291015625\nBoiling Point (deg C): 347.2287902832031\nBoiling Point (K uncorrected): 704.8399658203125\nBoiling Point (K corrected): 620.3887939453125\nVapor Pressure selected (mm Hg): 2.5173999888279044E-5\nVapor Pressure selected (Pa): 0.003356248013105139\nVapor Pressure subcooled (mm Hg): 1.5354967035818845E-4\nVapor Pressure subcooled (Pa): 0.020471549151494402\n"
+    },
+    "log_kow": {
+      "value": 4.6482997,
+      "units": "",
+      "value_type": "ESTIMATED",
+      "source": "module:kowwin",
+      "selected_value": 4.6482997,
+      "selected_units": "",
+      "selected_source": "module:kowwin",
+      "model_output": "KOWWIN v1.68 Results\nSMILES : CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1\nMOL FOR: C17 H18 F3 N1 O1 \nMOL WT : 309.33\n-------+-----+--------------------------------------------+---------+--------\n TYPE  | NUM |        LOGKOW FRAGMENT DESCRIPTION         |  COEFF  |  VALUE \n-------+-----+--------------------------------------------+---------+--------\n Frag  |  1  |  -CH3    [aliphatic carbon]                | 0.5473  |  0.5473\n Frag  |  2  |  -CH2-   [aliphatic carbon]                | 0.4911  |  0.9822\n Frag  |  1  |  -CH     [aliphatic carbon]                | 0.3614  |  0.3614\n Frag  |  1  |  C     [aliphatic carbon - No H, not tert] | 0.9723  |  0.9723\n Frag  |  1  |  -NH-    [aliphatic attach]                |-1.4962  | -1.4962\n Frag  |  3  |  -F      [fluorine, aliphatic attach]      |-0.0031  | -0.0093\n Frag  | 12  |  Aromatic Carbon                           | 0.2940  |  3.5280\n Frag  |  1  |  -O-   [oxygen, one aromatic attach]       |-0.4664  | -0.4664\n Const |     |  Equation Constant                         |         |  0.2290\n-------+-----+--------------------------------------------+---------+--------\n                                                         Log Kow   =   4.6483\n"
+    },
+    "water_solubility_logkow": {
+      "value": 11.82573413848877,
+      "units": "mg/L",
+      "value_type": "ESTIMATED",
+      "source": "module:wskow",
+      "selected_value": 11.82573413848877,
+      "selected_units": "mg/L",
+      "selected_source": "module:wskow",
+      "model_output": "WSKOWWIN v1.43 Results\nMOL FOR: C17 H18 F3 N1 O1 \nMOL WT : 309.33\nLog Kow:  not supplied\nLog Kow used by Water solubility estimates:  4.65 (user entered)\n\nEquation Used to Make Water Sol estimate:\n   Log S (mol/L) = 0.796 - 0.854 log Kow - 0.00728 MW + Correction\n       (used when Melting Point NOT available)\n\n      Correction(s):         Value\n      --------------------   -----\n       Amine, aliphatic      1.008\n\n   Log Water Solubility  (in moles/L) :  -4.418\n   Water Solubility at 25 deg C (mg/L):  11.83\n"
+    },
+    "water_solubility_waternt": {
+      "value": 0.9576684236526489,
+      "units": "mg/L",
+      "value_type": "ESTIMATED",
+      "source": "module:waternt",
+      "selected_value": 11.82573413848877,
+      "selected_units": "mg/L",
+      "selected_source": "module:wskow",
+      "model_output": "WATERNT v1.0 Results\nMOL FOR: C17 H18 F3 N1 O1 \nMOL WT : 309.33\n-------+-----+--------------------------------------------+----------+---------\n TYPE  | NUM |    WATER SOLUBILITY FRAGMENT DESCRIPTION   |  COEFF   |  VALUE  \n-------+-----+--------------------------------------------+----------+---------\n Frag  |  1  |  -CH3    [aliphatic carbon]                |-0.3213   | -0.3213\n Frag  |  2  |  -CH2-   [aliphatic carbon]                |-0.5370   | -1.0740\n Frag  |  1  |  -CH     [aliphatic carbon]                |-0.5285   | -0.5285\n Frag  |  1  |  C     [aliphatic carbon - No H, not tert] |-1.0516   | -1.0516\n Frag  |  1  |  -NH-    [aliphatic attach]                | 2.1357   |  2.1357\n Frag  |  3  |  -F      [fluorine, aliphatic attach]      |-0.1580   | -0.4740\n Frag  |  9  |  Aromatic Carbon  (C-H type)               |-0.3359   | -3.0228\n Frag  |  1  |  -O-   [oxygen, one aromatic attach]       | 0.1980   |  0.1980\n Frag  |  3  |  Aromatic Carbon  (C-substituent type)     |-0.5400   | -1.6199\n Const |     |  Equation Constant                         |          |  0.2492\n-------+-----+--------------------------------------------+----------+---------\n                              Log Water Sol (moles/L) at 25 dec C  =   -5.5092\n                              Water Solubility (mg/L) at 25 dec C  =  0.95767\n"
+    },
+    "henrys_law_constant": {
+      "value": 8.900968850866775e-08,
+      "units": "atm-m3/mol",
+      "value_type": "ESTIMATED",
+      "source": "module:henrywin",
+      "selected_value": 8.900968850866775e-08,
+      "selected_units": "atm-m3/mol",
+      "selected_source": "module:henrywin",
+      "model_output": "HENRYWIN v3.30 Results\nSMILES : CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1\nPreferred calculated method: Bond\nSelection: Bond selected because the Group method is incomplete.\nBond: 8.900968850866775E-8 atm-m3/mol\nGroup: Group method is incomplete for the supplied structure.\nVP/WSOL: 8.665780461949245E-7 atm-m3/mol\nMOL FOR: C17 H18 F3 N1 O1 \nMOL WT : 309.33\n------------------------ SRC Java HENRY v3.30 Results -----------------------\n\n----------+---------------------------------------------+---------+---------- \n   CLASS  |     BOND CONTRIBUTION DESCRIPTION           | COMMENT |  VALUE\n----------+---------------------------------------------+---------+---------- \n HYDROGEN |   8  Hydrogen to Carbon (aliphatic) Bonds   |         | -0.9574\n HYDROGEN |   9  Hydrogen to Carbon (aromatic) Bonds    |         | -1.3886\n HYDROGEN |   1  Hydrogen to Nitrogen Bonds             |         |  1.2835\n FRAGMENT |   2  C-C                                    |         |  0.2326\n FRAGMENT |   2  C-Car                                  |         |  0.3239\n FRAGMENT |   2  C-N                                    |         |  2.6020\n FRAGMENT |   1  C-O                                    |         |  1.0855\n FRAGMENT |   3  C-F                                    |         | -1.2553\n FRAGMENT |  12  Car-Car                                |         |  3.1657\n FRAGMENT |   1  Car-O                                  |         |  0.3473\n----------+---------------------------------------------+---------+---------- \n RESULT   |    BOND ESTIMATION METHOD for LWAPC VALUE   |  TOTAL  |  5.439\n----------+---------------------------------------------+---------+---------- \nHENRYs LAW CONSTANT at 25 deg C = 8.90E-08 atm-m3/mole\n                                = 3.64E-06 unitless\n                                = 9.02E-03 Pa-m3/mole\n\n--------+-----------------------------------------------+------------+--------\n        |        GROUP CONTRIBUTION DESCRIPTION         |   COMMENT  |  VALUE \n--------+-----------------------------------------------+------------+--------\n        |           1  CH3 (X)                          |            | -0.62\n        |           1  CH2 (C)(C)                       |            | -0.15\n        |           1  CH2 (C)(N)                       |            | -0.08\n        |           9  Car-H (Car)(Car)                 |            |  0.99\n        |           2  Car (C)(Car)(Car)                |            |  1.40\n        |           1  Car (Car)(Car)(O)                |            | -0.43\n        |           1  O (C)(Car)                       |            |  1.25\n        |           1  N-H (C)(C)                       |            |  4.37\n MISSING Value for:  CH (C)(Car)(O)\n MISSING Value for:  C (F)(F)(F)(Car)\n--------+-----------------------------------------------+------------+--------\n RESULT |  GROUP ESTIMATION METHOD for LOG GAMMA VALUE  | INCOMPLETE |  6.73\n--------+-----------------------------------------------+------------+--------\n\nHenry LC Temperature Variation: \n  Slope Source:  General aromatic slope analogy\n     HLC (atm-m3/mole) = exp(2.2120 - (5500/T)) {T in deg K}\n  Temp (C)   atm-m3/mole   unitless      Pa-m3/mole\n  --------   -----------   --------      ----------\n      0       1.6452823629163528E-8    7.339928434713582E-7   0.0016670823542249945\n      5       2.362780160038589E-8    1.0351353145601412E-6   0.0023940869971591\n     10       3.350079875949551E-8    1.4417559280016268E-6   0.003394468434305883\n     15       4.692723190999471E-8    1.984539416503836E-6   0.004754901773280214\n     20       6.498331818244598E-8    2.7012554610729465E-6   0.0065844347148363395\n     25       8.900966834207782E-8    3.6379463529567508E-6   0.009018904644761034\n     30       1.2066059045838818E-7    4.850226668336682E-6   0.012225934328196183\n     35       1.6195936237349718E-7    6.404692453552319E-6   0.0164105323924946\n     40       2.1535967768456894E-7    8.380435647752801E-6   0.021821319341388947\n     45       2.838134104609344E-7    1.0870657728323677E-5   0.02875739381495418\n     50       3.7084477980435056E-7    1.3984374891277847E-5   0.037575847313675824\n"
+    },
+    "log_koc": {
+      "value": 4.970648765563965,
+      "units": "",
+      "value_type": "ESTIMATED",
+      "source": "module:kocwin",
+      "selected_value": 4.970648756199424,
+      "selected_units": "",
+      "selected_source": "module:kocwin",
+      "model_output": "MOL FOR: C17 H18 F3 N1 O1 \nMOL WT : 309.33\n---------------------------  KOCWIN v2.01 Results  ---------------------------\n\n  Koc Estimate from MCI:\n  ---------------------\n         First Order Molecular Connectivity Index  ........... : 10.503\n         Non-Corrected Log Koc (0.5213 MCI + 0.60)  .......... :  6.0752\n         Fragment Correction(s):\n                  1   Ether, aromatic  (-C-O-C-)  ...........  : -0.6791\n                  2   Nitrogen to Carbon (aliphatic) (-N-C)..  : -0.4255\n         Corrected Log Koc  .................................. :  4.9706\n\n                         Estimated Koc:  9.346e+04  L/kg   <===========\n\n  Koc Estimate from Log Kow:\n  -------------------------\n         Log Kow  (User entered   )  ......................... :  4.65\n         Non-Corrected Log Koc (0.55313 logKow + 0.9251)  .... :  3.4962\n         Fragment Correction(s):\n                  1   Ether, aromatic  (-C-O-C-)  ...........  :  0.0559\n                  2   Nitrogen to Carbon (aliphatic) (-N-C)..  : -0.0436\n         Corrected Log Koc  .................................. :  3.5086\n\n                         Estimated Koc:  3225  L/kg   <===========\n\n"
+    }
+  },
+  "errors": [
+    {
+      "module": "ecosar.nonionic-surfactant",
+      "code": "estimation_failed",
+      "message": "ECOSAR nonionic surfactant requires mainCarbons greater than zero."
+    },
+    {
+      "module": "ecosar.anionic-surfactant",
+      "code": "estimation_failed",
+      "message": "ECOSAR anionic surfactant requires carbonChainLength greater than zero."
+    },
+    {
+      "module": "ecosar.cationic-surfactant",
+      "code": "estimation_failed",
+      "message": "ECOSAR cationic surfactant requires carbonChainLength greater than zero."
+    },
+    {
+      "module": "ecosar.amphoteric-surfactant",
+      "code": "estimation_failed",
+      "message": "ECOSAR amphoteric surfactant requires carbonChainLength from 8 through 18."
+    },
+    {
+      "module": "ecosar.nonionic-polymer",
+      "code": "estimation_failed",
+      "message": "Solubility type is required (INSOLUBLE, DISPERSIBLE, or SOLUBLE)"
+    },
+    {
+      "module": "ecosar.anionic-polymer",
+      "code": "estimation_failed",
+      "message": "Solubility type is required (INSOLUBLE, DISPERSIBLE, or SOLUBLE)"
+    },
+    {
+      "module": "ecosar.amphoteric-polymer",
+      "code": "estimation_failed",
+      "message": "Solubility type is required (INSOLUBLE, DISPERSIBLE, or SOLUBLE)"
+    },
+    {
+      "module": "ecosar.polycationic-polymer",
+      "code": "estimation_failed",
+      "message": "Amine nitrogens value is required"
+    }
+  ],
+  "limitations": [
+    "EPI Suite estimates are screening predictions, not measurements.",
+    "Neutral free-base structure was submitted; salt-form predictions may differ.",
+    "The response includes several ECOSAR module errors because fluoxetine is outside those module input categories."
+  ]
+}

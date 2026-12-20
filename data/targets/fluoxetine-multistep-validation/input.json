@@ -1,0 +1,11 @@
+{
+  "target_name": "racemic fluoxetine",
+  "target_smiles": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_form": "free base",
+  "stereochemistry": "unspecified (racemic target)",
+  "source": "PubChem CID 3386",
+  "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3386",
+  "target_smiles_input": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_smiles_canonical": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "structure_validation": "valid_rdkit_smiles"
+}

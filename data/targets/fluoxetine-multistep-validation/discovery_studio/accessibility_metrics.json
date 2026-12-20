@@ -1,0 +1,1407 @@
+{
+  "method": "RDKit ETKDGv3 + MMFF94s minimization; Bondi-radius SASA proxy",
+  "seed": 20261220,
+  "requested_conformers_per_molecule": 30,
+  "interpretation": "Geometry and solvent-accessible surface area are screening proxies only; no reaction complex, solvent, transition state, or kinetic prediction.",
+  "molecules": [
+    {
+      "name": "fluoxetine_target",
+      "label": "target molecule",
+      "smiles": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+      "atom_count_with_hydrogens": 40,
+      "conformers_generated": 30,
+      "reactive_center_atom_indices_0based": [
+        5
+      ],
+      "metrics": [
+        {
+          "conformer": 0,
+          "mmff94s_energy_kcal_mol": 77.33674856768482,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.1536018668129735,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 577.1480209418718
+        },
+        {
+          "conformer": 1,
+          "mmff94s_energy_kcal_mol": 77.43916997016001,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.781251117797123,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 578.5950688127627
+        },
+        {
+          "conformer": 2,
+          "mmff94s_energy_kcal_mol": 76.39535594673677,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.259380691665612,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 577.927548524777
+        },
+        {
+          "conformer": 3,
+          "mmff94s_energy_kcal_mol": 76.70843917204894,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.4589840388126913,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 577.6879627487675
+        },
+        {
+          "conformer": 4,
+          "mmff94s_energy_kcal_mol": 77.02028517374762,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 1.2007793179578785,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 578.4425463057939
+        },
+        {
+          "conformer": 5,
+          "mmff94s_energy_kcal_mol": 77.33674865072015,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.7273894175217546,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 577.0705102270398
+        },
+        {
+          "conformer": 6,
+          "mmff94s_energy_kcal_mol": 76.3755892783598,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.2252584268430953,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 576.7066286772991
+        },
+        {
+          "conformer": 7,
+          "mmff94s_energy_kcal_mol": 75.45676242156547,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.6687669973156183,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 578.0960883863391
+        },
+        {
+          "conformer": 8,
+          "mmff94s_energy_kcal_mol": 75.82517158922924,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.692192537781383,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 583.8107913105289
+        },
+        {
+          "conformer": 9,
+          "mmff94s_energy_kcal_mol": 74.82392887099348,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.1935938985830847,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 586.4367310746635
+        },
+        {
+          "conformer": 10,
+          "mmff94s_energy_kcal_mol": 76.52728519924605,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.3299053260676206,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 575.4584554896969
+        },
+        {
+          "conformer": 11,
+          "mmff94s_energy_kcal_mol": 77.43029649218278,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.9277258418520398,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 578.5555295287849
+        },
+        {
+          "conformer": 12,
+          "mmff94s_energy_kcal_mol": 78.35509360290358,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.679405471819352,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 565.0095110236017
+        },
+        {
+          "conformer": 13,
+          "mmff94s_energy_kcal_mol": 73.98045969580315,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.9023881219164296,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 577.3613722334367
+        },
+        {
+          "conformer": 14,
+          "mmff94s_energy_kcal_mol": 76.39535608887164,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.0440448443089214,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 578.8611237482592
+        },
+        {
+          "conformer": 15,
+          "mmff94s_energy_kcal_mol": 75.65343341301553,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.024726680695709,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 580.7580461443724
+        },
+        {
+          "conformer": 16,
+          "mmff94s_energy_kcal_mol": 78.33889556512618,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.273142447369366,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 570.7451538774189
+        },
+        {
+          "conformer": 17,
+          "mmff94s_energy_kcal_mol": 77.15073059730163,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.3827908294427558,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 577.1699593268667
+        },
+        {
+          "conformer": 18,
+          "mmff94s_energy_kcal_mol": 76.00975631876179,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 4.633669202248728,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 574.6419117991355
+        },
+        {
+          "conformer": 19,
+          "mmff94s_energy_kcal_mol": 78.55518359195946,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.2850252265598496,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 562.7724441567509
+        },
+        {
+          "conformer": 20,
+          "mmff94s_energy_kcal_mol": 76.36819312466564,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.7664639828128337,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 581.6370450873802
+        },
+        {
+          "conformer": 21,
+          "mmff94s_energy_kcal_mol": 75.63428984168178,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.114131500141791,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 567.8891557630727
+        },
+        {
+          "conformer": 22,
+          "mmff94s_energy_kcal_mol": 78.35509359643348,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.39721887662654,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 572.3332364496226
+        },
+        {
+          "conformer": 23,
+          "mmff94s_energy_kcal_mol": 74.53952499134006,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 3.340485222231162,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 571.86944909794
+        },
+        {
+          "conformer": 24,
+          "mmff94s_energy_kcal_mol": 75.67068233587766,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.0230776598443088,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 581.0788555374075
+        },
+        {
+          "conformer": 25,
+          "mmff94s_energy_kcal_mol": 74.53952504906776,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 4.207655727597784,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 572.3621894634315
+        },
+        {
+          "conformer": 26,
+          "mmff94s_energy_kcal_mol": 73.98045955583325,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.858303716534346,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 576.8605118535523
+        },
+        {
+          "conformer": 27,
+          "mmff94s_energy_kcal_mol": 78.20804222983254,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 0.0,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 558.8186509108702
+        },
+        {
+          "conformer": 28,
+          "mmff94s_energy_kcal_mol": 74.13504620710312,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 1.9937506867860828,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 583.7106028581951
+        },
+        {
+          "conformer": 29,
+          "mmff94s_energy_kcal_mol": 75.45676192166921,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 2.455894954253502,
+          "neighbor_heavy_atom_count": 2,
+          "total_sasa_A2": 573.0316139958023
+        }
+      ]
+    },
+    {
+      "name": "amino_ketone",
+      "label": "step 1 carbonyl substrate",
+      "smiles": "CNCCC(=O)c1ccccc1",
+      "atom_count_with_hydrogens": 25,
+      "conformers_generated": 30,
+      "reactive_center_atom_indices_0based": [
+        4
+      ],
+      "metrics": [
+        {
+          "conformer": 0,
+          "mmff94s_energy_kcal_mol": 41.0097703523724,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.6679254638034715,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 385.1827563387961
+        },
+        {
+          "conformer": 1,
+          "mmff94s_energy_kcal_mol": 35.66787148753525,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.0331806831283785,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 388.419035308774
+        },
+        {
+          "conformer": 2,
+          "mmff94s_energy_kcal_mol": 35.77476982234253,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.824051199448905,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 382.4200637452694
+        },
+        {
+          "conformer": 3,
+          "mmff94s_energy_kcal_mol": 42.29843608964662,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.591144339945026,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 377.3848561740275
+        },
+        {
+          "conformer": 4,
+          "mmff94s_energy_kcal_mol": 39.97712513026667,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.4848367453931965,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 381.8473196416667
+        },
+        {
+          "conformer": 5,
+          "mmff94s_energy_kcal_mol": 35.66787149079178,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.978788175474981,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 388.4914330219871
+        },
+        {
+          "conformer": 6,
+          "mmff94s_energy_kcal_mol": 36.96265523439361,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.448826790005368,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 383.81098344834936
+        },
+        {
+          "conformer": 7,
+          "mmff94s_energy_kcal_mol": 35.66787147210153,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.908226176249206,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 386.16097248817084
+        },
+        {
+          "conformer": 8,
+          "mmff94s_energy_kcal_mol": 35.66787147369235,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.145210771175892,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 387.42522804575856
+        },
+        {
+          "conformer": 9,
+          "mmff94s_energy_kcal_mol": 35.774769816306126,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.592433857895406,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 385.7702922460014
+        },
+        {
+          "conformer": 10,
+          "mmff94s_energy_kcal_mol": 35.6678714838516,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.058132336488977,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 388.3077575269202
+        },
+        {
+          "conformer": 11,
+          "mmff94s_energy_kcal_mol": 34.64077719759047,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.710487893582795,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 388.55314454039114
+        },
+        {
+          "conformer": 12,
+          "mmff94s_energy_kcal_mol": 38.7716317371435,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.564608683547788,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 380.5463873436679
+        },
+        {
+          "conformer": 13,
+          "mmff94s_energy_kcal_mol": 35.77476983363579,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.285458291005355,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 384.5397635668712
+        },
+        {
+          "conformer": 14,
+          "mmff94s_energy_kcal_mol": 38.24198196766502,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.85703203980765,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 379.76964518923086
+        },
+        {
+          "conformer": 15,
+          "mmff94s_energy_kcal_mol": 40.51522041151381,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.8518715684252385,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 378.0411368223688
+        },
+        {
+          "conformer": 16,
+          "mmff94s_energy_kcal_mol": 34.64077719965277,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.434174322925665,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 386.17846097553155
+        },
+        {
+          "conformer": 17,
+          "mmff94s_energy_kcal_mol": 35.667871490529436,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.3109006564864965,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 389.5301267090188
+        },
+        {
+          "conformer": 18,
+          "mmff94s_energy_kcal_mol": 42.29843608403968,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.2152731435338247,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 375.60986936272684
+        },
+        {
+          "conformer": 19,
+          "mmff94s_energy_kcal_mol": 34.64077720072457,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.707240575223546,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 391.15866966007246
+        },
+        {
+          "conformer": 20,
+          "mmff94s_energy_kcal_mol": 35.77476983229629,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 6.486083680718258,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 387.5384644672123
+        },
+        {
+          "conformer": 21,
+          "mmff94s_energy_kcal_mol": 35.77476981555738,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.449540167102155,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 387.06185741621726
+        },
+        {
+          "conformer": 22,
+          "mmff94s_energy_kcal_mol": 35.66787147893297,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.1019647165627475,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 386.2911554811414
+        },
+        {
+          "conformer": 23,
+          "mmff94s_energy_kcal_mol": 35.66787149405936,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.14280134547153,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 386.94416340971384
+        },
+        {
+          "conformer": 24,
+          "mmff94s_energy_kcal_mol": 39.977125109039584,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.5134586683998563,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 386.69215283703767
+        },
+        {
+          "conformer": 25,
+          "mmff94s_energy_kcal_mol": 36.962655286507456,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.8108058515642154,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 385.7696913753756
+        },
+        {
+          "conformer": 26,
+          "mmff94s_energy_kcal_mol": 37.7456386271364,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.555529512004652,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 380.86117779927105
+        },
+        {
+          "conformer": 27,
+          "mmff94s_energy_kcal_mol": 34.640777203975084,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.686816059728439,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 389.47349977632905
+        },
+        {
+          "conformer": 28,
+          "mmff94s_energy_kcal_mol": 37.745638635986374,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.829617288648771,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 383.63850082859113
+        },
+        {
+          "conformer": 29,
+          "mmff94s_energy_kcal_mol": 34.64077719689154,
+          "reactive_atom_index_0based": 4,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 5.7475388853116005,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 389.3262747623189
+        }
+      ]
+    },
+    {
+      "name": "amino_alcohol",
+      "label": "step 1 product / step 2 nucleophile",
+      "smiles": "CNCCC(O)c1ccccc1",
+      "atom_count_with_hydrogens": 27,
+      "conformers_generated": 30,
+      "reactive_center_atom_indices_0based": [
+        5
+      ],
+      "metrics": [
+        {
+          "conformer": 0,
+          "mmff94s_energy_kcal_mol": 22.423983883195824,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 27.37370672382523,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 389.8448772353785
+        },
+        {
+          "conformer": 1,
+          "mmff94s_energy_kcal_mol": 21.54140153611571,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.781322764495382,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 400.6970433983312
+        },
+        {
+          "conformer": 2,
+          "mmff94s_energy_kcal_mol": 22.6797007046615,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 20.443700313525525,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.6050992711272
+        },
+        {
+          "conformer": 3,
+          "mmff94s_energy_kcal_mol": 24.05796040919093,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 14.55361191180402,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 385.62634051194067
+        },
+        {
+          "conformer": 4,
+          "mmff94s_energy_kcal_mol": 21.500282062232884,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 25.523904911416672,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.9336866943715
+        },
+        {
+          "conformer": 5,
+          "mmff94s_energy_kcal_mol": 22.42398389153818,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 27.554218733232286,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 390.8258876223018
+        },
+        {
+          "conformer": 6,
+          "mmff94s_energy_kcal_mol": 20.13174549614448,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 24.76570201000399,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 387.8707399820049
+        },
+        {
+          "conformer": 7,
+          "mmff94s_energy_kcal_mol": 21.541401539326973,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.76114714381538,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 400.29734311439154
+        },
+        {
+          "conformer": 8,
+          "mmff94s_energy_kcal_mol": 23.2589476895547,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.77758853014062,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 392.76476195979683
+        },
+        {
+          "conformer": 9,
+          "mmff94s_energy_kcal_mol": 22.280596625264693,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.455966025353764,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 397.0338035657252
+        },
+        {
+          "conformer": 10,
+          "mmff94s_energy_kcal_mol": 22.600937359616132,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 26.347531492355376,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.22352984572956
+        },
+        {
+          "conformer": 11,
+          "mmff94s_energy_kcal_mol": 21.761485616772234,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.927085726929022,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 392.4940226864345
+        },
+        {
+          "conformer": 12,
+          "mmff94s_energy_kcal_mol": 20.758813345376574,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.954443276365367,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 399.2882064161623
+        },
+        {
+          "conformer": 13,
+          "mmff94s_energy_kcal_mol": 20.72827591289706,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 28.84747892970295,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 394.9061703632645
+        },
+        {
+          "conformer": 14,
+          "mmff94s_energy_kcal_mol": 21.647390661649332,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 26.80268848802907,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 383.7124688765227
+        },
+        {
+          "conformer": 15,
+          "mmff94s_energy_kcal_mol": 22.280596638446706,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.590255827675083,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 397.19147903548685
+        },
+        {
+          "conformer": 16,
+          "mmff94s_energy_kcal_mol": 24.18131684722462,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 27.869772139415275,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 379.5898898552695
+        },
+        {
+          "conformer": 17,
+          "mmff94s_energy_kcal_mol": 22.67970070580964,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 20.205074746293015,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 394.2185965743765
+        },
+        {
+          "conformer": 18,
+          "mmff94s_energy_kcal_mol": 20.72827591620591,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 29.06404980860776,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 397.030562060265
+        },
+        {
+          "conformer": 19,
+          "mmff94s_energy_kcal_mol": 21.903516734744322,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 24.123402046367943,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 387.4316096119326
+        },
+        {
+          "conformer": 20,
+          "mmff94s_energy_kcal_mol": 22.67970070749606,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 20.674578351039106,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 393.2568214921863
+        },
+        {
+          "conformer": 21,
+          "mmff94s_energy_kcal_mol": 20.758813343389104,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.263686759140906,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 398.989763084332
+        },
+        {
+          "conformer": 22,
+          "mmff94s_energy_kcal_mol": 22.32358348339627,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.846308704581215,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.1272585767792
+        },
+        {
+          "conformer": 23,
+          "mmff94s_energy_kcal_mol": 20.758813342568956,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 21.89530913684409,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 398.05455595103354
+        },
+        {
+          "conformer": 24,
+          "mmff94s_energy_kcal_mol": 21.54140153503207,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.880017473502747,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.1192375597156
+        },
+        {
+          "conformer": 25,
+          "mmff94s_energy_kcal_mol": 22.323583470143824,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.025815318131478,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 393.9226600390289
+        },
+        {
+          "conformer": 26,
+          "mmff94s_energy_kcal_mol": 23.033221084330208,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.882875653345224,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 394.2775150113108
+        },
+        {
+          "conformer": 27,
+          "mmff94s_energy_kcal_mol": 22.60093735900357,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 26.103572374759445,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.6632715292094
+        },
+        {
+          "conformer": 28,
+          "mmff94s_energy_kcal_mol": 21.541401535981713,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 22.687951672470746,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 395.1071604298392
+        },
+        {
+          "conformer": 29,
+          "mmff94s_energy_kcal_mol": 20.72827591068483,
+          "reactive_atom_index_0based": 5,
+          "reactive_atom_symbol": "O",
+          "reactive_atom_sasa_A2": 29.241616806972033,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 396.9728846597252
+        }
+      ]
+    },
+    {
+      "name": "aryl_fluoride",
+      "label": "step 2 aryl electrophile",
+      "smiles": "Fc1ccc(C(F)(F)F)cc1",
+      "atom_count_with_hydrogens": 15,
+      "conformers_generated": 30,
+      "reactive_center_atom_indices_0based": [
+        1,
+        0
+      ],
+      "metrics": [
+        {
+          "conformer": 0,
+          "mmff94s_energy_kcal_mol": 41.594243222771986,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.841150681345543,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.2565029091174
+        },
+        {
+          "conformer": 0,
+          "mmff94s_energy_kcal_mol": 41.594243222771986,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.9536375798382,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.2565029091174
+        },
+        {
+          "conformer": 1,
+          "mmff94s_energy_kcal_mol": 41.59424323798897,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.4993834899181913,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 330.79150531418986
+        },
+        {
+          "conformer": 1,
+          "mmff94s_energy_kcal_mol": 41.59424323798897,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.0100830763733,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 330.79150531418986
+        },
+        {
+          "conformer": 2,
+          "mmff94s_energy_kcal_mol": 41.59424322773402,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.574198094980653,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.5397044138241
+        },
+        {
+          "conformer": 2,
+          "mmff94s_energy_kcal_mol": 41.59424322773402,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.29690492145423,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.5397044138241
+        },
+        {
+          "conformer": 3,
+          "mmff94s_energy_kcal_mol": 41.59424322249779,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.9141484659958987,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 334.4045367305479
+        },
+        {
+          "conformer": 3,
+          "mmff94s_energy_kcal_mol": 41.59424322249779,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.78605507026914,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 334.4045367305479
+        },
+        {
+          "conformer": 4,
+          "mmff94s_energy_kcal_mol": 41.59424322557022,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 1.9188563712970699,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 324.9102451881716
+        },
+        {
+          "conformer": 4,
+          "mmff94s_energy_kcal_mol": 41.59424322557022,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.77137181554873,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 324.9102451881716
+        },
+        {
+          "conformer": 5,
+          "mmff94s_energy_kcal_mol": 41.59424322245711,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.03741405957918,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 326.2975798689208
+        },
+        {
+          "conformer": 5,
+          "mmff94s_energy_kcal_mol": 41.59424322245711,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.11691124568266,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 326.2975798689208
+        },
+        {
+          "conformer": 6,
+          "mmff94s_energy_kcal_mol": 41.59426094276706,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.981816915605659,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 328.9707240285722
+        },
+        {
+          "conformer": 6,
+          "mmff94s_energy_kcal_mol": 41.59426094276706,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.18001614684395,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 328.9707240285722
+        },
+        {
+          "conformer": 7,
+          "mmff94s_energy_kcal_mol": 41.59424322116273,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.572975459241339,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 331.7919786510066
+        },
+        {
+          "conformer": 7,
+          "mmff94s_energy_kcal_mol": 41.59424322116273,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.20004339219363,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 331.7919786510066
+        },
+        {
+          "conformer": 8,
+          "mmff94s_energy_kcal_mol": 41.594243224557076,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.3659767588014318,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.6455141694921
+        },
+        {
+          "conformer": 8,
+          "mmff94s_energy_kcal_mol": 41.594243224557076,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.3565765886865,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.6455141694921
+        },
+        {
+          "conformer": 9,
+          "mmff94s_energy_kcal_mol": 41.640313404889774,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.1429678077928,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 327.12646330087523
+        },
+        {
+          "conformer": 9,
+          "mmff94s_energy_kcal_mol": 41.640313404889774,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.04947089326481,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 327.12646330087523
+        },
+        {
+          "conformer": 10,
+          "mmff94s_energy_kcal_mol": 41.59424322821016,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.7675135317117956,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 330.6232322116394
+        },
+        {
+          "conformer": 10,
+          "mmff94s_energy_kcal_mol": 41.59424322821016,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.33520809371251,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 330.6232322116394
+        },
+        {
+          "conformer": 11,
+          "mmff94s_energy_kcal_mol": 41.59424322380891,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.153418774363531,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 331.55852564399834
+        },
+        {
+          "conformer": 11,
+          "mmff94s_energy_kcal_mol": 41.59424322380891,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.77416668571672,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 331.55852564399834
+        },
+        {
+          "conformer": 12,
+          "mmff94s_energy_kcal_mol": 41.59424323098291,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.4205022998706127,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 332.8681629883442
+        },
+        {
+          "conformer": 12,
+          "mmff94s_energy_kcal_mol": 41.59424323098291,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.12635649947968,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 332.8681629883442
+        },
+        {
+          "conformer": 13,
+          "mmff94s_energy_kcal_mol": 41.594243226498634,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 1.943310531583664,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 325.2298886132794
+        },
+        {
+          "conformer": 13,
+          "mmff94s_energy_kcal_mol": 41.594243226498634,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.83776929904451,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 325.2298886132794
+        },
+        {
+          "conformer": 14,
+          "mmff94s_energy_kcal_mol": 41.59424323167184,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.3289629786997885,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.9454107316571
+        },
+        {
+          "conformer": 14,
+          "mmff94s_energy_kcal_mol": 41.59424323167184,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.09171050738337,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.9454107316571
+        },
+        {
+          "conformer": 15,
+          "mmff94s_energy_kcal_mol": 41.59424321944412,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.1412647144580776,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 325.5384002234392
+        },
+        {
+          "conformer": 15,
+          "mmff94s_energy_kcal_mol": 41.59424321944412,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.9655668086145,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 325.5384002234392
+        },
+        {
+          "conformer": 16,
+          "mmff94s_energy_kcal_mol": 41.59424322255741,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.5111920439543827,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 330.9263686103914
+        },
+        {
+          "conformer": 16,
+          "mmff94s_energy_kcal_mol": 41.59424322255741,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.93442261815451,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 330.9263686103914
+        },
+        {
+          "conformer": 17,
+          "mmff94s_energy_kcal_mol": 41.594243227872695,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.2415398876542025,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 325.86772422848367
+        },
+        {
+          "conformer": 17,
+          "mmff94s_energy_kcal_mol": 41.594243227872695,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.89439007844115,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 325.86772422848367
+        },
+        {
+          "conformer": 18,
+          "mmff94s_energy_kcal_mol": 41.59424322172669,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 2.442713686105839,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 326.69155790449184
+        },
+        {
+          "conformer": 18,
+          "mmff94s_energy_kcal_mol": 41.59424322172669,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.94548722835233,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 326.69155790449184
+        },
+        {
+          "conformer": 19,
+          "mmff94s_energy_kcal_mol": 41.59424322375334,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.593023004626379,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 330.2737797432472
+        },
+        {
+          "conformer": 19,
+          "mmff94s_energy_kcal_mol": 41.59424322375334,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.34833177070297,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 330.2737797432472
+        },
+        {
+          "conformer": 20,
+          "mmff94s_energy_kcal_mol": 41.594243229090424,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 4.043062735981831,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 333.3166197781495
+        },
+        {
+          "conformer": 20,
+          "mmff94s_energy_kcal_mol": 41.594243229090424,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.68405885824835,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 333.3166197781495
+        },
+        {
+          "conformer": 21,
+          "mmff94s_energy_kcal_mol": 41.59424323804785,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.2135993225191912,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.74678458827685
+        },
+        {
+          "conformer": 21,
+          "mmff94s_energy_kcal_mol": 41.59424323804785,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.32064442833098,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.74678458827685
+        },
+        {
+          "conformer": 22,
+          "mmff94s_energy_kcal_mol": 41.59424325074036,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.883192366005672,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 334.00820894344935
+        },
+        {
+          "conformer": 22,
+          "mmff94s_energy_kcal_mol": 41.59424325074036,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.68871372249754,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 334.00820894344935
+        },
+        {
+          "conformer": 23,
+          "mmff94s_energy_kcal_mol": 41.59424324098046,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 1.9452685242118282,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 325.8363594104975
+        },
+        {
+          "conformer": 23,
+          "mmff94s_energy_kcal_mol": 41.59424324098046,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.01984537390032,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 325.8363594104975
+        },
+        {
+          "conformer": 24,
+          "mmff94s_energy_kcal_mol": 41.59424322770064,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.538686826513948,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.7979479393655
+        },
+        {
+          "conformer": 24,
+          "mmff94s_energy_kcal_mol": 41.59424322770064,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.2482287694883,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.7979479393655
+        },
+        {
+          "conformer": 25,
+          "mmff94s_energy_kcal_mol": 41.59424322882637,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.35145911912553,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.3135887849923
+        },
+        {
+          "conformer": 25,
+          "mmff94s_energy_kcal_mol": 41.59424322882637,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.81022500923902,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.3135887849923
+        },
+        {
+          "conformer": 26,
+          "mmff94s_energy_kcal_mol": 41.59424323221186,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.4325440841423824,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.82321485769637
+        },
+        {
+          "conformer": 26,
+          "mmff94s_energy_kcal_mol": 41.59424323221186,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.21110186710476,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.82321485769637
+        },
+        {
+          "conformer": 27,
+          "mmff94s_energy_kcal_mol": 41.59424323182324,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.923506351228768,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 332.1906887244132
+        },
+        {
+          "conformer": 27,
+          "mmff94s_energy_kcal_mol": 41.59424323182324,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.65291978033915,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 332.1906887244132
+        },
+        {
+          "conformer": 28,
+          "mmff94s_energy_kcal_mol": 41.594243266705234,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.3498466692428046,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 330.1324552223025
+        },
+        {
+          "conformer": 28,
+          "mmff94s_energy_kcal_mol": 41.594243266705234,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 65.2396125762205,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 330.1324552223025
+        },
+        {
+          "conformer": 29,
+          "mmff94s_energy_kcal_mol": 41.59424322099173,
+          "reactive_atom_index_0based": 1,
+          "reactive_atom_symbol": "C",
+          "reactive_atom_sasa_A2": 3.29059726209664,
+          "neighbor_heavy_atom_count": 3,
+          "total_sasa_A2": 329.4507410832877
+        },
+        {
+          "conformer": 29,
+          "mmff94s_energy_kcal_mol": 41.59424322099173,
+          "reactive_atom_index_0based": 0,
+          "reactive_atom_symbol": "F",
+          "reactive_atom_sasa_A2": 64.42957162445619,
+          "neighbor_heavy_atom_count": 1,
+          "total_sasa_A2": 329.4507410832877
+        }
+      ]
+    }
+  ]
+}

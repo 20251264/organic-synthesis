@@ -5,26 +5,38 @@ import argparse
 import json
 from pathlib import Path
 
+from rdkit import Chem
+
+
+def canonical_smiles(smiles: str) -> str:
+    molecule = Chem.MolFromSmiles(smiles)
+    if molecule is None:
+        raise ValueError(f"cannot parse route molecule SMILES: {smiles}")
+    return Chem.MolToSmiles(molecule, canonical=True, isomericSmiles=True)
+
 
 def extract_steps(molecule_node: dict, steps: list[dict]) -> None:
     for reaction in (child for child in molecule_node.get("children", []) if child.get("type") == "reaction"):
-        reactants = [child.get("smiles", "") for child in reaction.get("children", []) if child.get("type") == "mol"]
-        reactants = [smiles for smiles in reactants if smiles]
-        if not reactants:
+        precursor_nodes = [child for child in reaction.get("children", [])
+                           if child.get("type") == "mol" and child.get("smiles")]
+        if not precursor_nodes:
             raise ValueError("route reaction has no precursor molecules")
+        precursor_nodes.sort(key=lambda child: canonical_smiles(child["smiles"]))
+        reactants = [canonical_smiles(child["smiles"]) for child in precursor_nodes]
+        product = canonical_smiles(molecule_node.get("smiles", ""))
         for child in reaction.get("children", []):
             if child.get("type") == "mol":
                 extract_steps(child, steps)
         metadata = reaction.get("metadata", {})
         steps.append({
             "step": len(steps) + 1,
-            "reaction_smiles": f"{'.'.join(reactants)}>>{molecule_node.get('smiles', '')}",
+            "reaction_smiles": f"{'.'.join(reactants)}>>{product}",
             "reactants": reactants,
-            "product": molecule_node.get("smiles", ""),
+            "product": product,
             "classification": metadata.get("classification"),
             "policy_name": metadata.get("policy_name"),
             "policy_probability": metadata.get("policy_probability"),
-            "precursor_in_stock": [child.get("in_stock") for child in reaction.get("children", []) if child.get("type") == "mol"],
+            "precursor_in_stock": [child.get("in_stock") for child in precursor_nodes],
         })
 
 

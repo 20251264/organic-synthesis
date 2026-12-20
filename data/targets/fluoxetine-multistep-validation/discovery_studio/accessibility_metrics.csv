@@ -1,0 +1,6 @@
+﻿molecule,label,reactive_atom_index_0based,atom_symbol,n,center_sasa_mean_A2,center_sasa_sd_A2,center_sasa_min_A2,center_sasa_max_A2,energy_min_kcal_mol,energy_span_kcal_mol
+fluoxetine_target,target molecule,5,O,30,2.767,0.949,0.0,4.634,73.98,4.575
+amino_ketone,step 1 carbonyl substrate,4,C,30,4.433,1.084,2.215,6.486,34.641,7.658
+amino_alcohol,step 1 product / step 2 nucleophile,5,O,30,23.674,3.266,14.554,29.242,20.132,4.05
+aryl_fluoride,step 2 aryl electrophile,1,C,30,3.079,0.681,1.919,4.043,41.594,0.046
+aryl_fluoride,step 2 aryl electrophile,0,F,30,64.943,0.284,64.297,65.357,41.594,0.046

@@ -1,0 +1,156 @@
+{
+  "target_name": "racemic fluoxetine",
+  "target_smiles_input": "CNCCC(c1ccccc1)Oc1ccc(cc1)C(F)(F)F",
+  "target_smiles_canonical": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+  "target_form": "free base",
+  "stereochemistry_scope": "unspecified; racemic target",
+  "purpose": "validate the target-agnostic pipeline on a solved two-step route; not experimental validation",
+  "started_at": "2026-12-20T22:52:09+09:00",
+  "normalization": "RDKit canonical isomeric SMILES; reactant components sorted lexicographically by canonical SMILES",
+  "models": [
+    {
+      "role": "target preparation",
+      "name": "RDKit prepare_target helper",
+      "status": "succeeded",
+      "environment": "Conda aizynth-course",
+      "input_file": "data/targets/fluoxetine-helper-check/input.json",
+      "output_files": [
+        "input.json",
+        "target_structure.png"
+      ],
+      "error": null
+    },
+    {
+      "role": "retrosynthesis",
+      "name": "AiZynthFinder",
+      "repository": "https://github.com/MolecularAI/aizynthfinder",
+      "version_or_commit": "4.4.1; 21ff546d5f22331b078390a2f12dc04defc3f39c",
+      "checkpoint_and_config": "model_assets/aizynthfinder/config.yml; USPTO expansion/filter policies; ZINC stock",
+      "environment": "Conda aizynth-course; CPU",
+      "status": "succeeded",
+      "input": "canonical target SMILES",
+      "output_file": "aizynthfinder/routes.json",
+      "result_summary": "100 iterations; 108 routes; 37 solved; selected solved route 0 has 2 steps and 2/2 leaf precursors in configured ZINC; 7.995 s search",
+      "error": null
+    },
+    {
+      "role": "conditions",
+      "name": "ASKCOS Context Recommender",
+      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "version_or_commit": "v2 FP; d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "checkpoint_and_config": "local CPU service, 127.0.0.1:9901; 5 candidates per reaction",
+      "environment": "Conda context_recommender_py38",
+      "status": "succeeded",
+      "input_file": "route/reaction_smiles.txt",
+      "output_files": [
+        "askcos_context/step1.json",
+        "askcos_context/step2.json"
+      ],
+      "result_summary": "5 raw condition candidates returned for each step; temperatures in K; scores are rankings, not yields",
+      "error": null
+    },
+    {
+      "role": "conditions",
+      "name": "Parrot",
+      "repository": "https://github.com/wangxr0526/Parrot",
+      "version_or_commit": "0fb2325567e21011589641544e32427c8244e2a9",
+      "checkpoint_and_config": "Parrot_train_in_USPTO_Condition_enhance; config_inference_use_uspto.yaml; temperature disabled",
+      "environment": "Conda parrot_py39; CPU",
+      "status": "succeeded",
+      "input_file": "route/reaction_smiles.txt",
+      "output_file": "parrot/predictions.csv",
+      "result_summary": "15 candidates per step; ranking scores are not probabilities or yields",
+      "error": null
+    },
+    {
+      "role": "yield",
+      "name": "RXN Yields",
+      "repository": "https://github.com/rxn4chemistry/rxn_yields",
+      "version_or_commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "checkpoint_and_config": "uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2; no exact training-split scaler",
+      "environment": "Conda yields_py38; CPU",
+      "status": "succeeded",
+      "input_file": "route/reaction_smiles.txt",
+      "output_file": "rxn_yields/predictions.json",
+      "result_summary": "standardized scores 0.4874815643 and -0.7263706326; not percentages; exact scores reproduce previous predictions after deterministic reactant ordering",
+      "error": null
+    }
+  ],
+  "route_summary": {
+    "is_solved": true,
+    "route_index": 0,
+    "steps": 2,
+    "route_score": 0.994039853898894,
+    "step_classifications": [
+      "0.0 Unrecognized",
+      "0.0 Unrecognized"
+    ],
+    "classification_note": "the route is marked solved, but both template classification labels are unrecognized; this is a taxonomy limitation, not a failed search"
+  },
+  "created_files": [
+    "input.json",
+    "target_structure.png",
+    "aizynthfinder/routes.json",
+    "route/route_steps.json",
+    "route/reaction_smiles.txt",
+    "route/route.png",
+    "askcos_context/step1.json",
+    "askcos_context/step2.json",
+    "askcos_context/manifest.json",
+    "parrot/predictions.csv",
+    "rxn_yields/predictions.json",
+    "manifest.json",
+    "validation_summary.md",
+    "harness_comparison/common_prompt.md",
+    "harness_comparison/opencode.md",
+    "harness_comparison/pi.md",
+    "harness_comparison/feynman.md",
+    "harness_comparison/comparison.md",
+    "harness_comparison/harness_benchmark_input.md"
+  ],
+  "additional_analyses": [
+    {
+      "input": "canonical neutral free-base SMILES",
+      "summary": "episuite/episuite_summary.json",
+      "raw_result": "episuite/episuite_web_result.json",
+      "errors": "8 unrelated ECOSAR surfactant/polymer modules had invalid-category/input errors; physical-property models returned results",
+      "role": "physicochemical property estimation",
+      "name": "EPA EPI Suite web beta",
+      "version_or_commit": "MPBPWIN 1.44; KOWWIN 1.68; WSKOWWIN 1.43; WATERNT 1.0; HENRYWIN; KOCWIN",
+      "repository": "https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface",
+      "status": "succeeded",
+      "endpoint": "https://episuite.dev/api/submit",
+      "result_summary": "estimated MP 105.27 C; BP 347.23 C; vapor pressure 0.00336 Pa at 25 C; logKow 4.648; water solubility WSKOWWIN 11.83 mg/L and WATERNT 0.958 mg/L; values are screening estimates, not measurements"
+    },
+    {
+      "name": "RDKit ETKDGv3 + MMFF94s + FreeSASA",
+      "outputs": [
+        "discovery_studio/fluoxetine_route_conformers.sdf",
+        "discovery_studio/representative_conformers.sdf",
+        "discovery_studio/accessibility_metrics.csv",
+        "discovery_studio/accessibility_metrics.json"
+      ],
+      "environment": "Conda aizynth-course; 30 conformers per molecule; seed 20261220",
+      "input": "fluoxetine, amino ketone, amino alcohol, aryl fluoride",
+      "result_summary": "120 conformers loaded in Discovery Studio Visualizer; RDKit FreeSASA reactive-center proxies calculated; no reaction complex or transition-state simulation",
+      "role": "3D conformer and local accessibility proxy",
+      "status": "succeeded"
+    },
+    {
+      "name": "OpenCode vs Pi vs Feynman harness comparison",
+      "role": "qualitative report-generation harness comparison",
+      "model": "Upstage Solar Mini 4.5 (solar-mini-4-5)",
+      "input": "same Skill and same project context across harnesses",
+      "outputs": [
+        "harness_comparison/common_prompt.md",
+        "harness_comparison/opencode.md",
+        "harness_comparison/pi.md",
+        "harness_comparison/feynman.md",
+        "harness_comparison/comparison.md"
+      ],
+      "status": "completed",
+      "result_summary": "All three received 10/10 on a five-part qualitative rubric in one small comparison; not a statistical performance ranking. System prompts and defaults differed."
+    }
+  ],
+  "analysis_summary": "analysis_summary.md"
+}
