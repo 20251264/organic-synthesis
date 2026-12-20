@@ -3,7 +3,7 @@
   "generated_at": "2026-12-21",
   "skill": {
     "path": "skill/SKILL.md",
-    "sha256": "df59cc0bdf26827d3ee99ab84942db0e63c58422fce5e9eca2e57f214add15a2"
+    "sha256": "fca4ec3b17b11f3b4f41c0152bb43e6e837df0aa0ecdbd4da9b1bdf4c8e7c188"
   },
   "opencode_skill": {
     "path": ".opencode/skills/synthesis-report-update/SKILL.md",
@@ -53,21 +53,31 @@
   "output": {
     "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
-    "docx_sha256": "ec25fd6206cbb692dceda5b7258e5675ec319e0b51c8a44ca1e39fd62c318a0e",
+    "docx_sha256": "a2fdb3083543bf010fe7b63ac3d78919fff460d8b31321c690b9752a2d040f07",
     "renderer": "src/report/render_report.py",
-    "renderer_sha256": "380548917f4e89dade7d100d102e1fa0c5f547d69b56fec45f55fa74cc62e152",
-    "converter_sha256": "d0149a7a75ea735b342589a30fbf176b517a70d4f710b6c75c6a0d0e0c34abd1",
+    "renderer_sha256": "04fd7f000a749b201b3bc82e2526f04416b506741b3344f5ebebc184923364a8",
+    "converter_sha256": "0fdee4bf4a5524fd4e78b2ac73383fc5fbeebf3875b98491dc136d1ca90614ee",
+    "figure_renderer": "src/report/render_figures.py",
+    "figure_renderer_sha256": "108703c2016c056cbe5a1b52c1d182319d2bf17df33e4b0f0d5e49e381a4236f",
     "backup_dir": "data/targets/fluoxetine-multistep-validation/report/backups",
-    "pages": 9,
+    "pages": 12,
     "tables": 9,
-    "images": 2,
+    "images": 7,
+    "figures": [
+      "data/targets/fluoxetine-multistep-validation/report/figures/fig_intermediates.png",
+      "data/targets/fluoxetine-multistep-validation/report/figures/fig_substrate_comparison.png",
+      "data/targets/fluoxetine-multistep-validation/report/figures/fig_yield_scores.png",
+      "data/targets/fluoxetine-multistep-validation/report/figures/fig_mopac_frontier.png",
+      "data/targets/fluoxetine-multistep-validation/report/figures/fig_sasa_centers.png"
+    ],
     "verification": {
       "result": "passed",
       "checked_with": "Microsoft Word COM (Documents.Open, ComputeStatistics wdStatisticPages)",
       "docx_opens": true,
       "pages_le_20": true,
+      "pages_within_8_14_target": true,
       "tables_present": 9,
-      "images_present": 2,
+      "images_present": 7,
       "author": "Solar Mini 4.5 (solar-mini-4-5)",
       "key_figures_match_manuscript": true,
       "report_dir_contains_only_report_docx": true
