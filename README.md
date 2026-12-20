@@ -70,7 +70,8 @@
 │   └── report/               # 보고서 사전 점검·렌더링·DOCX 변환 스크립트
 ├── data/                     # 입력과 모델별 원본 결과; 새 타깃별 작업은 data/targets/<slug>/
 │   └── targets/<slug>/report/  # 보고서 원고, 실행 기록, 이전 보고서 백업
-└── report/                   # 최종 보고서
+├── report/                   # 최종 보고서
+└── .opencode/commands/       # OpenCode 프로젝트 명령 (/report)
 ```
 
 ## 분석 선택 근거
@@ -85,11 +86,19 @@
 
 ## 보고서 갱신
 
-OpenCode에서 Solar Mini 4.5를 선택하고 `@skill/SKILL.md 플루옥세틴 보고서를 최신 원본으로 갱신해줘`처럼 스킬 파일을 첨부해 요청하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
+OpenCode에서 `/report fluoxetine-multistep-validation`을 실행하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
 
 스킬 내용은 모두 **`skill/SKILL.md` 한 파일**에 있습니다 — 보고서 내용 규칙과 실행 절차가 같이 들어 있으며, `skill/`에는 이 파일 하나만 둡니다. 스크립트는 `src/report/`에, 원고·실행 기록·백업은 `data/targets/<target-slug>/report/`에 둡니다. 규칙을 고칠 때는 `skill/SKILL.md`만 고칩니다.
 
-스킬은 하네스의 스킬 탐색 폴더에 두지 않습니다. 하네스마다 탐색 경로와 이름 규칙이 달라서, 파일을 직접 첨부하거나(`@skill/SKILL.md`) 저장소의 GitHub 주소를 주어 읽히는 쪽이 하네스를 가리지 않습니다. 실제로 두 방법 모두 사용했습니다.
+스킬을 읽히는 방법은 세 가지입니다.
+
+| 방법 | 쓰는 곳 | 모델 |
+|---|---|---|
+| `/report <target-slug>` | OpenCode | `upstage/solar-mini-4-5`로 **고정** |
+| `@skill/SKILL.md <요청>` | 파일을 첨부할 수 있는 하네스 | 직접 선택 |
+| 저장소 GitHub 링크 전달 | 명령을 쓸 수 없는 하네스(Codex 등) | 직접 선택 |
+
+`/report`는 `.opencode/commands/report.md`가 정의하는 프로젝트 명령입니다. 스킬 탐색 폴더가 아니라 명령 정의라서, 보고서 작성 모델까지 함께 고정됩니다. 재현할 때는 이 방법을 권합니다. 스킬 본문은 어느 방법이든 `skill/SKILL.md` 한 파일입니다.
 
 `report/`에는 최신 보고서 1개만 둘니다. 렌더러가 렌더링 성공 후 그 외의 파일을 삭제해 이 규칙을 강제합니다.
 
