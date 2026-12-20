@@ -282,7 +282,8 @@ data/targets/<target-slug>/
 2. Solar Mini 4.5가 보고서 본문을 직접 작성한다. 작업 중인 Markdown 원고와 실행 manifest가 필요하면 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에 둔다. 해당 폴더나 도구를 사용할 수 없으면 다른 임시 위치를 쓸 수 있으나, `report/`에는 최종 DOCX 외의 초안·백업·PDF를 만들지 않는다.
 3. 최종 DOCX를 `report/report.docx`에 저장한다. 기존 파일을 교체하기 전 `.opencode/skills/synthesis-report-update/backups/`에 날짜가 포함된 백업을 둔다. 이 저장소에서 OpenCode 갱신 skill과 렌더러를 사용할 수 있으면 `.opencode/skills/synthesis-report-update/SKILL.md`의 preflight→자료 수집→Solar 원고 작성→렌더링→검증 절차를 따른다. 렌더러는 문장을 다시 쓰거나 수치를 바꾸지 않는다.
 4. 저장 후 DOCX 열기, 20쪽 이하, 표·구조 그림, 중요 수치와 모델 표기, `report/` 안의 최종 문서 한 개를 확인한다. 렌더링/검증이 실패하면 백업을 복구하고 실패 이유를 알린다.
-5. 실행 환경에 파일 쓰기나 DOCX 생성 기능이 없으면 `report/report.docx`가 갱신됐다고 말하지 않는다. 그 경우 Solar Mini 본문을 제공하고 어떤 파일 접근이 없어 저장하지 못했는지 밝힌다.
+5. 저장소 remote가 `https://github.com/20251264/organic-synthesis.git`이면 검증 성공 후 `report/report.docx`, 해당 타깃의 현재 원고·매니페스트만 stage해 현재 브랜치에 commit/push한다. 기존에 바뀐 다른 파일은 포함하지 않는다. push가 실패하면 로컬 저장 성공과 GitHub push 실패를 나누어 알린다.
+6. 실행 환경에 파일 쓰기나 DOCX 생성 기능이 없으면 `report/report.docx`가 갱신됐다고 말하지 않는다. 그 경우 Solar Mini 본문을 제공하고 어떤 파일 접근이 없어 저장하지 못했는지 밝힌다.
 
 이 저장소의 보고서 작성 요청에서 최종 출력은 DOCX 하나다. `report/`에는 `report.docx`만 둔다. 이전 DOCX를 형식이나 기존 내용 참고로 열 수 있지만, 수치와 사실은 최신 타깃 원본 결과에서 다시 확인한다.
 

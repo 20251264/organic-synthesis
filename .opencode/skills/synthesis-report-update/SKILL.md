@@ -77,7 +77,12 @@ Example triggers:
 
    - Write/append `.opencode/skills/synthesis-report-update/current/<target-slug>/manifest.json` with: skill path/hash, target name/SMILES/form/stereo/source, input/output files, model statuses (`succeeded`/`failed`/`not_run`/`not_provided`), renderer/version, date, and caveats.
 
-7. **Respond**
+7. **Publish to GitHub**
+
+   - If `origin` is `https://github.com/20251264/organic-synthesis.git`, stage only `report/report.docx` and the current target's manuscript/manifest under `.opencode/skills/synthesis-report-update/current/<target-slug>/`.
+   - Commit and push to the current branch after successful DOCX verification. Never stage unrelated user changes. If authentication or push fails, keep the verified local report and report the push failure clearly.
+
+8. **Respond**
 
    - State the report path, page count, key results, and limitations/not-run items.
    - Do not claim experiments or model runs that did not happen.

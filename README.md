@@ -86,7 +86,7 @@
 
 ## OpenCode 갱신
 
-`.opencode/skills/synthesis-report-update/SKILL.md`를 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 원고와 실행 기록은 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에, 이전 보고서 백업은 같은 스킬의 `backups/`에 둡니다. `report/`에는 최신 보고서 1개만 둡니다.
+OpenCode에서 Solar Mini 4.5를 선택하고 `@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해줘`라고 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다. 원고와 실행 기록은 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에, 이전 보고서 백업은 같은 스킬의 `backups/`에 둡니다. `report/`에는 최신 보고서 1개만 둡니다.
 
 ## 추가 분석 항목
 
