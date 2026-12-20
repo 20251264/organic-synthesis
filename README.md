@@ -90,12 +90,11 @@ OpenCode에서 `/report fluoxetine-multistep-validation`을 실행하면 최신 
 
 스킬 내용은 모두 **`skill/SKILL.md` 한 파일**에 있습니다 — 보고서 내용 규칙과 실행 절차가 같이 들어 있으며, `skill/`에는 이 파일 하나만 둡니다. 스크립트는 `src/report/`에, 원고·실행 기록·백업은 `data/targets/<target-slug>/report/`에 둡니다. 규칙을 고칠 때는 `skill/SKILL.md`만 고칩니다.
 
-스킬을 읽히는 방법은 세 가지입니다.
+스킬을 읽히는 방법은 두 가지입니다.
 
 | 방법 | 쓰는 곳 | 모델 |
 |---|---|---|
 | `/report <target-slug>` | OpenCode | `upstage/solar-mini-4-5`로 **고정** |
-| `@skill/SKILL.md <요청>` | 파일을 첨부할 수 있는 하네스 | 직접 선택 |
 | 저장소 GitHub 링크 전달 | 명령을 쓸 수 없는 하네스(Codex 등) | 직접 선택 |
 
 `/report`는 `.opencode/commands/report.md`가 정의하는 프로젝트 명령입니다. 스킬 탐색 폴더가 아니라 명령 정의라서, 보고서 작성 모델까지 함께 고정됩니다. 재현할 때는 이 방법을 권합니다. 스킬 본문은 어느 방법이든 `skill/SKILL.md` 한 파일입니다.
