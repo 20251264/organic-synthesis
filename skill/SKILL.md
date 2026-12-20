@@ -1,4 +1,9 @@
-﻿# 보고서 작성 Skill: AI 신약 유기합성
+---
+name: synthesis-report-update
+description: AI 신약 유기합성 보고서를 작성·갱신한다. 호출되면 설명만 하지 말고 자료 점검부터 Solar Mini 4.5의 원고 작성, report/report.docx 렌더링·검증까지 수행한다.
+---
+
+# 보고서 작성 Skill: AI 신약 유기합성
 
 ## 역할
 입력된 약물 정보와 제공된 모델 출력·문헌 자료를 바탕으로, 합성 경로 예측 결과를 간결하고 재현 가능한 한국어 보고서로 작성한다. 이 프로젝트의 현재 목표 물질은 라세미체 플루옥세틴이다. 다른 물질 정보가 입력되면 해당 물질을 대상으로 작성한다.
@@ -278,14 +283,67 @@ data/targets/<target-slug>/
 
 ### 호출 시 실행 절차와 파일 저장
 
-1. 사용자 입력과 타깃 manifest를 확인하고, 같은 물질의 최신 원본 결과를 읽는다. 누락·충돌·실패 상태는 보고서에서 구별한다.
-2. Solar Mini 4.5가 보고서 본문을 직접 작성한다. 작업 중인 Markdown 원고와 실행 manifest가 필요하면 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에 둔다. 해당 폴더나 도구를 사용할 수 없으면 다른 임시 위치를 쓸 수 있으나, `report/`에는 최종 DOCX 외의 초안·백업·PDF를 만들지 않는다.
-3. 최종 DOCX를 `report/report.docx`에 저장한다. 기존 파일을 교체하기 전 `.opencode/skills/synthesis-report-update/backups/`에 날짜가 포함된 백업을 둔다. 이 저장소에서 OpenCode 갱신 skill과 렌더러를 사용할 수 있으면 `.opencode/skills/synthesis-report-update/SKILL.md`의 preflight→자료 수집→Solar 원고 작성→렌더링→검증 절차를 따른다. 렌더러는 문장을 다시 쓰거나 수치를 바꾸지 않는다.
-4. 저장 후 DOCX 열기, 20쪽 이하, 표·구조 그림, 중요 수치와 모델 표기, `report/` 안의 최종 문서 한 개를 확인한다. 렌더링/검증이 실패하면 백업을 복구하고 실패 이유를 알린다.
-5. 저장소 remote가 `https://github.com/20251264/organic-synthesis.git`이면 검증 성공 후 `report/report.docx`, 해당 타깃의 현재 원고·매니페스트만 stage해 현재 브랜치에 commit/push한다. 기존에 바뀐 다른 파일은 포함하지 않는다. push가 실패하면 로컬 저장 성공과 GitHub push 실패를 나누어 알린다.
-6. 실행 환경에 파일 쓰기나 DOCX 생성 기능이 없으면 `report/report.docx`가 갱신됐다고 말하지 않는다. 그 경우 Solar Mini 본문을 제공하고 어떤 파일 접근이 없어 저장하지 못했는지 밝힌다.
+이 Skill을 불러 보고서 작성·갱신을 요청받으면 절차만 설명하지 말고 아래를 끝까지 수행한다. 관련 없는 대화에서는 재생성하지 않는다. 사용자가 SKILL.md를 붙여넣기만 하고 갱신을 요청하지 않았으면 실행할지 먼저 묻는다.
 
-이 저장소의 보고서 작성 요청에서 최종 출력은 DOCX 하나다. `report/`에는 `report.docx`만 둔다. 이전 DOCX를 형식이나 기존 내용 참고로 열 수 있지만, 수치와 사실은 최신 타깃 원본 결과에서 다시 확인한다.
+호출 예시:
+
+```text
+@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해 주세요.
+@synthesis-report-update data/targets/<target-slug>/input.json 기준으로 보고서를 갱신해 주세요.
+```
+
+본문은 반드시 Solar Mini 4.5가 쓴다. 스크립트는 점검과 서식만 담당하며 문장을 작성하거나 고치지 않는다. 실행하지 않은 모델 실행이나 실험을 했다고 주장하지 않는다.
+
+**1) 사전 점검 (preflight)**
+
+저장소 루트에서 실행한다.
+
+```powershell
+python skill/scripts/preflight.py --target-json data/targets/fluoxetine-multistep-validation/input.json --target-dir data/targets/fluoxetine-multistep-validation --report report/report.docx
+```
+
+- `FAIL`이면 중단하고 막힌 원인을 알린다.
+- `WARN`은 기록하고, 부분·초안 보고서가 허용될 때만 진행한다.
+- 기존 `report/report.docx`는 교체 전에 `skill/backups/report_YYYY-MM-DD_HHMM.docx`로 백업한다.
+
+**2) 자료 수집**
+
+위 `## 입력` 절의 자료 목록을 따른다. 플루옥세틴이면 `data/targets/fluoxetine-multistep-validation/`의 manifest·요약·원본 결과와 `episuite/`, `discovery_studio/`, `harness_comparison/`을 함께 읽고, 이어서 문헌 비교 문서와 `data/results/mopac/summary.json`, 해당 `models/*.md`를 읽는다. 새 타깃이면 그 타깃의 manifest와 원본만 읽는다. 모델을 실행하지 않았거나 출력이 없으면 `미실행`/`미제공`과 필요한 자산을 기록하고 빈칸을 채우지 않는다.
+
+**3) 원고 작성**
+
+Solar Mini 4.5가 `skill/current/<target-slug>/report_YYYY-MM-DD.md`를 작성한다. 플루옥세틴은 `skill/current/fluoxetine-multistep-validation/report_2026-12-21.md`에서 출발해 갱신하고, 무관한 초안을 새로 만들지 않는다. 이 파일의 필수 항목·구성·문체 규칙을 따르고, 본문에 로컬 경로·명령어·토큰 수를 넣지 않는다. `report/`에는 최종 DOCX 외의 초안·백업·PDF를 만들지 않는다.
+
+**4) 렌더링**
+
+```powershell
+python skill/scripts/render_report.py --input skill/current/<target-slug>/report_YYYY-MM-DD.md --output report/report.docx
+```
+
+- 출력 경로는 항상 `report/report.docx`로 고정한다. 날짜가 붙은 파일명이나 다른 이름으로 렌더링하지 않는다.
+- 렌더러는 Solar Mini 4.5 모델 표기를 강제하고 Markdown을 DOCX로 변환할 뿐, 내용을 고치지 않는다.
+- 렌더링에 성공하면 렌더러가 `report/`를 정리한다. 최신 보고서 외의 파일은 삭제되어 폴더에 보고서 하나만 남는다. 정리를 건너뛰어야 할 때만 `--keep-extras`를 쓰고, 그 사실을 응답에 밝힌다.
+- `report/` 안의 디렉터리는 삭제하지 않고 보고만 하므로 직접 지운다.
+
+**5) 검증**
+
+- DOCX가 열리는지, 20쪽 이하인지, 표와 구조 그림이 있는지, 핵심 수치가 원고·manifest와 일치하는지, 작성자 메타데이터가 Solar Mini 4.5인지 확인한다.
+- `report/`에 `report.docx` 하나만 있는지 확인한다.
+- 검증이 실패하면 백업을 복구하고, `report/report.docx`에 반쪽짜리 보고서를 남기지 않는다.
+
+**6) 실행 기록**
+
+`skill/current/<target-slug>/manifest.json`에 스킬 경로·해시, 타깃명·SMILES·형태·입체화학·출처, 입출력 파일, 모델별 상태(`succeeded`/`failed`/`not_run`/`not_provided`), 렌더러 버전, 날짜, 주의사항을 기록한다.
+
+**7) GitHub 반영**
+
+저장소 remote가 `https://github.com/20251264/organic-synthesis.git`이면 DOCX 검증 성공 후 `report/report.docx`와 해당 타깃의 `skill/current/<target-slug>/` 원고·매니페스트만 stage해 현재 브랜치에 commit/push한다. 사용자의 다른 변경은 포함하지 않는다. 인증이나 push가 실패하면 검증된 로컬 보고서는 유지하고, 로컬 저장 성공과 push 실패를 나누어 알린다.
+
+**8) 응답**
+
+보고서 경로, 쪽수, 핵심 결과, 한계·미실행 항목을 밝힌다. 실행 환경에 파일 쓰기나 DOCX 생성 기능이 없으면 `report/report.docx`가 갱신됐다고 말하지 않는다. 그 경우 Solar Mini 본문을 제공하고 어떤 파일 접근이 없어 저장하지 못했는지 밝힌다.
+
+이 저장소의 보고서 작성 요청에서 최종 출력은 DOCX 하나다. 이전 DOCX를 형식이나 기존 내용 참고로 열 수 있지만, 수치와 사실은 최신 타깃 원본 결과에서 다시 확인한다.
 
 ### 보고서 예시에서 옮긴 구성·표현 규칙
 
@@ -333,4 +391,28 @@ data/targets/<target-slug>/
 
 ## 보고서 산출 위치
 
-최종 보고서는 `report/report.docx`로 저장한다. `report/`에는 이 파일 하나만 둔다. OpenCode 갱신 워크플로를 사용할 수 있으면 스킬·렌더링 스크립트·원고/매니페스트·백업은 `.opencode/skills/synthesis-report-update/` 아래에 둔다. DOCX 갱신 전 백업하고, 성공적으로 검증한 뒤에만 기존 파일을 교체한다.
+최종 보고서는 `report/report.docx`로 저장한다. `report/`에는 이 파일 하나만 둔다. 렌더러가 렌더링 성공 후 그 외의 파일을 삭제해 이 규칙을 강제한다.
+
+이 Skill의 구성은 다음과 같다. 스킬 본문, 스크립트, 원고, 백업이 모두 `skill/` 아래 한곳에 있다.
+
+```text
+skill/
+├── SKILL.md                        # 이 파일 - 보고서 내용 규칙과 실행 절차
+├── scripts/
+│   ├── preflight.py                # 읽기 전용 사전 점검
+│   ├── render_report.py            # 백업 → 렌더 → 검증 → report/ 정리
+│   └── md_to_docx.py               # Markdown → DOCX 변환
+├── current/<target-slug>/
+│   ├── report_YYYY-MM-DD.md        # 편집 가능한 원고
+│   └── manifest.json               # 실행 기록
+└── backups/                        # 교체 전 보고서 백업
+```
+
+OpenCode는 `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`에서만 스킬을 찾으므로, `.opencode/skills/synthesis-report-update/SKILL.md`에 이 파일을 읽으라는 짧은 포인터만 둔다. 내용은 그 포인터에 중복해 적지 않는다.
+
+## 안전 규칙
+
+- 백업과 렌더링·검증 성공 없이 `report/report.docx`를 덮어쓰지 않는다.
+- 다른 타깃의 결과를 이 타깃의 근거로 재사용하지 않는다.
+- 모델 출력, 문헌 값, 실험 결과를 지어내지 않는다.
+- Skill과 자료가 어긋나면 임의로 고치지 말고 중단한 뒤 불일치를 알린다.

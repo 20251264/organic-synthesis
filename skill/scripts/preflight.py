@@ -43,7 +43,7 @@ def main():
     parser.add_argument("--target-dir", default=None)
     parser.add_argument("--target-name", default=None)
     parser.add_argument("--report", default="report/report.docx")
-    parser.add_argument("--backup-dir", default=".opencode/skills/synthesis-report-update/backups")
+    parser.add_argument("--backup-dir", default="skill/backups")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as failures.")
     args = parser.parse_args()
 
@@ -111,7 +111,14 @@ def main():
             else:
                 check("PASS", "target-identity", f"{name}")
                 canon = canonical(smiles)
-                if canon is None:
+                if Chem is None:
+                    check(
+                        "WARN",
+                        "canonical-smiles",
+                        f"RDKit is not installed; {smiles} was not verified. "
+                        "Install rdkit to check the SMILES and the declared canonical form.",
+                    )
+                elif canon is None:
                     check("FAIL", "canonical-smiles", f"RDKit could not parse: {smiles}")
                 else:
                     check("PASS", "canonical-smiles", canon)

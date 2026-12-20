@@ -64,14 +64,14 @@
 ```text
 .
 ├── README.md                 # 프로젝트 개요와 진행 안내
-├── skill/                    # 보고서 Skill, 새 타깃 실행 워크플로, 입력/manifest 템플릿
+├── skill/                    # 보고서 Skill 본문, 실행 절차, 스크립트, 원고, 백업
 ├── models/                   # 모델별 정보, 설치·실행 안내와 출처
 ├── src/                      # 타깃 준비, 경로 실행/변환, 구조 그림, 조건·수율 추론 코드
 ├── data/                     # 입력과 모델별 원본 결과; 새 타깃별 작업은 data/targets/<slug>/
 ├── report/                   # 최종 보고서
 ├── .opencode/
 │   └── skills/
-│       └── synthesis-report-update/  # 갱신 스킬/현재 원고/스크립트/백업
+│       └── synthesis-report-update/  # OpenCode 진입점 — skill/SKILL.md를 가리키는 포인터
 ```
 
 ## 분석 선택 근거
@@ -86,7 +86,13 @@
 
 ## OpenCode 갱신
 
-OpenCode에서 Solar Mini 4.5를 선택하고 `@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해줘`라고 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다. 원고와 실행 기록은 `.opencode/skills/synthesis-report-update/current/<target-slug>/`에, 이전 보고서 백업은 같은 스킬의 `backups/`에 둡니다. `report/`에는 최신 보고서 1개만 둡니다.
+OpenCode에서 Solar Mini 4.5를 선택하고 `@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해줘`라고 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
+
+스킬 내용은 모두 **`skill/SKILL.md` 한 파일**에 있습니다 — 보고서 내용 규칙과 실행 절차가 같이 들어 있고, 스크립트는 `skill/scripts/`, 원고와 실행 기록은 `skill/current/<target-slug>/`, 이전 보고서 백업은 `skill/backups/`에 둡니다. 규칙을 고칠 때는 `skill/SKILL.md`만 고칩니다.
+
+`.opencode/skills/synthesis-report-update/SKILL.md`은 OpenCode가 스킬을 찾을 수 있게 두는 14줄짜리 포인터입니다. OpenCode는 `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`에서만 스킬을 찾고 저장소 루트의 `skill/`은 찾지 않아서 필요합니다.
+
+`report/`에는 최신 보고서 1개만 둘니다. 렌더러가 렌더링 성공 후 그 외의 파일을 삭제해 이 규칙을 강제합니다.
 
 ## 추가 분석 항목
 
