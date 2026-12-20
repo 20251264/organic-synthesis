@@ -86,6 +86,18 @@
 
 각 타깃의 결과는 `data/targets/<target-slug>/`에서 분리합니다. 플루옥세틴 결과를 다른 물질에 재사용하지 않으며, 필요한 모델 자산이나 서비스가 없을 때는 예측을 꾸며내지 않고 미실행 사유를 기록합니다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)**이고, 최종 보고서는 분석 완료 후 생성합니다.
 
+## 사용한 하네스
+
+작업 단계마다 쓴 하네스가 다릅니다.
+
+| 단계 | 하네스 | 비고 |
+|---|---|---|
+| 모델 설치·파이프라인 실행 (경로·조건·수율, MOPAC, EPI Suite, 3D/SASA) | Codex CLI | 스킬은 이 저장소의 GitHub 링크를 주어 읽혔습니다 |
+| 보고서 생성·갱신 | OpenCode + Solar Mini 4.5 | 아래 절차 |
+| 하네스 비교 실험 | OpenCode 2.5.1 · Pi 1.10.0 · Feynman 0.5.85 | 같은 스킬·같은 입력, `data/targets/<slug>/harness_comparison/` |
+
+스킬을 읽히는 방법은 두 가지입니다. 저장소를 clone해 `skill/SKILL.md`를 쓰거나, 하네스에 이 저장소의 GitHub 링크를 주어 그 파일을 읽게 하는 방법입니다. 둘 다 실제로 사용했습니다. 다만 스크립트 실행과 모델 자산은 clone한 작업 폴더가 필요합니다.
+
 ## OpenCode 갱신
 
 OpenCode에서 Solar Mini 4.5를 선택하고 `@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해줘`라고 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
