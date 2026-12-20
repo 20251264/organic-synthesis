@@ -25,6 +25,14 @@ ALT = "F2F5FA"
 GREY = "595959"
 
 
+# Report models permitted for this project. The manuscript must name exactly one
+# of them, and the DOCX author metadata is set from whichever it names.
+REPORT_MODELS = (
+    ("Solar Pro 4", "solar-pro4"),
+    ("Solar Mini 4.5", "solar-mini-4-5"),
+)
+
+
 def set_run_font(run, size=9.5, bold=None, italic=None, color=None):
     run.font.name = FONT
     run.font.size = Pt(size)
@@ -326,8 +334,14 @@ def main():
         elif len(b) > 1 and isinstance(b[1], str):
             parts.append(b[1])
     all_text = "\n".join(parts)
-    if "Solar Mini 4.5" not in all_text or "solar-mini-4-5" not in all_text:
-        raise SystemExit("The manuscript must identify Solar Mini 4.5 (solar-mini-4-5) as the report model.")
+    declared = [m for m in REPORT_MODELS if m[0] in all_text and m[1] in all_text]
+    if not declared:
+        allowed = " or ".join(f"{name} ({ident})" for name, ident in REPORT_MODELS)
+        raise SystemExit(f"The manuscript must identify its report model as {allowed}.")
+    if len(declared) > 1:
+        names = ", ".join(name for name, _ in declared)
+        raise SystemExit(f"The manuscript names more than one report model: {names}.")
+    report_model = declared[0]
 
     doc = setup_document()
 
@@ -382,7 +396,7 @@ def main():
                 body(doc, text)
 
     doc.core_properties.title = title_text
-    doc.core_properties.author = "Solar Mini 4.5 (solar-mini-4-5)"
+    doc.core_properties.author = f"{report_model[0]} ({report_model[1]})"
     doc.core_properties.subject = "AI-assisted synthesis route, condition, and yield analysis"
     doc.core_properties.comments = "Model predictions and literature/calculation values; not experimental results."
 

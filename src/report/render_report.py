@@ -14,6 +14,13 @@ from datetime import datetime
 from pathlib import Path
 
 
+# Keep in step with REPORT_MODELS in md_to_docx.py.
+REPORT_MODELS = (
+    ("Solar Pro 4", "solar-pro4"),
+    ("Solar Mini 4.5", "solar-mini-4-5"),
+)
+
+
 def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
@@ -95,8 +102,9 @@ def main():
         if len(doc.tables) == 0:
             raise SystemExit("Rendered DOCX has no tables")
         author = doc.core_properties.author or ""
-        if "Solar Mini 4.5" not in author or "solar-mini-4-5" not in author:
-            raise SystemExit(f"Unexpected report author: {author!r}")
+        if not any(name in author and ident in author for name, ident in REPORT_MODELS):
+            allowed = " or ".join(f"{name} ({ident})" for name, ident in REPORT_MODELS)
+            raise SystemExit(f"Unexpected report author: {author!r}; expected {allowed}")
         if not (doc.core_properties.title or "").strip():
             raise SystemExit("Rendered DOCX has no title")
 

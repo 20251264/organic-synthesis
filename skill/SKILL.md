@@ -115,8 +115,28 @@ description: AI 신약 유기합성 보고서를 작성·갱신한다. 호출되
 
 ## 사용 모델 및 실행 조건
 
-- 보고서 작성 모델을 바꾸지 않는다. 실제 세션의 모델이 지정 모델과 다르면 실제 모델명을 기록한다.
+### 보고서 작성 모델
+
+보고서 본문은 **Solar Pro 4 (`solar-pro4`)** 또는 **Solar Mini 4.5 (`solar-mini-4-5`)**가 직접 작성한다. 실제 세션의 모델 하나를 본문에 정확히 표기하고, 두 모델을 동시에 적지 않는다. 렌더러는 본문에 표기된 모델을 DOCX 작성자 메타데이터에 그대로 옮기므로, 표기가 없거나 둘 이상이면 변환이 중단된다.
+
+- 스크립트, 다른 AI 모델 또는 사람이 본문 문장을 대신 작성하거나 고쳐 위 모델의 작성물로 표시하지 않는다.
+- 문체나 구성에 문제가 있으면 보고서 문장을 사람이 직접 고치지 말고, 이 Skill의 지침을 다듬은 뒤 다시 작성하게 한다.
 - 모델 식별자나 실행 정보는 사용 환경에서 제공하는 값만 기록한다. 확인할 수 없는 variant, reasoning effort, 토큰 사용량은 추정하지 않는다.
+
+### 예측 모델과 저장소
+
+합성 경로·조건·수율 예측에 쓰는 모델과 그 공식 저장소는 다음과 같다. 보고서의 “사용한 모델” 절에는 실제로 실행한 모델만 적고, 실행하지 않은 모델은 `미실행`으로 구분한다.
+
+| 예측 항목 | 모델 | 저장소 |
+|---|---|---|
+| 합성 경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder |
+| 합성 경로 | SyntheX | https://github.com/schwallergroup/synthex/tree/submission |
+| 합성 조건 | ASKCOS Context Recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
+| 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot |
+| 산출율 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields |
+| 산출율 | DRFP | https://github.com/reymond-group/drfp |
+
+각 모델의 버전·커밋, checkpoint, 설치·실행 절차와 실패 기록은 저장소의 `models/aizynthfinder.md`, `models/synthex.md`, `models/askcos_context_recommender.md`, `models/parrot.md`, `models/rxn_yields.md`, `models/drfp.md`에 있다. 이 Skill 파일만 받아 저장소가 없는 환경이면 위 저장소 주소를 근거로 쓰고, 실행하지 못한 모델의 결과를 지어내지 않는다.
 
 ## 문체와 편집
 - 한국어로 자연스럽고 간결하게 작성한다.
@@ -156,12 +176,12 @@ This file combines report-writing instructions and the operational workflow. Mod
 
 ```powershell
 conda run -n aizynth-course python src/prepare_target.py `
-  --input data/targets/example_input.json `
-  --output-dir data/targets/example
+  --input <사용자 원본 JSON 경로> `
+  --output-dir data/targets/<target-slug>
 ```
 
-`example_input.json`은 위 스키마의 사용자 원본 JSON이다. 준비 단계 출력은 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
-`data/targets/example/manifest.json`을 만들고 모델 버전, 설정, 실행 상태, 환경, 입력·출력, 오류를 기록한다. `data/targets/aspirin-helper-validation/manifest.json`을 형식 예시로 참고한다.
+`--input`은 위 스키마의 사용자 원본 JSON이다. `--output-dir`를 생략하면 `target_name`에서 만든 slug로 `data/targets/<slug>/`가 생성된다. 스키마 예시는 현재 타깃의 `data/targets/fluoxetine-multistep-validation/input.json`을 본다. 준비 단계 출력은 그 폴더의 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
+이어 `data/targets/<target-slug>/manifest.json`을 만들고 모델 버전, 설정, 실행 상태, 환경, 입력·출력, 오류를 기록한다. `data/targets/aspirin-helper-validation/manifest.json`을 형식 예시로 참고한다.
 
 저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
 
@@ -277,7 +297,7 @@ data/targets/<target-slug>/
 
 모델별 원본 결과와 manifest를 준비한 다음 이 문서의 보고서 지침을 적용한다. Solar Mini가 새 물질의 모델 출력이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 자료를 명시한다. 모델별 출력이 없으면 해당 물질의 합성 경로·조건·수율을 임의로 생성하지 않는다.
 
-최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 사용자가 Skill을 불러 보고서 작성 또는 갱신을 요청하면, 절차만 설명하지 말고 자료 확인부터 DOCX 저장과 검증까지 수행한다.
+최종 문서에는 실제 보고서 작성 모델을 `Solar Pro 4 (solar-pro4)` 또는 `Solar Mini 4.5 (solar-mini-4-5)` 중 해당하는 하나로 표기한다. 사용자가 Skill을 불러 보고서 작성 또는 갱신을 요청하면, 절차만 설명하지 말고 자료 확인부터 DOCX 저장과 검증까지 수행한다.
 
 보고서 최종 원고는 Solar Mini 4.5가 이 Skill과 검증된 자료를 읽고 직접 작성한다. 별도 스크립트, 다른 AI 모델 또는 사람이 본문 문장을 대신 작성하거나 고쳐 Solar Mini 작성물로 표시하지 않는다. 문체나 구성에 문제가 있으면 문제 사례를 Skill 지침에 반영한 뒤 Solar Mini가 다시 작성하게 한다. 이미지·표·서식 적용을 위한 자동화는 수치와 문장을 임의 변경하지 않는 범위에서 쓸 수 있지만, 작성 모델 표기는 실제 작성자와 일치해야 한다.
 
@@ -321,13 +341,13 @@ python src/report/render_report.py --input data/targets/<target-slug>/report/rep
 ```
 
 - 출력 경로는 항상 `report/report.docx`로 고정한다. 날짜가 붙은 파일명이나 다른 이름으로 렌더링하지 않는다.
-- 렌더러는 Solar Mini 4.5 모델 표기를 강제하고 Markdown을 DOCX로 변환할 뿐, 내용을 고치지 않는다.
+- 렌더러는 허용된 보고서 작성 모델 표기를 강제하고 Markdown을 DOCX로 변환할 뿐, 내용을 고치지 않는다.
 - 렌더링에 성공하면 렌더러가 `report/`를 정리한다. 최신 보고서 외의 파일은 삭제되어 폴더에 보고서 하나만 남는다. 정리를 건너뛰어야 할 때만 `--keep-extras`를 쓰고, 그 사실을 응답에 밝힌다.
 - `report/` 안의 디렉터리는 삭제하지 않고 보고만 하므로 직접 지운다.
 
 **5) 검증**
 
-- DOCX가 열리는지, 20쪽 이하인지, 표와 구조 그림이 있는지, 핵심 수치가 원고·manifest와 일치하는지, 작성자 메타데이터가 Solar Mini 4.5인지 확인한다.
+- DOCX가 열리는지, 20쪽 이하인지, 표와 구조 그림이 있는지, 핵심 수치가 원고·manifest와 일치하는지, 작성자 메타데이터가 본문에 표기한 작성 모델과 같은지 확인한다.
 - `report/`에 `report.docx` 하나만 있는지 확인한다.
 - 검증이 실패하면 백업을 복구하고, `report/report.docx`에 반쪽짜리 보고서를 남기지 않는다.
 
