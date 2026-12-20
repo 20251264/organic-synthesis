@@ -68,9 +68,14 @@ Example triggers:
 
    The renderer enforces the Solar Mini 4.5 model line and converts Markdown to DOCX. It does not edit content.
 
+   - The destination is always `report/report.docx`. Never render to a dated or alternative filename, and never write a draft, PDF or copy into `report/`.
+   - After a successful render the renderer sweeps `report/`: every other file there is deleted, so only the newest report remains. Pass `--keep-extras` only if a sweep must be skipped, and say so in the response.
+   - A directory inside `report/` is reported but not moved; remove it by hand.
+
 5. **Verify**
 
    - Confirm the DOCX opens, page count is ≤ 20, images/tables are present, key numbers match the manuscript/manifest, and author metadata is Solar Mini 4.5.
+   - Confirm `report/` holds exactly one file, `report.docx`.
    - If verification fails, restore the backup and do not leave a partial report in `report/report.docx`.
 
 6. **Record**
@@ -89,11 +94,11 @@ Example triggers:
 
 ## Output contract
 
-- `report/report.docx` — only the latest report; replace the old file.
+- `report/report.docx` — the only report; the filename is fixed and the old file is replaced in place.
 - `.opencode/skills/synthesis-report-update/current/<target-slug>/report_YYYY-MM-DD.md` — editable manuscript.
 - `.opencode/skills/synthesis-report-update/current/<target-slug>/manifest.json` — run metadata.
 - `.opencode/skills/synthesis-report-update/backups/` — prior report backups.
-- `report/` must contain only the latest report file.
+- `report/` must contain only the latest report file. The renderer enforces this by deleting anything else in that folder.
 
 ## Safety
 

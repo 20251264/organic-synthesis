@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Render an authored Markdown report to report/report.docx with backup/verification."""
+"""Render an authored Markdown report to report/report.docx with backup/verification.
+
+After a successful render the destination folder is swept so that only the newest
+report remains: any other file there is deleted.
+"""
 
 import argparse
 import os
@@ -18,11 +22,34 @@ def skill_dir() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
+def sweep_report_dir(dst: Path):
+    """Delete every file in dst's folder except dst itself.
+
+    The report folder must hold only the latest report, so stray drafts, PDFs
+    and dated copies are removed. Directories are left in place and reported.
+    """
+    removed = []
+    for item in sorted(dst.parent.iterdir()):
+        if item == dst or item.name.startswith("."):
+            continue
+        if item.is_dir():
+            removed.append((item, False))
+            continue
+        item.unlink()
+        removed.append((item, True))
+    return removed
+
+
 def main():
     parser = argparse.ArgumentParser(description="Render a report manuscript to DOCX with backup.")
     parser.add_argument("--input", required=True, help="Authored Markdown manuscript")
     parser.add_argument("--output", default="report/report.docx", help="Destination DOCX")
     parser.add_argument("--backup-dir", default=None, help="Backup directory (default: skill/backups)")
+    parser.add_argument(
+        "--keep-extras",
+        action="store_true",
+        help="Do not sweep other files out of the report folder (default: delete them).",
+    )
     args = parser.parse_args()
 
     repo = repo_root()
@@ -82,6 +109,18 @@ def main():
     print(f"Rendered: {dst}")
     print(f"Paragraphs/tables: {len(doc.paragraphs)}/{len(doc.tables)}")
     print(f"Backup: {backup_path if backup_path else 'none (existing report not found)'}")
+
+    if args.keep_extras:
+        print("Sweep: skipped (--keep-extras)")
+    else:
+        removed = sweep_report_dir(dst)
+        if not removed:
+            print(f"Sweep: {dst.parent} already holds only {dst.name}")
+        for item, deleted in removed:
+            if deleted:
+                print(f"Sweep: deleted {item.name}")
+            else:
+                print(f"Sweep: left directory in place, remove it manually: {item}")
 
 
 if __name__ == "__main__":

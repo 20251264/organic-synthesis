@@ -66,6 +66,26 @@ def main():
     else:
         check("WARN", "report", f"{args.report} not found; it will be created")
 
+    report_dir = report.parent
+    if report_dir.is_dir():
+        extras = sorted(
+            item.name
+            for item in report_dir.iterdir()
+            if item.name != report.name and not item.name.startswith(".")
+        )
+        if extras:
+            check(
+                "WARN",
+                "report-dir-extras",
+                f"{report_dir.name}/ holds {len(extras)} other entr"
+                f"{'y' if len(extras) == 1 else 'ies'} ({', '.join(extras)}); "
+                "the renderer will delete those files, directories must be removed by hand",
+            )
+        else:
+            check("PASS", "report-dir-extras", f"{report_dir.name}/ holds only the latest report")
+    else:
+        check("WARN", "report-dir-extras", f"{report_dir} not found; it will be created")
+
     backup = root / args.backup_dir
     if backup.is_dir():
         check("PASS", "backup-dir", str(args.backup_dir))
