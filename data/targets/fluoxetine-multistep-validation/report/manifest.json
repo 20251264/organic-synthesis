@@ -3,11 +3,11 @@
   "generated_at": "2026-12-21",
   "skill": {
     "path": "skill/SKILL.md",
-    "sha256": "000c79c45099fef1628ea2abd3751ecde31ddf82065575ef03c3ce2377c1e688"
+    "sha256": "df59cc0bdf26827d3ee99ab84942db0e63c58422fce5e9eca2e57f214add15a2"
   },
   "opencode_skill": {
     "path": ".opencode/skills/synthesis-report-update/SKILL.md",
-    "sha256": "2e4268ae78920b75b64ec57179ceb154f3034d62f276a4711c9a5b3cb018b656"
+    "sha256": "df8fd6cf81e1c1b9801c324ed38c37870f76b2345d0f6faae8dc986a9f2e7ff9"
   },
   "target": {
     "name": "racemic fluoxetine",
@@ -53,11 +53,25 @@
   "output": {
     "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
+    "docx_sha256": "631f6c8cc30ffb0d2f14219a978a67f550c71fe524084147e313aa3c5ef73c58",
     "renderer": "src/report/render_report.py",
+    "renderer_sha256": "380548917f4e89dade7d100d102e1fa0c5f547d69b56fec45f55fa74cc62e152",
+    "converter_sha256": "d0149a7a75ea735b342589a30fbf176b517a70d4f710b6c75c6a0d0e0c34abd1",
     "backup_dir": "data/targets/fluoxetine-multistep-validation/report/backups",
     "pages": 9,
     "tables": 9,
-    "images": 2
+    "images": 2,
+    "verification": {
+      "result": "passed",
+      "checked_with": "Microsoft Word COM (Documents.Open, ComputeStatistics wdStatisticPages)",
+      "docx_opens": true,
+      "pages_le_20": true,
+      "tables_present": 9,
+      "images_present": 2,
+      "author": "Solar Mini 4.5 (solar-mini-4-5)",
+      "key_figures_match_manuscript": true,
+      "report_dir_contains_only_report_docx": true
+    }
   },
   "caveats": [
     "No experimental synthesis or validation was performed.",
