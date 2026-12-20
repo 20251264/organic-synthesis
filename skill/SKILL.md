@@ -12,7 +12,7 @@
 - 모델 이름·버전·식별자, 실행 설정과 날짜
 - 참고 문헌, 실행 로그, 사용자가 제공한 분석 자료
 
-새 물질 정보가 입력되면 먼저 this file's execution workflow를 확인한다. 저장소 코드가 제공된 환경이면 새 물질 전용 작업 폴더를 만들고 그 워크플로를 따른다. 타깃의 canonical isomeric SMILES가 정확히 일치하지 않는 한 기존 물질의 결과를 재사용하지 않는다. 실행 설정·가중치·서비스가 없어 모델을 돌릴 수 없으면 결과를 만들지 말고 `실행 불가/미실행`과 필요한 자산을 기록한다.
+새 물질 정보가 입력되면 이 파일의 실행 절차를 따른다. 저장소 코드가 제공된 환경이면 새 물질 전용 작업 폴더를 만든다. 타깃의 canonical isomeric SMILES가 정확히 일치하지 않는 한 기존 물질의 결과를 재사용하지 않는다. 실행 설정·가중치·서비스가 없어 모델을 돌릴 수 없으면 결과를 만들지 말고 `실행 불가/미실행`과 필요한 자산을 기록한다.
 
 라세미체 플루옥세틴 보고서를 작성할 때만 현재 DOCX를 그대로 요약하지 말고 다음 최신 자료를 먼저 읽는다.
 
@@ -33,7 +33,7 @@
 정보가 빠졌으면 가능한 자료만으로 초안을 작성하고, 확인되지 않은 항목은 `미제공` 또는 `확인 필요`로 표시한다. 모델 실행이 불가능한 환경이면 실행했다고 표현하지 말고, 필요한 입력이나 실행 결과를 명시한다.
 
 ## 작업 순서
-1. 사용자 입력 JSON에서 물질명·SMILES·염/중성형·입체화학 범위·출처를 확인한다. this file's execution workflow의 `prepare_target.py`로 SMILES를 검증한다. 입력 구조가 모호하거나 이름과 일치하지 않으면 임의로 고치지 않고 불일치를 표시한다.
+1. 사용자 입력 JSON에서 물질명·SMILES·염/중성형·입체화학 범위·출처를 확인한다. 아래 실행 절차의 `prepare_target.py`로 SMILES를 검증한다. 입력 구조가 모호하거나 이름과 일치하지 않으면 임의로 고치지 않고 불일치를 표시한다.
 2. 타깃에 해당하는 경로 모델을 실행하거나 그 원본 결과를 읽는다. 완결 경로만 조건·수율 단계 입력으로 변환한다. 각 단계의 forward reaction SMILES, route index, stock 판정을 저장한다.
 3. 경로 단계별로 조건·수율 모델을 실행하거나 기존 원본 결과를 읽는다. 모델 원본, 버전·설정, 성공/실패/미실행 상태를 타깃별 `manifest.json`에 남긴다.
 4. 각 예측 결과를 반응 단계별로 정리한다: 반응물 → 생성물, 반응 유형, 제안 조건, 예측 수율.
@@ -80,6 +80,32 @@
 
 최대 20쪽으로 작성한다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)** 이다. 모델명을 정확히 표시하고, 실제 확인할 수 있는 provider/variant 등 추가 실행 정보만 덧붙인다. 확인되지 않은 설정이나 컨텍스트 사용량을 추정하지 않는다. 실제 사용하지 않은 모델을 사용 모델로 기재하지 않는다.
 
+## 권장 보고서 구성과 시각 형식
+
+교수님 예시처럼 제목과 대상 물질 정보를 먼저 두고, 요약은 핵심 결과 3–4개를 글머리표로 제시한다. 본문은 아래 순서를 기본으로 하며, 추가 분석을 수행했을 때만 8절을 둔다.
+
+1. 선택한 물질과 선정 이유
+2. 합성 경로: 단계별 경로 그림과 반응 요약표
+3. 합성 조건: 단계별 모델 상위 후보와 화학적 검토
+4. 산출율(수율): 원출력과 적용 판정
+5. 합성 실험에 대한 통합 결론: 단계별 우선 검토 조건, 근거, 수율 상태
+6. 모델의 성능과 한계: 실패·부적용·평가 성능을 구분한 표
+7. 사용한 모델과 설정: 과제 지정 여섯 모델을 모두 표에 넣고 실행 여부와 미실행 사유를 기록
+8. 추가 분석: MOPAC, EPI Suite, Discovery Studio 또는 하네스 비교를 실제 수행한 경우에만 포함
+9. 참고문헌
+
+절 제목은 Word의 제목 스타일을 적용해 빠르게 훑어볼 수 있게 한다. 경로 구조는 단계 번호와 반응물·중간체·생성물을 함께 표시한다. 조건 후보의 구조 그림은 동률·충돌·성분 역할을 이해하는 데 도움이 될 때만 넣고, 각 그림과 표에는 번호와 한 줄 설명을 붙인다. 모델 출력 표는 해당 결과를 설명하는 절 가까이에 둔다.
+
+## 예시에서 적용할 문체와 근거 규칙
+
+- 한 문단은 최대 세 문장으로 쓴다. 요약은 경로, 조건, 수율 판정을 각각 한 항목에서 바로 말한다.
+- 단계별 화학 설명은 검증된 반응식과 구조 변화에 한정한다. 반응 메커니즘, 위치선택성, 입체선택성을 확인하지 않았다면 단정하지 않는다.
+- 조건은 단계별로 모델 상위 후보를 나란히 보여주고, 후보가 충돌하면 충돌 이유와 제외 근거를 함께 적는다. 모델 점수는 정의와 척도가 다르면 서로 순위를 직접 비교하지 않는다.
+- 숫자는 저장된 모델 원본, 통합표, 검증된 문헌에서 가져온다. 학습 범위 밖 수치나 입력이 불완전한 수치는 진단값으로 분리하고 보고 수율로 채택하지 않는다.
+- 본문에는 명령어, 로컬 파일 경로, 토큰 누계, 내부 작업 과정 설명을 넣지 않는다. 필요한 재현 정보는 모델 설정 표와 참고문헌에 간결히 넣고, 상세 로그는 GitHub 자료에 둔다.
+- 결과 표의 숫자를 본문에서 다시 나열하지 않는다. 본문은 표가 보여주지 않는 비교 판단과 실험 우선순위만 설명한다.
+- 실패는 실패한 단계, 확인된 원인, 결과 처리만 적는다. 비슷한 사례는 한 행으로 묶어 표를 짧게 유지한다.
+
 ## 사용 모델 및 실행 조건
 
 - 보고서 작성 모델을 바꾸지 않는다. 실제 세션의 모델이 지정 모델과 다르면 실제 모델명을 기록한다.
@@ -109,7 +135,7 @@
 - 통합 검토안에 조건 근거와 미확인 사항이 연결되어 있는가?
 
 
-## Execution workflow
+## 물질 입력부터 모델 실행까지
 
 This file combines report-writing instructions and the operational workflow. Model weights, datasets, and services must be installed separately.
 
@@ -117,7 +143,7 @@ This file combines report-writing instructions and the operational workflow. Mod
 
 최소 입력은 물질명과 SMILES다. 가능하면 염/중성형, 입체화학 범위, 출처도 함께 받는다.
 
-Use a user-provided JSON object with target_name, target_smiles, target_form, stereochemistry, and source fields. Do not use an example molecule as a default target.
+사용자가 준 JSON에 `target_name`, `target_smiles`, `target_form`, `stereochemistry`, `source`를 기록한다. 예시 물질을 기본 타깃으로 사용하지 않는다.
 
 입력 구조를 RDKit으로 검증하고 새 물질별 폴더를 만든다. 기존 물질의 결과 폴더를 다른 물질에 재사용하지 않는다.
 
@@ -128,7 +154,7 @@ conda run -n aizynth-course python src/prepare_target.py `
 ```
 
 `example_input.json`은 위 스키마의 사용자 원본 JSON이다. 준비 단계 출력은 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
-Create `data/targets/example/manifest.json` and record model versions, settings, status, environment, inputs, outputs, and errors. The aspirin validation manifest is an example.
+`data/targets/example/manifest.json`을 만들고 모델 버전, 설정, 실행 상태, 환경, 입력·출력, 오류를 기록한다. `data/targets/aspirin-helper-validation/manifest.json`을 형식 예시로 참고한다.
 
 저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
 
@@ -211,12 +237,12 @@ data/targets/<target-slug>/
 
 `manifest.json`에는 실행 날짜, 모델 저장소·버전/커밋, checkpoint·설정/stock, 실행 환경, 입력·출력 파일, `succeeded`/`failed`/`not_run` 상태와 짧은 오류 원인을 기록한다. 결과값은 가능한 한 모델 원본과 구분된 파생 결과로 저장한다. 해당 모델을 실행할 수 없는 경우 빈 결과나 추정값을 만들지 말고, 사유를 manifest에 남긴다.
 
-## 7. Solar Mini 보고서 작성
+## Solar Mini 보고서 작성
 
-모델별 원본 결과와 manifest를 준비한 다음 `skill/SKILL.md`의 보고서 지침을 적용한다. Solar Mini가 새 물질의 model output이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 파일을 명시한다. 모델별 출력이 없으면 해당 물질에 대한 합성 경로·조건·수율을 임의로 생성하지 않는다.
+모델별 원본 결과와 manifest를 준비한 다음 이 문서의 보고서 지침을 적용한다. Solar Mini가 새 물질의 모델 출력이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 자료를 명시한다. 모델별 출력이 없으면 해당 물질의 합성 경로·조건·수율을 임의로 생성하지 않는다.
 
 최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 보고서는 프로젝트 결과가 확정된 뒤 한 번 생성하며, 중간 Skill 수정 단계에서는 재생성하지 않는다.
 
-## Report output location
+## 보고서 산출 위치
 
-Write the current report to `report/report.docx` or `report/report.pdf`. Keep exactly one report file in `report/`; replace the existing file when a newer report is generated. Keep templates, figures, and generation scripts under `docs/report-support/`. The current DOCX is still an interim report and must be replaced with the final report after the analysis is complete.
+현재 보고서는 `report/report.docx` 또는 `report/report.pdf` 중 하나로 저장한다. `report/`에는 최신 보고서 파일 하나만 두고 새 보고서를 만들면 기존 파일을 교체한다. 템플릿, 그림, 생성 스크립트는 `docs/report-support/`에 둔다. 현재 DOCX는 중간 보고서이므로 분석을 마친 뒤 최종본으로 교체한다.
