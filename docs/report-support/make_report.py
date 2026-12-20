@@ -12,9 +12,9 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-ROOT = Path(__file__).resolve().parent
-FIG = ROOT / "figures"
-OUT = ROOT / "AI_예측_기반_라세미체_플루옥세틴_합성경로_분석_중간보고서_2026-12-16.docx"
+ROOT = Path(__file__).resolve().parents[2]
+FIG = ROOT / "docs" / "report-support" / "figures"
+OUT = ROOT / "docs" / "report-support" / "historical_generated_interim.docx"
 
 
 def set_run_font(run, size=11, bold=False, italic=False, color=None):

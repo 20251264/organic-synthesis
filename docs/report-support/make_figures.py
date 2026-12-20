@@ -12,8 +12,8 @@ from PIL import Image
 from rdkit import Chem
 from rdkit.Chem.Draw import rdMolDraw2D
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "figures"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs" / "report-support" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 FONT_PATH = "C:/Windows/Fonts/malgun.ttf"

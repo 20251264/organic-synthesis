@@ -1,7 +1,0 @@
-{
-  "target_name": "<compound name>",
-  "target_smiles": "<SMILES>",
-  "target_form": "<free base, salt, neutral form, or unknown>",
-  "stereochemistry": "<specified, unspecified/racemic, or unknown>",
-  "source": "<user-provided identifier or structure source>"
-}

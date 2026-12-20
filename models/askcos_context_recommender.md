@@ -9,7 +9,7 @@
 - 원본 결과: `data/results/askcos_context/step1.json`, `step2.json`
 - temperature 출력 단위: Kelvin (원본 JSON에 유지)
 
-새 타깃은 단계별 forward reaction SMILES를 입력으로 사용한다. 실행 방법은 [`skill/WORKFLOW.md`](../skill/WORKFLOW.md)이며 `src/run_askcos_conditions.py`가 임의 반응식 입력과 출력 폴더를 받는다. Context Recommender 서비스와 가중치가 실행 중이어야 한다. 기본 endpoint는 `http://127.0.0.1:9901/api/v2/condition/FP`이고 `--endpoint`로 변경할 수 있다.
+새 타깃은 단계별 forward reaction SMILES를 입력으로 사용한다. 실행 방법은 [`skill/SKILL.md`](../skill/SKILL.md)이며 `src/run_askcos_conditions.py`가 임의 반응식 입력과 출력 폴더를 받는다. Context Recommender 서비스와 가중치가 실행 중이어야 한다. 기본 endpoint는 `http://127.0.0.1:9901/api/v2/condition/FP`이고 `--endpoint`로 변경할 수 있다.
 
 ## 상위 결과
 

@@ -14,9 +14,9 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-ROOT = Path(__file__).resolve().parent
-FIG = ROOT / "figures"
-OUT = ROOT / "AI_예측_기반_라세미체_플루옥세틴_합성경로_분석_중간보고서_2026-12-17.docx"
+ROOT = Path(__file__).resolve().parents[2]
+FIG = ROOT / "docs" / "report-support" / "figures"
+OUT = ROOT / "docs" / "report-support" / "historical_generated_interim.docx"
 
 
 def set_run_font(run, size=11, bold=False, italic=False, color=None):
@@ -549,7 +549,7 @@ refs = [
     "DRFP (reymond-group/drfp); `models/drfp.md`; `drfp/notebooks/buchwald_hartwig_model.pkl` (플루옥세틴 도메인 아님, 직렬화 오류).",
     "SynthEx (schwallergroup/synthex, submission branch), commit e4ff392ef0e9bdd58799922444901d6e76e5e6fd; `models/synthex.md`; `data/results/synthex/*`.",
     "MOPAC 23.2.5/OpenMOPAC; `docs/mopac_analysis.md`; `data/results/mopac/summary.json`; OpenMOPAC basics/allkeys.",
-    "프로젝트 문서: `skill/SKILL.md`, `skill/WORKFLOW.md`, `report/source_manifest.md`, `docs/yield_model_calibration.md`, `docs/example_report_review.md`, `data/results/aizynthfinder/candidate_screening.md`, `data/results/literature/model_comparison.md`.",
+    "프로젝트 문서: `skill/SKILL.md`, `skill/SKILL.md`, `docs/report-support/source_manifest.md`, `docs/yield_model_calibration.md`, `docs/example_report_review.md`, `data/results/aizynthfinder/candidate_screening.md`, `data/results/literature/model_comparison.md`.",
     "WO1994000416A1, https://patents.google.com/patent/WO1994000416A1/en (lines 118–121 및 Example 1).",
     "US5166437A, https://patents.google.com/patent/US5166437A/en (Example 2).",
     "Perrine et al., J. Chem. Educ. 1998, educational fluoxetine synthesis report, https://chemistry.wilkes.edu/~trujillo/Integrated_Lab/Organic/Prozac/Prozac.pdf.",

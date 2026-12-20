@@ -12,12 +12,12 @@
 - 모델 이름·버전·식별자, 실행 설정과 날짜
 - 참고 문헌, 실행 로그, 사용자가 제공한 분석 자료
 
-새 물질 정보가 입력되면 먼저 `skill/WORKFLOW.md`를 확인한다. 저장소 코드가 제공된 환경이면 새 물질 전용 작업 폴더를 만들고 그 워크플로를 따른다. 타깃의 canonical isomeric SMILES가 정확히 일치하지 않는 한 기존 물질의 결과를 재사용하지 않는다. 실행 설정·가중치·서비스가 없어 모델을 돌릴 수 없으면 결과를 만들지 말고 `실행 불가/미실행`과 필요한 자산을 기록한다.
+새 물질 정보가 입력되면 먼저 this file's execution workflow를 확인한다. 저장소 코드가 제공된 환경이면 새 물질 전용 작업 폴더를 만들고 그 워크플로를 따른다. 타깃의 canonical isomeric SMILES가 정확히 일치하지 않는 한 기존 물질의 결과를 재사용하지 않는다. 실행 설정·가중치·서비스가 없어 모델을 돌릴 수 없으면 결과를 만들지 말고 `실행 불가/미실행`과 필요한 자산을 기록한다.
 
 라세미체 플루옥세틴 보고서를 작성할 때만 현재 DOCX를 그대로 요약하지 말고 다음 최신 자료를 먼저 읽는다.
 
-- `report/report_template.md`
-- `report/source_manifest.md`
+- `docs/report-support/report_template.md`
+- `docs/report-support/source_manifest.md`
 - `data/results/literature/model_comparison.md`
 - `data/results/literature/fluoxetine_route_comparison.md`
 - `data/results/aizynthfinder/candidate_screening.md`
@@ -26,14 +26,14 @@
 - `docs/mopac_analysis.md`
 - `docs/example_report_review.md`
 
-최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다. `report/report_template.md`는 현재 플루옥세틴 사례의 예시이므로 다른 타깃에서는 물질명·SMILES·자료 경로를 입력 타깃에 맞게 교체한다.
+최신 통합 자료와 과거 DOCX가 다르면 원본 모델 결과와 최신 통합 자료를 우선하고, 이전 DOCX는 형식 참고로만 사용한다. `docs/report-support/report_template.md`는 현재 플루옥세틴 사례의 예시이므로 다른 타깃에서는 물질명·SMILES·자료 경로를 입력 타깃에 맞게 교체한다.
 
 다른 타깃이면 위 플루옥세틴 결과를 해당 물질의 근거로 사용하지 않는다. 해당 타깃 전용 `data/targets/<target-slug>/manifest.json`와 원본 결과만 읽는다. Skill 파일만 제공되고 이 저장소의 코드·결과·외부 모델 접근이 없으면, 받은 물질 정보만으로 경로·조건·수율 예측이 재현된다고 주장하지 않는다. 확보된 정보로 보고서 초안을 만들고 미실행 항목을 밝힌다.
 
 정보가 빠졌으면 가능한 자료만으로 초안을 작성하고, 확인되지 않은 항목은 `미제공` 또는 `확인 필요`로 표시한다. 모델 실행이 불가능한 환경이면 실행했다고 표현하지 말고, 필요한 입력이나 실행 결과를 명시한다.
 
 ## 작업 순서
-1. 사용자 입력 JSON에서 물질명·SMILES·염/중성형·입체화학 범위·출처를 확인한다. `skill/WORKFLOW.md`의 `prepare_target.py`로 SMILES를 검증한다. 입력 구조가 모호하거나 이름과 일치하지 않으면 임의로 고치지 않고 불일치를 표시한다.
+1. 사용자 입력 JSON에서 물질명·SMILES·염/중성형·입체화학 범위·출처를 확인한다. this file's execution workflow의 `prepare_target.py`로 SMILES를 검증한다. 입력 구조가 모호하거나 이름과 일치하지 않으면 임의로 고치지 않고 불일치를 표시한다.
 2. 타깃에 해당하는 경로 모델을 실행하거나 그 원본 결과를 읽는다. 완결 경로만 조건·수율 단계 입력으로 변환한다. 각 단계의 forward reaction SMILES, route index, stock 판정을 저장한다.
 3. 경로 단계별로 조건·수율 모델을 실행하거나 기존 원본 결과를 읽는다. 모델 원본, 버전·설정, 성공/실패/미실행 상태를 타깃별 `manifest.json`에 남긴다.
 4. 각 예측 결과를 반응 단계별로 정리한다: 반응물 → 생성물, 반응 유형, 제안 조건, 예측 수율.
@@ -107,3 +107,116 @@
 - 조건·경로 점수를 수율 또는 성공 확률로 오해하지 않게 설명했는가?
 - 각 수율 숫자의 적용 가능 여부와 이유를 표시했는가?
 - 통합 검토안에 조건 근거와 미확인 사항이 연결되어 있는가?
+
+
+## Execution workflow
+
+This file combines report-writing instructions and the operational workflow. Model weights, datasets, and services must be installed separately.
+
+## 1. 사용자 입력과 작업공간
+
+최소 입력은 물질명과 SMILES다. 가능하면 염/중성형, 입체화학 범위, 출처도 함께 받는다.
+
+Use a user-provided JSON object with target_name, target_smiles, target_form, stereochemistry, and source fields. Do not use an example molecule as a default target.
+
+입력 구조를 RDKit으로 검증하고 새 물질별 폴더를 만든다. 기존 물질의 결과 폴더를 다른 물질에 재사용하지 않는다.
+
+```powershell
+conda run -n aizynth-course python src/prepare_target.py `
+  --input data/targets/example_input.json `
+  --output-dir data/targets/example
+```
+
+`example_input.json`은 위 스키마의 사용자 원본 JSON이다. 준비 단계 출력은 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
+Create `data/targets/example/manifest.json` and record model versions, settings, status, environment, inputs, outputs, and errors. The aspirin validation manifest is an example.
+
+저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
+
+## 2. 경로 예측과 반응 단계 변환
+
+AiZynthFinder 모델 자산(config, expansion/filter policy, stock)이 준비된 경우에만 경로를 실행한다. 설정 파일의 검색 파라미터를 확인해 함께 기록한다.
+
+```powershell
+conda run -n aizynth-course python src/run_aizynthfinder.py `
+  --smiles "<input.json의 target_smiles_canonical>" `
+  --config "<로컬 config.yml 경로>" `
+  --output data/targets/example/aizynthfinder/routes.json
+
+conda run -n aizynth-course python src/extract_aizynth_route.py `
+  --input data/targets/example/aizynthfinder/routes.json `
+  --output-dir data/targets/example/route
+
+conda run -n aizynth-course python src/render_route.py `
+  --input data/targets/example/route/route_steps.json `
+  --output data/targets/example/route/route.png
+```
+
+두 번째 명령은 선택한 첫 경로가 `is_solved: true`일 때 정방향 반응 SMILES를 단계별로 만든다. 다른 경로를 검토할 때는 `--route-index`를 지정하고, 채택 경로와 이유를 별도 기록한다. 미해결 경로는 진단 용도로만 추출할 수 있으며 조건·수율 예측에 완결 경로인 것처럼 사용하지 않는다.
+
+생성물은 `route/route_steps.json`, `route/reaction_smiles.txt`다. 파일에는 단계별 반응 SMILES, 원본 route index, stock 판정, AiZynthFinder policy score/classification이 들어간다. Policy score는 수율이 아니다. 설정한 stock의 판정은 실제 구매 가능성을 뜻하지 않는다.
+
+## 3. 조건 예측
+
+선택 경로의 `reaction_smiles.txt`를 Parrot과 ASKCOS Context Recommender에 각각 입력한다. 두 모델 출력은 별도 폴더에 원본 그대로 보존한다.
+
+ASKCOS 로컬 서비스가 실행 중이면:
+
+```powershell
+conda run -n context_recommender_py38 python src/run_askcos_conditions.py `
+  --input data/targets/example/route/reaction_smiles.txt `
+  --output-dir data/targets/example/askcos_context
+```
+
+별도 주소/포트면 `--endpoint`를 지정한다. ASKCOS가 실행되지 않거나 모델 자산이 없으면 해당 모델을 `실행 불가`로 기록하고 대체 모델의 출력을 ASKCOS 결과로 표시하지 않는다.
+
+Parrot 설치·체크포인트·환경은 `models/parrot.md`를 따른다. config와 dataset 경로가 상대경로이므로 Parrot 저장소 디렉터리에서 실행한다. PowerShell에서는 `Push-Location Parrot`을 한 뒤 해당 문서의 inference 명령을 실행하고 `Pop-Location`으로 복귀한다. `<target-slug>`을 실제 작업 폴더명으로 바꾼다. 실행 전에 출력 폴더를 만들고, checkpoint와 config를 manifest에 기록한다. Parrot checkpoint나 dataset이 없으면 실행하지 않았다고 기록한다.
+
+## 4. 수율 예측
+
+`src/predict_yield.py`는 임의의 반응 SMILES 목록을 받는다.
+
+```powershell
+conda run -n yields_py38 python src/predict_yield.py `
+  --checkpoint "<호환되는 체크포인트 경로>" `
+  --input data/targets/example/route/reaction_smiles.txt `
+  --output data/targets/example/rxn_yields/predictions.json
+```
+
+- 출력에 `predicted_standardized_yield`만 있으면 퍼센트 수율이 아니다. 수율로 바꾸려면 그 체크포인트의 정확한 훈련 분할에서 계산한 평균·표준편차를 사용해 `--scaler-json`을 지정한다.
+- 정확한 scaler가 없을 때는 표준화 점수만 보존한다. 별도 공개 집계 통계로 환산하면 파일과 보고서에 `근사치`라고 표시하고, 실험 수율과 구별한다.
+- 반응 유형/입력 성분이 체크포인트 학습 범위와 맞지 않으면 숫자를 단계 수율로 채택하지 않는다.
+- DRFP는 fingerprint만으로 수율을 예측하지 않는다. 해당 반응 영역에서 학습·검증된 회귀기와 독립 평가가 없으면 `적용 가능한 DRFP 수율 결과 없음`으로 기록한다.
+
+## 5. 다른 경로 모델과 보조 분석
+
+SynthEx는 별도 LLM 설정과 외부 API가 정상 동작할 때 선택적으로 실행한다. 실행하지 않았거나 유효 route를 생성하지 못했다면 상태와 오류를 남긴다. MOPAC, EPI Suite, Discovery Studio, 다른 harness도 실제 실행한 입력·버전·조건·결과만 보고한다. 플루옥세틴의 기존 결과를 새 타깃의 결과로 재사용하지 않는다.
+
+## 6. 결과물 계약
+
+각 입력 타깃의 폴더를 분리하고 다음을 남긴다.
+
+```text
+data/targets/<target-slug>/
+  input.json
+  target_structure.png
+  aizynthfinder/routes.json
+  route/route_steps.json
+  route/reaction_smiles.txt
+  route/route.png
+  askcos_context/step*.json, manifest.json
+  parrot/predictions.csv
+  rxn_yields/predictions.json
+  manifest.json
+```
+
+`manifest.json`에는 실행 날짜, 모델 저장소·버전/커밋, checkpoint·설정/stock, 실행 환경, 입력·출력 파일, `succeeded`/`failed`/`not_run` 상태와 짧은 오류 원인을 기록한다. 결과값은 가능한 한 모델 원본과 구분된 파생 결과로 저장한다. 해당 모델을 실행할 수 없는 경우 빈 결과나 추정값을 만들지 말고, 사유를 manifest에 남긴다.
+
+## 7. Solar Mini 보고서 작성
+
+모델별 원본 결과와 manifest를 준비한 다음 `skill/SKILL.md`의 보고서 지침을 적용한다. Solar Mini가 새 물질의 model output이나 외부 모델 접근 없이 Skill만 받은 경우, 화학 예측을 수행했다고 꾸며내지 않는다. 확보된 자료로 부분 보고서를 작성하고 `미실행/미제공` 항목과 필요한 파일을 명시한다. 모델별 출력이 없으면 해당 물질에 대한 합성 경로·조건·수율을 임의로 생성하지 않는다.
+
+최종 문서에는 실제 보고서 작성 모델을 `Solar Mini 4.5 (solar-mini-4-5)`로 표기한다. 보고서는 프로젝트 결과가 확정된 뒤 한 번 생성하며, 중간 Skill 수정 단계에서는 재생성하지 않는다.
+
+## Report output location
+
+Write the current report to `report/report.docx` or `report/report.pdf`. Keep exactly one report file in `report/`; replace the existing file when a newer report is generated. Keep templates, figures, and generation scripts under `docs/report-support/`. The current DOCX is still an interim report and must be replaced with the final report after the analysis is complete.

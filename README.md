@@ -78,7 +78,7 @@
 
 ## 새 물질 입력과 재현
 
-`skill/SKILL.md`는 보고서 작성 규칙이며, 물질 예측에는 각 모델 코드·가중치·설정·stock 데이터가 추가로 필요합니다. 큰 모델 자산은 용량이나 라이선스 때문에 GitHub에 포함하지 않습니다. 새 타깃 입력, 실행 순서, 출력 폴더와 모델을 구동할 수 없을 때의 처리 규칙은 [`skill/WORKFLOW.md`](skill/WORKFLOW.md)에 있습니다. 실행 helper는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`, `src/run_askcos_conditions.py`, `src/predict_yield.py`입니다.
+`skill/SKILL.md`는 보고서 작성 규칙이며, 물질 예측에는 각 모델 코드·가중치·설정·stock 데이터가 추가로 필요합니다. 큰 모델 자산은 용량이나 라이선스 때문에 GitHub에 포함하지 않습니다. 새 타깃 입력, 실행 순서, 출력 폴더와 모델을 구동할 수 없을 때의 처리 규칙은 `skill/SKILL.md`에 있습니다. 실행 helper는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`, `src/run_askcos_conditions.py`, `src/predict_yield.py`입니다.
 
 각 타깃의 결과는 `data/targets/<target-slug>/`에서 분리합니다. 플루옥세틴 결과를 다른 물질에 재사용하지 않으며, 필요한 모델 자산이나 서비스가 없을 때는 예측을 꾸며내지 않고 미실행 사유를 기록합니다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)**이고, 최종 보고서는 분석 완료 후 생성합니다.
 

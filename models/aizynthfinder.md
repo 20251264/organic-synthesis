@@ -30,7 +30,7 @@ conda run -n aizynth-course aizynthcli `
 
 ## 새 타깃 재현
 
-일반 입력별 작업 폴더 생성, CLI 실행, solved route의 정방향 반응식 추출 및 구조 그림 생성 절차는 [`skill/WORKFLOW.md`](../skill/WORKFLOW.md)를 따른다. 관련 실행 코드는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`다. 실행에는 호환되는 정책·템플릿·stock 자산과 `config.yml`이 필요하며, 이 대형 자산은 Git 저장소에 포함되지 않는다.
+일반 입력별 작업 폴더 생성, CLI 실행, solved route의 정방향 반응식 추출 및 구조 그림 생성 절차는 [`skill/SKILL.md`](../skill/SKILL.md)를 따른다. 관련 실행 코드는 `src/prepare_target.py`, `src/run_aizynthfinder.py`, `src/extract_aizynth_route.py`, `src/render_route.py`다. 실행에는 호환되는 정책·템플릿·stock 자산과 `config.yml`이 필요하며, 이 대형 자산은 Git 저장소에 포함되지 않는다.
 
 ## 결과 요약
 
