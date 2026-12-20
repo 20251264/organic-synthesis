@@ -1,0 +1,72 @@
+{
+  "target_name": "aspirin",
+  "target_smiles_input": "CC(=O)Oc1ccccc1C(=O)O",
+  "target_smiles_canonical": "CC(=O)Oc1ccccc1C(=O)O",
+  "target_form": "neutral",
+  "stereochemistry_scope": "not applicable",
+  "started_at": "2026-12-17T16:32:00+09:00",
+  "purpose": "new-target helper validation; not a project target recommendation",
+  "models": [
+    {
+      "role": "retrosynthesis",
+      "name": "AiZynthFinder",
+      "version_or_commit": "4.4.1; source commit 21ff546d5f22331b078390a2f12dc04defc3f39c",
+      "checkpoint_and_config": "model_assets/aizynthfinder/config.yml; USPTO expansion/filter; ZINC stock",
+      "environment": "Conda aizynth-course",
+      "status": "succeeded",
+      "input_file": "input.json",
+      "output_file": "aizynthfinder/routes.json",
+      "result_summary": "solved; 1 step; 36 solved routes of 46; top route precursors both in configured ZINC stock",
+      "error": null
+    },
+    {
+      "role": "conditions",
+      "name": "ASKCOS Context Recommender",
+      "version_or_commit": "local source commit d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "checkpoint_and_config": "v2 FP; endpoint http://127.0.0.1:9901/api/v2/condition/FP",
+      "environment": "Conda context_recommender_py38; local CPU service",
+      "status": "succeeded",
+      "input_file": "route/reaction_smiles.txt",
+      "output_file": "askcos_context/step1.json",
+      "result_summary": "5 raw candidates returned; requires chemical review",
+      "error": null
+    },
+    {
+      "role": "conditions",
+      "name": "Parrot",
+      "version_or_commit": "local source commit 0fb2325567e21011589641544e32427c8244e2a9",
+      "checkpoint_and_config": "Parrot/outputs/Parrot_train_in_USPTO_Condition_enhance; configs/config_inference_use_uspto.yaml",
+      "environment": "Conda parrot_py39; CPU; temperature disabled",
+      "status": "succeeded",
+      "input_file": "route/route_steps.json",
+      "output_file": "parrot/predictions.csv",
+      "result_summary": "15 raw candidates returned; requires chemical review",
+      "error": null
+    },
+    {
+      "role": "yield",
+      "name": "RXN Yields",
+      "version_or_commit": "local source commit d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "checkpoint_and_config": "rxn_yields_src/trained_models/uspto/uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2; no scaler applied",
+      "environment": "Conda yields_py38; CPU",
+      "status": "succeeded",
+      "input_file": "route/route_steps.json",
+      "output_file": "rxn_yields/predictions.json",
+      "result_summary": "standardized output 0.04022; not a percentage; applicability to this reaction not established",
+      "error": null
+    }
+  ],
+  "created_files": [
+    "target_structure.png",
+    "aizynthfinder/routes.json",
+    "route/route_steps.json",
+    "route/reaction_smiles.txt",
+    "route/route.png",
+    "askcos_context/step1.json",
+    "askcos_context/manifest.json",
+    "parrot/predictions.csv",
+    "rxn_yields/predictions.json",
+    "validation_summary.md"
+  ],
+  "report_status": "source materials prepared; no report generated"
+}

@@ -112,6 +112,6 @@
 - [x] 실제 사용 모델명을 기록하는 skill 작성 및 반복 개선
 - [x] 보고서 생성 및 재현 검토 (중간 보고서 생성; 최종 보고서는 후속)
 - [x] MOPAC PM7 구조 비교 분석 (7개 구조; 계산 조건·출력·한계 기록: [`docs/mopac_analysis.md`](docs/mopac_analysis.md))
-- [x] 새 타깃의 Skill 실행 절차·입출력 규격·일반 경로/조건 실행 helper 추가 (모델 자산은 별도 설치 필요; helper 실행 검증 전)
+- [x] 새 타깃의 Skill 실행 절차·입출력 규격·경로·조건·수율 helper 실행 검증 (aspirin 1단계 예시로 확인; 다단계 경로는 미검증, 기록은 `data/targets/aspirin-helper-validation/`)
 - [ ] 선택적 추가 분석 (EPI Suite 물성, Discovery Studio 3D 접근성, 하네스 비교)
 

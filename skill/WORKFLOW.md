@@ -58,8 +58,7 @@ conda run -n context_recommender_py38 python src/run_askcos_conditions.py `
 
 별도 주소/포트면 `--endpoint`를 지정한다. ASKCOS가 실행되지 않거나 모델 자산이 없으면 해당 모델을 `실행 불가`로 기록하고 대체 모델의 출력을 ASKCOS 결과로 표시하지 않는다.
 
-Parrot 설치·체크포인트·환경은 `models/parrot.md`를 따른다. 거기 있는 inference 명령의 `<target-slug>`을 실제 작업 폴더명으로 바꾼다. Parrot checkpoint가 없는 경우 실행하지 않았다고 기록한다.
-명령 실행 전에 출력 폴더를 만들고, 실제 사용하는 checkpoint와 config 경로를 manifest에 기록한다.
+Parrot 설치·체크포인트·환경은 `models/parrot.md`를 따른다. config와 dataset 경로가 상대경로이므로 Parrot 저장소 디렉터리에서 실행한다. PowerShell에서는 `Push-Location Parrot`을 한 뒤 해당 문서의 inference 명령을 실행하고 `Pop-Location`으로 복귀한다. `<target-slug>`을 실제 작업 폴더명으로 바꾼다. 실행 전에 출력 폴더를 만들고, checkpoint와 config를 manifest에 기록한다. Parrot checkpoint나 dataset이 없으면 실행하지 않았다고 기록한다.
 
 ## 4. 수율 예측
 

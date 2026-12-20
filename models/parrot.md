@@ -13,13 +13,13 @@
 
 새 타깃에도 forward reaction SMILES 입력 형식을 사용한다. 타깃별 경로 변환과 일반 실행 흐름은 [`skill/WORKFLOW.md`](../skill/WORKFLOW.md)에 있다. Parrot 코드, 설정, 호환 checkpoint가 설치되어야 하며 GitHub 저장소만으로 가중치를 재현할 수 있다고 가정하지 않는다.
 
-새 입력 파일 실행 예시(저장소 루트에서 실행):
+새 입력 파일 실행 예시(Parrot 저장소 폴더에서 실행; 데이터·모델 경로가 상대경로로 설정됨):
 
 ```powershell
-conda run -n parrot_py39 python Parrot/inference.py `
-  --config_path Parrot/configs/config_inference_use_uspto.yaml `
-  --input_path data/targets/<target-slug>/route/reaction_smiles.txt `
-  --output_path data/targets/<target-slug>/parrot/predictions.csv `
+conda run -n parrot_py39 python inference.py `
+  --config_path configs/config_inference_use_uspto.yaml `
+  --input_path ../data/targets/<target-slug>/route/reaction_smiles.txt `
+  --output_path ../data/targets/<target-slug>/parrot/predictions.csv `
   --num_workers 1 --inference_batch_size 1 --gpu -1
 ```
 

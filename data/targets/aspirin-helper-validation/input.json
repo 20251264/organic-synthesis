@@ -1,0 +1,10 @@
+{
+  "target_name": "aspirin",
+  "target_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "target_form": "neutral",
+  "stereochemistry": "not applicable",
+  "source": "project helper validation target",
+  "target_smiles_input": "CC(=O)Oc1ccccc1C(=O)O",
+  "target_smiles_canonical": "CC(=O)Oc1ccccc1C(=O)O",
+  "structure_validation": "valid_rdkit_smiles"
+}

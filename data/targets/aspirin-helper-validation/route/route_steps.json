@@ -1,0 +1,40 @@
+{
+  "source_file": "data\\targets\\aspirin-helper-validation\\aizynthfinder\\routes.json",
+  "route_index": 0,
+  "target_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "is_solved": true,
+  "route_scores": {
+    "state score": 0.9976287063411217,
+    "number of reactions": 1,
+    "number of pre-cursors": 2,
+    "number of pre-cursors in stock": 2
+  },
+  "steps": [
+    {
+      "step": 1,
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reactants": [
+        "CC(=O)OC(C)=O",
+        "O=C(O)c1ccccc1O"
+      ],
+      "product": "CC(=O)Oc1ccccc1C(=O)O",
+      "classification": "0.0 Unrecognized",
+      "policy_name": "uspto",
+      "policy_probability": 0.7261999845504761,
+      "precursor_in_stock": [
+        true,
+        true
+      ]
+    }
+  ],
+  "starting_materials": [
+    {
+      "smiles": "CC(=O)OC(C)=O",
+      "in_stock": true
+    },
+    {
+      "smiles": "O=C(O)c1ccccc1O",
+      "in_stock": true
+    }
+  ]
+}

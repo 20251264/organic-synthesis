@@ -25,7 +25,7 @@ def main() -> None:
     args = parser.parse_args()
 
     source = Path(args.input)
-    payload = json.loads(source.read_text(encoding="utf-8"))
+    payload = json.loads(source.read_text(encoding="utf-8-sig"))
     name = str(payload.get("target_name", "")).strip()
     smiles = str(payload.get("target_smiles", "")).strip()
     if not name or not smiles:

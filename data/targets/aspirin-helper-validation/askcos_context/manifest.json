@@ -1,0 +1,12 @@
+{
+  "input": "data\\targets\\aspirin-helper-validation\\route\\reaction_smiles.txt",
+  "endpoint": "http://127.0.0.1:9901/api/v2/condition/FP",
+  "n_conditions": 5,
+  "results": [
+    {
+      "step": 1,
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "output": "step1.json"
+    }
+  ]
+}

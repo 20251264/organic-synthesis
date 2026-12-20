@@ -36,7 +36,9 @@ def main() -> None:
         reaction = rdChemReactions.ReactionFromSmarts(step["reaction_smiles"], useSmiles=True)
         if reaction is None:
             raise ValueError(f"cannot parse reaction SMILES at step {step.get('step')}")
-        panel = Draw.ReactionToImage(reaction, subImgSize=(args.width - 60, args.row_height - 90))
+        molecule_count = reaction.GetNumReactantTemplates() + reaction.GetNumProductTemplates()
+        cell_width = max(250, (args.width - 180) // max(1, molecule_count))
+        panel = Draw.ReactionToImage(reaction, subImgSize=(cell_width, args.row_height - 90))
         if not isinstance(panel, Image.Image):
             panel = Image.open(BytesIO(panel)).convert("RGB")
         panel = panel.convert("RGB")

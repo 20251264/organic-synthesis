@@ -1,0 +1,7 @@
+[
+  {
+    "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+    "predicted_standardized_yield": 0.040223658084869385,
+    "score_type": "standardized regression output; not a percentage"
+  }
+]
