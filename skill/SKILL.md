@@ -236,7 +236,7 @@ conda run -n aizynth-course python src/prepare_target.py `
 `--input`은 위 스키마의 사용자 원본 JSON이다. `--output-dir`를 생략하면 `target_name`에서 만든 slug로 `data/targets/<slug>/`가 생성된다. 스키마 예시는 현재 타깃의 `data/targets/fluoxetine-multistep-validation/input.json`을 본다. 준비 단계 출력은 그 폴더의 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
 이어 `data/targets/<target-slug>/manifest.json`을 만들고 모델 버전, 설정, 실행 상태, 환경, 입력·출력, 오류를 기록한다. `data/targets/aspirin-helper-validation/manifest.json`을 형식 예시로 참고한다.
 
-저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 하네스에 이 저장소의 GitHub 주소를 주어 `skill/SKILL.md`를 읽히는 방법도 쓸 수 있고, 실제로 그렇게도 사용했다. 다만 그 방법은 지침만 전달하므로 아래 스크립트 실행과 모델 자산 준비에는 clone한 작업 폴더가 필요하다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
+저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
 
 ## 2. 경로 예측과 반응 단계 변환
 
