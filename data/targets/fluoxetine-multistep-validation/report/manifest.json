@@ -3,11 +3,8 @@
   "generated_at": "2026-12-21",
   "skill": {
     "path": "skill/SKILL.md",
-    "sha256": "298ad778121f57be645a5eb7192776f5a53c072c03f7d64692d163c8f7294334"
-  },
-  "opencode_skill": {
-    "path": ".opencode/skills/synthesis-report-update/SKILL.md",
-    "sha256": "df8fd6cf81e1c1b9801c324ed38c37870f76b2345d0f6faae8dc986a9f2e7ff9"
+    "sha256": "92ef3641cff2393150225e98c2c489506729e51b606795c204f5053dd022cd4d",
+    "loaded_as": "프롬프트 첨부(@skill/SKILL.md) 또는 저장소 GitHub 링크"
   },
   "target": {
     "name": "racemic fluoxetine",
@@ -36,8 +33,7 @@
     "data/results/literature/fluoxetine_route_comparison.md",
     "data/results/aizynthfinder/candidate_screening.md",
     "data/results/mopac/summary.json",
-    "skill/SKILL.md",
-    ".opencode/skills/synthesis-report-update/SKILL.md"
+    "skill/SKILL.md"
   ],
   "models": {
     "AiZynthFinder": "succeeded",

@@ -70,10 +70,7 @@
 │   └── report/               # 보고서 사전 점검·렌더링·DOCX 변환 스크립트
 ├── data/                     # 입력과 모델별 원본 결과; 새 타깃별 작업은 data/targets/<slug>/
 │   └── targets/<slug>/report/  # 보고서 원고, 실행 기록, 이전 보고서 백업
-├── report/                   # 최종 보고서
-├── .opencode/
-│   └── skills/
-│       └── synthesis-report-update/  # OpenCode 진입점 — skill/SKILL.md를 가리키는 포인터
+└── report/                   # 최종 보고서
 ```
 
 ## 분석 선택 근거
@@ -86,13 +83,13 @@
 
 각 타깃의 결과는 `data/targets/<target-slug>/`에서 분리합니다. 플루옥세틴 결과를 다른 물질에 재사용하지 않으며, 필요한 모델 자산이나 서비스가 없을 때는 예측을 꾸며내지 않고 미실행 사유를 기록합니다. 보고서 작성 모델은 **Solar Mini 4.5 (`solar-mini-4-5`)**이고, 최종 보고서는 분석 완료 후 생성합니다.
 
-## OpenCode 갱신
+## 보고서 갱신
 
-OpenCode에서 Solar Mini 4.5를 선택하고 `@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해줘`라고 호출하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
+OpenCode에서 Solar Mini 4.5를 선택하고 `@skill/SKILL.md 플루옥세틴 보고서를 최신 원본으로 갱신해줘`처럼 스킬 파일을 첨부해 요청하면 최신 원본을 점검하고, Solar Mini 4.5가 원고를 갱신·작성한 뒤 `report/report.docx`를 백업/렌더링/검증/교체합니다. 검증이 끝나면 보고서와 해당 원고·매니페스트만 현재 브랜치에 커밋·푸시합니다.
 
 스킬 내용은 모두 **`skill/SKILL.md` 한 파일**에 있습니다 — 보고서 내용 규칙과 실행 절차가 같이 들어 있으며, `skill/`에는 이 파일 하나만 둡니다. 스크립트는 `src/report/`에, 원고·실행 기록·백업은 `data/targets/<target-slug>/report/`에 둡니다. 규칙을 고칠 때는 `skill/SKILL.md`만 고칩니다.
 
-`.opencode/skills/synthesis-report-update/SKILL.md`은 OpenCode가 스킬을 찾을 수 있게 두는 14줄짜리 포인터입니다. OpenCode는 `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`에서만 스킬을 찾고 저장소 루트의 `skill/`은 찾지 않아서 필요합니다.
+스킬은 하네스의 스킬 탐색 폴더에 두지 않습니다. 하네스마다 탐색 경로와 이름 규칙이 달라서, 파일을 직접 첨부하거나(`@skill/SKILL.md`) 저장소의 GitHub 주소를 주어 읽히는 쪽이 하네스를 가리지 않습니다. 실제로 두 방법 모두 사용했습니다.
 
 `report/`에는 최신 보고서 1개만 둘니다. 렌더러가 렌더링 성공 후 그 외의 파일을 삭제해 이 규칙을 강제합니다.
 

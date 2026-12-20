@@ -236,7 +236,7 @@ conda run -n aizynth-course python src/prepare_target.py `
 `--input`은 위 스키마의 사용자 원본 JSON이다. `--output-dir`를 생략하면 `target_name`에서 만든 slug로 `data/targets/<slug>/`가 생성된다. 스키마 예시는 현재 타깃의 `data/targets/fluoxetine-multistep-validation/input.json`을 본다. 준비 단계 출력은 그 폴더의 `input.json`과 `target_structure.png`다. invalid SMILES면 중단하고 구조를 임의로 고치지 않는다.
 이어 `data/targets/<target-slug>/manifest.json`을 만들고 모델 버전, 설정, 실행 상태, 환경, 입력·출력, 오류를 기록한다. `data/targets/aspirin-helper-validation/manifest.json`을 형식 예시로 참고한다.
 
-저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
+저장소 바깥에서 Skill을 재현하려면 먼저 `https://github.com/20251264/organic-synthesis`를 clone하고 저장소 루트에서 명령을 실행한다. 지침만 필요하면 하네스에 저장소의 GitHub 주소를 주어 `skill/SKILL.md`를 읽게 해도 된다. 그 다음 모델별 `models/*.md`에 기록된 환경·checkpoint·외부 자산을 준비한다. 코드만 clone해도 대형 모델 가중치와 stock 데이터가 자동으로 제공되는 것은 아니다.
 
 ## 2. 경로 예측과 반응 단계 변환
 
@@ -361,9 +361,11 @@ data/targets/<target-slug>/
 호출 예시:
 
 ```text
-@synthesis-report-update 플루옥세틴 보고서를 최신 원본으로 갱신해 주세요.
-@synthesis-report-update data/targets/<target-slug>/input.json 기준으로 보고서를 갱신해 주세요.
+@skill/SKILL.md 플루옥세틴 보고서를 최신 원본으로 갱신해 주세요.
+@skill/SKILL.md data/targets/<target-slug>/input.json 기준으로 보고서를 갱신해 주세요.
 ```
+
+하네스에 이 파일을 읽히는 방법은 두 가지다. 저장소를 clone한 뒤 위처럼 파일을 첨부하거나, 저장소의 GitHub 주소를 주어 이 파일을 읽게 한다. 둘 다 같은 지침을 전달하며, 스크립트 실행과 모델 자산 준비에는 clone한 작업 폴더가 필요하다.
 
 본문은 반드시 보고서 작성 모델이 쓴다. 스크립트는 점검과 서식만 담당하며 문장을 작성하거나 고치지 않는다. 실행하지 않은 모델 실행이나 실험을 했다고 주장하지 않는다.
 
@@ -524,7 +526,7 @@ report/report.docx                          # 최종 보고서 (이 파일 하�
 
 원고의 그림 경로는 저장소 루트 기준으로 쓴다. 렌더러를 저장소 루트에서 실행해야 그림이 찾아진다.
 
-OpenCode는 `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`에서만 스킬을 찾으므로, `.opencode/skills/synthesis-report-update/SKILL.md`에 이 파일을 읽으라는 짧은 포인터만 둔다. 내용은 그 포인터에 중복해 적지 않는다.
+이 파일은 하네스의 스킬 탐색 폴더에 두지 않고 저장소에 그대로 둔다. 하네스마다 탐색 경로와 이름 규칙이 다르므로, 파일을 직접 첨부하거나 링크로 읽히는 쪽이 하네스를 가리지 않는다.
 
 ## 안전 규칙
 
