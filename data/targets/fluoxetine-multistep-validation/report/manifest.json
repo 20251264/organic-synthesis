@@ -3,7 +3,7 @@
   "generated_at": "2026-12-21",
   "skill": {
     "path": "skill/SKILL.md",
-    "sha256": "fd69f8907261490c3d32d9cdc50295be7b8958d9ca4bbbf8f02f573987ed47e3"
+    "sha256": "29784a122f1f35aec21e1f4cac9d50cd30dc6eed871a72a715a8e20988af774a"
   },
   "opencode_skill": {
     "path": ".opencode/skills/synthesis-report-update/SKILL.md",
@@ -53,14 +53,18 @@
   "output": {
     "manuscript": "data/targets/fluoxetine-multistep-validation/report/report_2026-12-21.md",
     "docx": "report/report.docx",
-    "docx_sha256": "93c5b75156d30f80f9b86c1682fe0b493b76dfe3d375867b8b61ce969b5c8b5a",
+    "docx_sha256": "a68100bfea28ecc4a1c494e1a1a94e736012d1d65d4141bfab35637a11e5a4ec",
     "renderer": "src/report/render_report.py",
     "renderer_sha256": "04fd7f000a749b201b3bc82e2526f04416b506741b3344f5ebebc184923364a8",
     "converter_sha256": "0fdee4bf4a5524fd4e78b2ac73383fc5fbeebf3875b98491dc136d1ca90614ee",
     "figure_renderer": "src/report/render_figures.py",
     "figure_renderer_sha256": "108703c2016c056cbe5a1b52c1d182319d2bf17df33e4b0f0d5e49e381a4236f",
+    "linter": "src/report/lint_manuscript.py",
+    "linter_sha256": "ec35041373f605a224ebdf16e737490c37c224b027c9d653b3d29bcf8bbe64eb",
     "backup_dir": "data/targets/fluoxetine-multistep-validation/report/backups",
-    "pages": 12,
+    "pages": 13,
+    "body_pages": 12,
+    "references_start_page": 12,
     "tables": 9,
     "images": 7,
     "figures": [
@@ -76,12 +80,16 @@
       "docx_opens": true,
       "pages_le_20": true,
       "pages_within_7_12_target": true,
+      "total_pages": 13,
+      "body_pages": 12,
+      "references_start_page": 12,
       "tables_present": 9,
       "images_present": 7,
       "author": "Solar Mini 4.5 (solar-mini-4-5)",
       "key_figures_match_manuscript": true,
-      "terms_block_present": true,
-      "disclaimer_sentence_ratio": 0.197,
+      "lint_findings": 0,
+      "readability_pass": true,
+      "disclaimer_sentence_ratio": 0.173,
       "disclaimer_budget_le_1_5": true,
       "report_dir_contains_only_report_docx": true
     }
